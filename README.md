@@ -1,1 +1,1 @@
-# WSH-Safety-Guide
+# WSH-Safety-Learning
