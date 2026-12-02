@@ -1,1 +1,25 @@
-
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WSH Safety Quick Check | 安全知识小测</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 20px; background: #f9fafb; }
+    button { background: #1f883d; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-size: 16px; }
+    #ans { display: none; margin-top: 15px; padding: 12px; background: #dafbe1; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>WSH Safety Quick Check / 安全快问快答</h2>
+    <p><strong>问题 (Question):</strong> 在对机械设备进行维修或清理前，防止意外启动最关键的安全步骤是什么？<br><em>What is the critical safety procedure before servicing or cleaning machinery to prevent unexpected startup?</em></p>
+    <button onclick="document.getElementById('ans').style.display='block'">查看答案 / Show Answer</button>
+    <div id="ans">
+      <strong>答案 (Answer):</strong> 执行 <strong>LOTO（Lockout-Tagout / 上锁挂牌）</strong>，彻底隔离危险能源并验证零能量状态。<br>
+      <em>Perform Lockout-Tagout (LOTO) to isolate hazardous energy and verify zero-energy state.</em>
+    </div>
+  </div>
+</body>
+</html>
