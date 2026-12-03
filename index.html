@@ -1,25 +1,431 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WSH Safety Quick Check | 安全知识小测</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WSH 职场安全互动学习 | Interactive Safety Learning</title>
   <style>
-    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    .card { border: 1px solid #ddd; border-radius: 10px; padding: 20px; background: #f9fafb; }
-    button { background: #1f883d; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-size: 16px; }
-    #ans { display: none; margin-top: 15px; padding: 12px; background: #dafbe1; border-radius: 6px; }
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #e8f1fa;
+      --accent: #d97706;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f4c81 0%, #1d6fa5 100%);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 1.35rem; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; opacity: 0.92; }
+
+    /* 三大模块导航栏 */
+    .module-nav {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #f9fafb;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .nav-btn.locked {
+      color: var(--muted);
+      background: #f3f4f6;
+      cursor: not-allowed;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin: 18px 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .en {
+      color: #4b5563;
+      font-size: 0.92rem;
+      margin-top: 3px;
+    }
+    .point-list {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+    .point-list li {
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    /* 测验卡片样式 */
+    .quiz-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .q-header {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .opt-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: #14532d;
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: #7f1d1d;
+    }
+    .explanation {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 0.92rem;
+    }
+    .explanation.show { display: block; }
+
+    /* 底部成绩汇总栏 */
+    .score-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .score-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+    .reset-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
+
+<header>
+  <h1>职场安全与健康互动学习</h1>
+  <p>Workplace Safety & Health (WSH) Mobile Learning</p>
+</header>
+
+<!-- 三大模块导航 -->
+<nav class="module-nav">
+  <button class="nav-btn active">1. WSH Act 要点</button>
+  <button class="nav-btn locked" onclick="alert('第二部分【隐患认识与防范】即将推出，敬请期待！\nPart 2: Hazard Identification & Prevention coming soon!')">2. 隐患认识与防范 🔒</button>
+  <button class="nav-btn locked" onclick="alert('第三部分【火灾与逃生】即将推出，敬请期待！\nPart 3: Fire Safety & Evacuation coming soon!')">3. 火灾与逃生 🔒</button>
+</nav>
+
+<main class="container">
+  <!-- 第一部分：核心要点卡片 -->
+  <h2 class="section-title">第一部分：WSH Act 核心要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 1: Key Principles of the WSH Act</span></h2>
+
   <div class="card">
-    <h2>WSH Safety Quick Check / 安全快问快答</h2>
-    <p><strong>问题 (Question):</strong> 在对机械设备进行维修或清理前，防止意外启动最关键的安全步骤是什么？<br><em>What is the critical safety procedure before servicing or cleaning machinery to prevent unexpected startup?</em></p>
-    <button onclick="document.getElementById('ans').style.display='block'">查看答案 / Show Answer</button>
-    <div id="ans">
-      <strong>答案 (Answer):</strong> 执行 <strong>LOTO（Lockout-Tagout / 上锁挂牌）</strong>，彻底隔离危险能源并验证零能量状态。<br>
-      <em>Perform Lockout-Tagout (LOTO) to isolate hazardous energy and verify zero-energy state.</em>
-    </div>
+    <span class="badge">核心理念 Core Principles</span>
+    <h3>三大指导原则（3 Guiding Principles）</h3>
+    <ul class="point-list">
+      <li><strong>从源头消除风险：</strong>在危险发生前通过设计与管理消除或控制风险。<div class="en">Reduce risks at the source by eliminating or minimizing hazards before work starts.</div></li>
+      <li><strong>行业自主管理：</strong>所有利益相关方共同承担安全责任，而非被动等待检查。<div class="en">Foster greater industry ownership of safety and health outcomes.</div></li>
+      <li><strong>加强违规威慑：</strong>对忽视安全、导致严重风险的行为施以更严厉处罚。<div class="en">Prevent accidents through higher penalties for poor safety management.</div></li>
+    </ul>
   </div>
+
+  <div class="card">
+    <span class="badge">法定责任 Statutory Duties</span>
+    <h3>雇主与场地占用者责任（Employers & Occupiers）</h3>
+    <ul class="point-list">
+      <li>提供并维护安全的工作环境、机械设备与安全工作程序（SWP）。<div class="en">Provide and maintain a safe work environment, machinery, and Safe Work Procedures (SWP).</div></li>
+      <li>执行风险评估（Risk Assessment），落实控制措施并向工人传达风险。<div class="en">Conduct Risk Assessments (RA), implement controls, and inform workers of hazards.</div></li>
+      <li>提供充分的安全培训与监督，并免费提供合格的个人防护装备（PPE）。<div class="en">Provide adequate instruction, training, supervision, and proper PPE free of charge.</div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="badge">法定责任 Statutory Duties</span>
+    <h3>雇员/工人的责任（Employees / Workers）</h3>
+    <ul class="point-list">
+      <li>遵守安全工作程序（SWP）与现场安全规定，配合雇主的安全措施。<div class="en">Follow Safe Work Procedures (SWP) and cooperate with employer safety measures.</div></li>
+      <li>正确佩戴与保管 PPE，严禁擅自拆除或篡改安全防护装置。<div class="en">Use PPE properly and never tamper with or misuse safety devices.</div></li>
+      <li>不做出危及自己或他人安全的行为，发现隐患或险兆（Near-miss）立即报告。<div class="en">Do not endanger yourself or others; report unsafe conditions and near-misses promptly.</div></li>
+    </ul>
+  </div>
+
+  <!-- 互动测验区 -->
+  <h2 class="section-title">随堂自测：四选一互动练习（共 5 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Single-Choice Questions (5 Questions)</span></h2>
+
+  <div id="quiz-container"></div>
+
+  <div class="score-box">
+    <div>当前测验得分 / Current Score</div>
+    <div class="score-num" id="score-display">0 / 5</div>
+    <div id="score-msg" style="font-size:0.9rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
+    <button class="reset-btn" onclick="resetQuiz()">重新作答 / Reset Quiz</button>
+  </div>
+</main>
+
+<script>
+  const questions = [
+    {
+      qZh: "1. 新加坡《工作场所安全与健康法》(WSH Act) 最核心的预防理念是什么？",
+      qEn: "What is the primary preventive principle under Singapore's WSH Act?",
+      options: [
+        "A. 等事故发生后再进行赔偿与整改 / Compensate and rectify only after an accident happens",
+        "B. 从源头消除或控制风险，由所有利益相关方共同承担安全责任 / Reduce risks at the source with shared ownership by all stakeholders",
+        "C. 只需安全员负责安全，普通工人无需关心 / Only the WSH Officer is responsible for safety",
+        "D. 只要购买了工伤保险就可以免除安全管理责任 / Buying work injury insurance removes safety duties"
+      ],
+      answer: 1,
+      expZh: "正确答案为 B。WSH Act 的三大原则是：从源头减少风险、行业自主管理、提高违规处罚力度。",
+      expEn: "Correct Answer: B. The WSH Act is built on reducing risks at the source, industry ownership, and higher penalties for poor safety."
+    },
+    {
+      qZh: "2. 根据 WSH Act，关于个人防护装备（PPE），雇主的法定责任是什么？",
+      qEn: "Under the WSH Act, what is the employer's duty regarding Personal Protective Equipment (PPE)?",
+      options: [
+        "A. 让工人自己出钱购买并自行判断是否佩戴 / Ask workers to buy their own PPE and decide when to wear it",
+        "B. 仅在人力部（MOM）官员来检查时才发给工人 / Issue PPE only during MOM inspections",
+        "C. 免费提供合适且合格的 PPE，并确保工人接受正确佩戴培训 / Provide suitable PPE free of charge and train workers on proper use",
+        "D. 用普通布手套替代所有专业防护装备 / Replace all specialized PPE with ordinary cloth gloves"
+      ],
+      answer: 2,
+      expZh: "正确答案为 C。雇主必须免费提供符合标准的 PPE，并给予指导与监督，确保工人正确使用。",
+      expEn: "Correct Answer: C. Employers must provide suitable PPE free of charge and ensure workers are trained and supervised in its use."
+    },
+    {
+      qZh: "3. 如果工人在操作机器时为了图快，擅自拆除了机器的安全防护罩，这违反了哪项规定？",
+      qEn: "If a worker removes a machine safety guard to work faster, what does this violate?",
+      options: [
+        "A. 违反了雇员不得篡改或滥用安全装置的法定义务 / Violates the employee's statutory duty not to tamper with or misuse safety devices",
+        "B. 只要没有受伤就不算违规 / It is not a violation as long as nobody gets hurt",
+        "C. 只有发生火灾时才算违规 / It is only a violation during a fire",
+        "D. 这是提高生产效率的正常做法 / It is a normal practice to boost productivity"
+      ],
+      answer: 0,
+      expZh: "正确答案为 A。根据 WSH Act 第 15 条，任何人员不得故意或鲁莽地干扰、滥用任何为安全而设的装置。",
+      expEn: "Correct Answer: A. Under Section 15 of the WSH Act, no person shall wilfully or recklessly interfere with or misuse anything provided for safety."
+    },
+    {
+      qZh: "4. 在高风险作业开始前，为什么必须执行风险评估（Risk Assessment, RA）？",
+      qEn: "Why must a Risk Assessment (RA) be conducted before starting work?",
+      options: [
+        "A. 只是为了应付文件存档，不需要告诉工人 / Purely for paperwork filing without informing workers",
+        "B. 识别潜在危害、评估风险等级并落实控制措施，将风险降至可接受水平 / To identify hazards, evaluate risks, and implement controls to reduce risk to an acceptable level",
+        "C. 只有发生过致命事故的工厂才需要做 / Only factories with past fatal accidents need to do it",
+        "D. 可以用口头闲聊代替书面风险评估 / Verbal casual chat can replace a documented RA"
+      ],
+      answer: 1,
+      expZh: "正确答案为 B。风险评估是预防事故的第一道防线，必须在作业前完成并向相关工人传达控制措施。",
+      expEn: "Correct Answer: B. Risk Assessment identifies hazards and puts effective controls in place before work begins, and findings must be communicated to workers."
+    },
+    {
+      qZh: "5. 当你在工作现场发现地面有油渍（险兆 Near-miss）但尚未有人滑倒时，最正确的做法是什么？",
+      qEn: "When you spot an oil spill on the workshop floor (a near-miss) before anyone slips, what should you do?",
+      options: [
+        "A. 绕开走过去，等清洁工明天来打扫 / Walk around it and wait for cleaners tomorrow",
+        "B. 假装没看见，因为那不是自己负责的区域 / Pretend not to see it since it is not your area",
+        "C. 立即设置警示/隔离并向主管报告，及时清理消除滑倒隐患 / Immediately warn/barricade the area, report to the supervisor, and clean it up promptly",
+        "D. 拍张照片发朋友圈但不通知现场人员 / Post a photo on social media without telling anyone on site"
+      ],
+      answer: 2,
+      expZh: "正确答案为 C。及时报告并处理险兆（Near-miss）能有效防止严重滑倒摔伤事故的发生，是每位雇员的责任。",
+      expEn: "Correct Answer: C. Reporting and addressing near-misses promptly prevents serious slip-and-fall injuries and is every employee's duty."
+    }
+  ];
+
+  let score = 0;
+  let answeredCount = 0;
+  const userAnswers = new Array(questions.length).fill(null);
+
+  function renderQuiz() {
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = "";
+    questions.forEach((item, qIdx) => {
+      const card = document.createElement("div");
+      card.className = "quiz-card";
+
+      const header = document.createElement("div");
+      header.className = "q-header";
+      header.innerHTML = `${item.qZh}<div class="en">${item.qEn}</div>`;
+      card.appendChild(header);
+
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "options";
+
+      item.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = optText;
+        btn.onclick = () => selectOption(qIdx, optIdx);
+        btn.id = `q${qIdx}_opt${optIdx}`;
+        optsDiv.appendChild(btn);
+      });
+
+      const expDiv = document.createElement("div");
+      expDiv.className = "explanation";
+      expDiv.id = `exp_${qIdx}`;
+      expDiv.innerHTML = `<strong>解析 / Explanation：</strong><br>${item.expZh}<div class="en">${item.expEn}</div>`;
+
+      card.appendChild(optsDiv);
+      card.appendChild(expDiv);
+      container.appendChild(card);
+    });
+  }
+
+  function selectOption(qIdx, selectedIdx) {
+    if (userAnswers[qIdx] !== null) return; // 每题锁定首次选择
+    userAnswers[qIdx] = selectedIdx;
+    answeredCount++;
+
+    const correctIdx = questions[qIdx].answer;
+    const totalOpts = questions[qIdx].options.length;
+
+    for (let i = 0; i < totalOpts; i++) {
+      const btn = document.getElementById(`q${qIdx}_opt${i}`);
+      btn.disabled = true;
+      if (i === correctIdx) {
+        btn.classList.add("correct");
+      } else if (i === selectedIdx) {
+        btn.classList.add("wrong");
+      }
+    }
+
+    if (selectedIdx === correctIdx) {
+      score++;
+    }
+
+    document.getElementById(`exp_${qIdx}`).classList.add("show");
+    updateScoreBoard();
+  }
+
+  function updateScoreBoard() {
+    document.getElementById("score-display").textContent = `${score} / ${questions.length}`;
+    const msgEl = document.getElementById("score-msg");
+    if (answeredCount === questions.length) {
+      if (score === questions.length) {
+        msgEl.textContent = "满分通过！安全意识非常棒！/ Full marks! Excellent safety awareness!";
+      } else if (score >= 3) {
+        msgEl.textContent = "表现不错，建议查看错题解析巩固要点。/ Good job! Review the explanations for any missed items.";
+      } else {
+        msgEl.textContent = "建议重新阅读上方要点卡片后再测一次！/ Please review the key points above and try again!";
+      }
+    } else {
+      msgEl.textContent = `已完成 ${answeredCount} / ${questions.length} 题 | Answered ${answeredCount} of ${questions.length}`;
+    }
+  }
+
+  function resetQuiz() {
+    score = 0;
+    answeredCount = 0;
+    userAnswers.fill(null);
+    renderQuiz();
+    updateScoreBoard();
+  }
+
+  renderQuiz();
+</script>
+
 </body>
 </html>
