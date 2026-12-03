@@ -11,37 +11,40 @@
       --accent: #d97706;
       --bg: #f4f6f9;
       --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
       --correct-bg: #dcfce7;
       --correct-border: #16a34a;
       --wrong-bg: #fee2e2;
       --wrong-border: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-size: 18px; /* 整体字体加大一号 */
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 48px;
+      line-height: 1.65;
+      padding-bottom: 56px;
     }
     header {
       background: linear-gradient(135deg, #0f4c81 0%, #1d6fa5 100%);
       color: #fff;
-      padding: 20px 16px;
+      padding: 22px 16px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
     header h1 { font-size: 1.35rem; margin-bottom: 4px; }
-    header p { font-size: 0.9rem; opacity: 0.92; }
+    header p { font-size: 0.92rem; opacity: 0.95; }
 
     /* 三大模块导航栏 */
     .module-nav {
       display: flex;
       gap: 8px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       background: #fff;
       border-bottom: 1px solid var(--border);
       overflow-x: auto;
@@ -51,14 +54,14 @@
     }
     .nav-btn {
       flex: 1;
-      min-width: 110px;
+      min-width: 118px;
       padding: 10px 8px;
       border: 1.5px solid var(--border);
       border-radius: 8px;
       background: #f9fafb;
       color: var(--text);
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
       cursor: pointer;
     }
@@ -68,87 +71,125 @@
       border-color: var(--primary);
     }
     .nav-btn.locked {
-      color: var(--muted);
+      color: #6b7280;
       background: #f3f4f6;
       cursor: not-allowed;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 16px;
     }
     .section-title {
       font-size: 1.15rem;
       color: var(--primary);
-      margin: 18px 0 12px;
-      padding-left: 10px;
+      margin: 20px 0 14px;
+      padding-left: 12px;
       border-left: 4px solid var(--accent);
     }
     .card {
       background: var(--card);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
       border: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
     .card h3 {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       color: var(--primary);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .en {
-      color: #4b5563;
-      font-size: 0.92rem;
+      color: var(--muted);
+      font-size: 0.9rem;
       margin-top: 3px;
     }
     .point-list {
-      padding-left: 18px;
+      padding-left: 20px;
       margin-top: 6px;
     }
     .point-list li {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .badge {
       display: inline-block;
       background: var(--primary-light);
       color: var(--primary);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
+    .penalty-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .penalty-table th, .penalty-table td {
+      border: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .penalty-table th {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .fine-1st { color: #1d4ed8; font-weight: 700; }
+    .fine-2nd { color: #be123c; font-weight: 700; }
 
     /* 测验卡片样式 */
+    .quiz-group-label {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin: 18px 0 12px;
+      border-left: 4px solid var(--accent);
+    }
     .quiz-card {
       background: var(--card);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
       border: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
+    .q-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .q-tag.pos { background: #e0f2fe; color: #0369a1; }
+    .q-tag.neg { background: #fce7f3; color: #9d174d; }
     .q-header {
       font-weight: 700;
       font-size: 1rem;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .options {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
     .opt-btn {
       width: 100%;
       text-align: left;
-      padding: 12px 14px;
+      padding: 13px 15px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #fff;
       font-size: 0.95rem;
-      line-height: 1.45;
+      line-height: 1.5;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -160,7 +201,7 @@
       background: var(--correct-bg);
       border-color: var(--correct-border);
       color: #14532d;
-      font-weight: 600;
+      font-weight: 700;
     }
     .opt-btn.wrong {
       background: var(--wrong-bg);
@@ -169,8 +210,8 @@
     }
     .explanation {
       display: none;
-      margin-top: 12px;
-      padding: 12px;
+      margin-top: 14px;
+      padding: 14px;
       border-radius: 8px;
       background: #f8fafc;
       border-left: 4px solid var(--primary);
@@ -183,18 +224,18 @@
       background: var(--primary);
       color: #fff;
       border-radius: 12px;
-      padding: 18px;
+      padding: 20px;
       text-align: center;
-      margin-top: 20px;
+      margin-top: 24px;
     }
     .score-num {
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 800;
       margin: 6px 0;
     }
     .reset-btn {
-      margin-top: 10px;
-      padding: 10px 20px;
+      margin-top: 12px;
+      padding: 11px 22px;
       border: none;
       border-radius: 8px;
       background: #fff;
@@ -214,124 +255,239 @@
 
 <!-- 三大模块导航 -->
 <nav class="module-nav">
-  <button class="nav-btn active">1. WSH Act 要点</button>
+  <button class="nav-btn active">1. 责任与罚款</button>
   <button class="nav-btn locked" onclick="alert('第二部分【隐患认识与防范】即将推出，敬请期待！\nPart 2: Hazard Identification & Prevention coming soon!')">2. 隐患认识与防范 🔒</button>
   <button class="nav-btn locked" onclick="alert('第三部分【火灾与逃生】即将推出，敬请期待！\nPart 3: Fire Safety & Evacuation coming soon!')">3. 火灾与逃生 🔒</button>
 </nav>
 
 <main class="container">
   <!-- 第一部分：核心要点卡片 -->
-  <h2 class="section-title">第一部分：WSH Act 核心要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 1: Key Principles of the WSH Act</span></h2>
+  <h2 class="section-title">第一部分：WSH Act 责任与违规处罚要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 1: Duties & Penalties under the WSH Act</span></h2>
 
   <div class="card">
-    <span class="badge">核心理念 Core Principles</span>
-    <h3>三大指导原则（3 Guiding Principles）</h3>
+    <span class="badge">利益相关方责任 Stakeholder Duties</span>
+    <h3>各方安全职责（雇主、主管、雇员及第三方）</h3>
     <ul class="point-list">
-      <li><strong>从源头消除风险：</strong>在危险发生前通过设计与管理消除或控制风险。<div class="en">Reduce risks at the source by eliminating or minimizing hazards before work starts.</div></li>
-      <li><strong>行业自主管理：</strong>所有利益相关方共同承担安全责任，而非被动等待检查。<div class="en">Foster greater industry ownership of safety and health outcomes.</div></li>
-      <li><strong>加强违规威慑：</strong>对忽视安全、导致严重风险的行为施以更严厉处罚。<div class="en">Prevent accidents through higher penalties for poor safety management.</div></li>
+      <li><strong>雇主（Employer）：</strong>提供安全环境与设备、做足风险评估（RA）、实施安全工作程序（SWP）、提供充分培训与监督，并免费提供合格 PPE。<div class="en">Provide safe workplace/equipment, conduct RA, implement SWP, train/supervise workers, and provide suitable PPE free of charge.</div></li>
+      <li><strong>主管（Supervisor）：</strong>落实安全措施，监督工人遵守 SWP 并正确佩戴 PPE，及时纠正不安全行为。<div class="en">Enforce safety rules on site, ensure workers follow SWP and wear PPE properly, and stop unsafe acts immediately.</div></li>
+      <li><strong>雇员/工人（Employee）：</strong>遵守安全规定、正确使用不篡改安全装置与 PPE、不危及自己或他人，发现隐患立即报告。<div class="en">Follow SWP, use PPE properly without tampering with safety devices, protect self/others, and report hazards.</div></li>
+      <li><strong>第三方（Suppliers / Manufacturers / Installers）：</strong>供应商、制造商及安装人员必须确保所提供的机械或物质在正确使用时安全无害，并提供安全使用说明。<div class="en">Suppliers, manufacturers & installers must ensure machinery/substances are safe when properly used and provide safety information.</div></li>
     </ul>
   </div>
 
   <div class="card">
-    <span class="badge">法定责任 Statutory Duties</span>
-    <h3>雇主与场地占用者责任（Employers & Occupiers）</h3>
-    <ul class="point-list">
-      <li>提供并维护安全的工作环境、机械设备与安全工作程序（SWP）。<div class="en">Provide and maintain a safe work environment, machinery, and Safe Work Procedures (SWP).</div></li>
-      <li>执行风险评估（Risk Assessment），落实控制措施并向工人传达风险。<div class="en">Conduct Risk Assessments (RA), implement controls, and inform workers of hazards.</div></li>
-      <li>提供充分的安全培训与监督，并免费提供合格的个人防护装备（PPE）。<div class="en">Provide adequate instruction, training, supervision, and proper PPE free of charge.</div></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <span class="badge">法定责任 Statutory Duties</span>
-    <h3>雇员/工人的责任（Employees / Workers）</h3>
-    <ul class="point-list">
-      <li>遵守安全工作程序（SWP）与现场安全规定，配合雇主的安全措施。<div class="en">Follow Safe Work Procedures (SWP) and cooperate with employer safety measures.</div></li>
-      <li>正确佩戴与保管 PPE，严禁擅自拆除或篡改安全防护装置。<div class="en">Use PPE properly and never tamper with or misuse safety devices.</div></li>
-      <li>不做出危及自己或他人安全的行为，发现隐患或险兆（Near-miss）立即报告。<div class="en">Do not endanger yourself or others; report unsafe conditions and near-misses promptly.</div></li>
-    </ul>
+    <span class="badge">违规处罚标准 Penalties</span>
+    <h3>WSH Act 违规处罚对照表</h3>
+    <table class="penalty-table">
+      <thead>
+        <tr>
+          <th>违法者类别<br><span style="font-weight:normal;">Offender</span></th>
+          <th>最大罚款金额<br><span style="font-weight:normal;">Max Fine</span></th>
+          <th>最高监禁期与条件<br><span style="font-weight:normal;">Max Jail & Condition</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>个人</strong><br>（导致他人死亡）<br><span class="en">Individual (causing death)</span></td>
+          <td>a. 第 1 次违法：<span class="fine-1st">200,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">400,000 新元</span></td>
+          <td><strong>2 年</strong><br>（任一项或两项）</td>
+        </tr>
+        <tr>
+          <td><strong>法人团体</strong><br><span class="en">Body Corporate</span></td>
+          <td>a. 第 1 次违法：<span class="fine-1st">500,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">100 万新元</span></td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td><strong>工人</strong><br>未使用个人防护装备或错误使用任何安全器具</td>
+          <td>a. 第 1 次违法：<span class="fine-1st">1,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">2,000 新元</span></td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td><strong>任何人员</strong><br>在没有合理理由的情况下，做出任何危及自身或他人安全或健康的疏忽行为</td>
+          <td><span class="fine-1st">30,000 新元</span></td>
+          <td><strong>2 年</strong><br>（任一项或两项）</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
   <!-- 互动测验区 -->
-  <h2 class="section-title">随堂自测：四选一互动练习（共 5 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Single-Choice Questions (5 Questions)</span></h2>
+  <h2 class="section-title">随堂自测：四选一互动练习（共 10 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Single-Choice Questions (10 Questions)</span></h2>
 
   <div id="quiz-container"></div>
 
   <div class="score-box">
     <div>当前测验得分 / Current Score</div>
-    <div class="score-num" id="score-display">0 / 5</div>
-    <div id="score-msg" style="font-size:0.9rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
+    <div class="score-num" id="score-display">0 / 10</div>
+    <div id="score-msg" style="font-size:0.92rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
     <button class="reset-btn" onclick="resetQuiz()">重新作答 / Reset Quiz</button>
   </div>
 </main>
 
 <script>
   const questions = [
+    // 前五题：责任与罚款（正向 + 反向）
     {
-      qZh: "1. 新加坡《工作场所安全与健康法》(WSH Act) 最核心的预防理念是什么？",
-      qEn: "What is the primary preventive principle under Singapore's WSH Act?",
+      group: "A组（第 1–5 题）：法定责任与违规处罚额度 / Duties & Penalties",
+      type: "pos",
+      tagText: "正向题 | 雇主与主管责任",
+      qZh: "1. 根据新加坡 WSH Act，下列哪一项属于雇主（Employer）和现场主管（Supervisor）必须履行的安全职责？",
+      qEn: "Under Singapore's WSH Act, which of the following is a mandatory duty for employers and supervisors?",
       options: [
-        "A. 等事故发生后再进行赔偿与整改 / Compensate and rectify only after an accident happens",
-        "B. 从源头消除或控制风险，由所有利益相关方共同承担安全责任 / Reduce risks at the source with shared ownership by all stakeholders",
-        "C. 只需安全员负责安全，普通工人无需关心 / Only the WSH Officer is responsible for safety",
-        "D. 只要购买了工伤保险就可以免除安全管理责任 / Buying work injury insurance removes safety duties"
-      ],
-      answer: 1,
-      expZh: "正确答案为 B。WSH Act 的三大原则是：从源头减少风险、行业自主管理、提高违规处罚力度。",
-      expEn: "Correct Answer: B. The WSH Act is built on reducing risks at the source, industry ownership, and higher penalties for poor safety."
-    },
-    {
-      qZh: "2. 根据 WSH Act，关于个人防护装备（PPE），雇主的法定责任是什么？",
-      qEn: "Under the WSH Act, what is the employer's duty regarding Personal Protective Equipment (PPE)?",
-      options: [
-        "A. 让工人自己出钱购买并自行判断是否佩戴 / Ask workers to buy their own PPE and decide when to wear it",
-        "B. 仅在人力部（MOM）官员来检查时才发给工人 / Issue PPE only during MOM inspections",
-        "C. 免费提供合适且合格的 PPE，并确保工人接受正确佩戴培训 / Provide suitable PPE free of charge and train workers on proper use",
-        "D. 用普通布手套替代所有专业防护装备 / Replace all specialized PPE with ordinary cloth gloves"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C。雇主必须免费提供符合标准的 PPE，并给予指导与监督，确保工人正确使用。",
-      expEn: "Correct Answer: C. Employers must provide suitable PPE free of charge and ensure workers are trained and supervised in its use."
-    },
-    {
-      qZh: "3. 如果工人在操作机器时为了图快，擅自拆除了机器的安全防护罩，这违反了哪项规定？",
-      qEn: "If a worker removes a machine safety guard to work faster, what does this violate?",
-      options: [
-        "A. 违反了雇员不得篡改或滥用安全装置的法定义务 / Violates the employee's statutory duty not to tamper with or misuse safety devices",
-        "B. 只要没有受伤就不算违规 / It is not a violation as long as nobody gets hurt",
-        "C. 只有发生火灾时才算违规 / It is only a violation during a fire",
-        "D. 这是提高生产效率的正常做法 / It is a normal practice to boost productivity"
+        "A. 确保工人接受充分的安全指导与监督，并遵守安全工作程序（SWP） / Ensure workers receive adequate instruction, supervision, and follow SWP",
+        "B. 仅在发生严重工伤后才进行安全培训 / Conduct safety training only after a serious injury occurs",
+        "C. 允许经验丰富的老员工跳过风险评估直接开工 / Allow experienced workers to skip risk assessments",
+        "D. 让工人自行购买安全鞋并从工资中扣除费用 / Ask workers to buy their own safety shoes via salary deduction"
       ],
       answer: 0,
-      expZh: "正确答案为 A。根据 WSH Act 第 15 条，任何人员不得故意或鲁莽地干扰、滥用任何为安全而设的装置。",
-      expEn: "Correct Answer: A. Under Section 15 of the WSH Act, no person shall wilfully or recklessly interfere with or misuse anything provided for safety."
+      expZh: "正确答案为 A。雇主必须提供安全制度、培训和免费 PPE，主管则负责在现场监督工人严格执行 SWP 与正确佩戴 PPE。",
+      expEn: "Correct Answer: A. Employers must provide training, SWP, and free PPE, while supervisors must enforce compliance on site."
     },
     {
-      qZh: "4. 在高风险作业开始前，为什么必须执行风险评估（Risk Assessment, RA）？",
-      qEn: "Why must a Risk Assessment (RA) be conducted before starting work?",
+      group: null,
+      type: "neg",
+      tagText: "反向题 | 第三方责任（供应商/安装商）",
+      qZh: "2. 【反向题】关于第三方（如机械供应商、制造商及安装商）在 WSH Act 下的法定责任，下列哪一项说法是【错误】的？",
+      qEn: "[Negative] Regarding third parties (suppliers, manufacturers, installers) under the WSH Act, which statement is FALSE?",
       options: [
-        "A. 只是为了应付文件存档，不需要告诉工人 / Purely for paperwork filing without informing workers",
-        "B. 识别潜在危害、评估风险等级并落实控制措施，将风险降至可接受水平 / To identify hazards, evaluate risks, and implement controls to reduce risk to an acceptable level",
-        "C. 只有发生过致命事故的工厂才需要做 / Only factories with past fatal accidents need to do it",
-        "D. 可以用口头闲聊代替书面风险评估 / Verbal casual chat can replace a documented RA"
+        "A. 供应商必须确保所提供的机械在正确使用时是安全的 / Suppliers must ensure supplied machinery is safe when properly used",
+        "B. 制造商需提供安全操作与维护的相关技术资料 / Manufacturers must provide safety information for safe operation and maintenance",
+        "C. 安装人员必须确保设备安装后不会危及使用者安全 / Installers must ensure equipment is safely installed without posing hazards",
+        "D. 机器一旦卖出交付，供应商就对机器本身的设计缺陷完全免责 / Once sold and delivered, suppliers have zero legal duty for design defects"
+      ],
+      answer: 3,
+      expZh: "正确答案为 D（该说法错误）。根据 WSH Act，机械或物质的制造商、供应商及安装商均负有法定的源头安全责任，不能因交货而免除。",
+      expEn: "Correct Answer: D (False statement). Designers, manufacturers, suppliers, and installers bear statutory safety duties under the WSH Act."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 个人（导致他人死亡）处罚额度",
+      qZh: "3. 根据 WSH Act 违规处罚规定，个人若违法并导致他人死亡，第 1 次违法与第 2 次（或多次）违法的最大罚款金额及最高监禁期分别是多少？",
+      qEn: "Under the WSH Act, if an individual's offence causes death, what are the maximum fines and imprisonment for 1st and 2nd/subsequent offences?",
+      options: [
+        "A. 第 1 次最高 30,000 新元；第 2 次最高 60,000 新元 / 1st: $30,000; 2nd: $60,000",
+        "B. 第 1 次最高 200,000 新元；第 2 次或多次最高 400,000 新元，最高监禁 2 年（任一项或两项） / 1st: $200,000; 2nd+: $400,000, up to 2 years jail (either or both)",
+        "C. 第 1 次最高 500,000 新元；第 2 次最高 100 万新元 / 1st: $500,000; 2nd: $1,000,000",
+        "D. 第 1 次最高 1,000 新元；第 2 次最高 2,000 新元 / 1st: $1,000; 2nd: $2,000"
       ],
       answer: 1,
-      expZh: "正确答案为 B。风险评估是预防事故的第一道防线，必须在作业前完成并向相关工人传达控制措施。",
-      expEn: "Correct Answer: B. Risk Assessment identifies hazards and puts effective controls in place before work begins, and findings must be communicated to workers."
+      expZh: "正确答案为 B。个人违法（导致他人死亡），第 1 次违法最高罚款 200,000 新元；第 2 次或多次违法最高罚款 400,000 新元，最高监禁 2 年（任一项或两项）。",
+      expEn: "Correct Answer: B. Individual causing death: up to $200,000 (1st offence) and $400,000 (2nd/subsequent offence), and/or up to 2 years jail."
     },
     {
-      qZh: "5. 当你在工作现场发现地面有油渍（险兆 Near-miss）但尚未有人滑倒时，最正确的做法是什么？",
-      qEn: "When you spot an oil spill on the workshop floor (a near-miss) before anyone slips, what should you do?",
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 法人团体处罚额度",
+      qZh: "4. 若一家法人团体（Body Corporate，如雇主公司或供应商企业）因违反 WSH Act 被定罪，其第 1 次违法与第 2 次（或多次）违法的最大罚款金额分别是多少？",
+      qEn: "If a body corporate is convicted under the WSH Act, what are the maximum fines for 1st and 2nd/subsequent offences?",
       options: [
-        "A. 绕开走过去，等清洁工明天来打扫 / Walk around it and wait for cleaners tomorrow",
-        "B. 假装没看见，因为那不是自己负责的区域 / Pretend not to see it since it is not your area",
-        "C. 立即设置警示/隔离并向主管报告，及时清理消除滑倒隐患 / Immediately warn/barricade the area, report to the supervisor, and clean it up promptly",
-        "D. 拍张照片发朋友圈但不通知现场人员 / Post a photo on social media without telling anyone on site"
+        "A. 第 1 次最高 200,000 新元；第 2 次最高 400,000 新元 / 1st: $200,000; 2nd: $400,000",
+        "B. 第 1 次最高 300,000 新元；第 2 次最高 600,000 新元 / 1st: $300,000; 2nd: $600,000",
+        "C. 第 1 次最高 500,000 新元；第 2 次或多次最高 100 万新元 / 1st: $500,000; 2nd+: $1,000,000",
+        "D. 第 1 次最高 100,000 新元；第 2 次最高 200,000 新元 / 1st: $100,000; 2nd: $200,000"
       ],
       answer: 2,
-      expZh: "正确答案为 C。及时报告并处理险兆（Near-miss）能有效防止严重滑倒摔伤事故的发生，是每位雇员的责任。",
-      expEn: "Correct Answer: C. Reporting and addressing near-misses promptly prevents serious slip-and-fall injuries and is every employee's duty."
+      expZh: "正确答案为 C。法人团体第 1 次违法最大罚款金额为 500,000 新元，第 2 次或多次违法最大罚款金额为 100 万新元。",
+      expEn: "Correct Answer: C. A body corporate faces a maximum fine of $500,000 for a 1st offence and $1,000,000 for a 2nd or subsequent offence."
+    },
+    {
+      group: null,
+      type: "neg",
+      tagText: "反向题 | 工人与疏忽行为处罚",
+      qZh: "5. 【反向题】关于工人及个人在工作场所的安全责任与违规处罚，下列哪一项说法是【错误】的？",
+      qEn: "[Negative] Regarding workers' safety duties and penalties at the workplace, which statement is FALSE?",
+      options: [
+        "A. 工人未使用 PPE 或错误使用安全器具，第 1 次违法最高罚款 1,000 新元，第 2 次最高 2,000 新元 / Misusing PPE/safety devices carries up to $1,000 (1st) and $2,000 (2nd) fine",
+        "B. 在没有合理理由下做出危及自身或他人安全健康的疏忽行为，最高可罚款 30,000 新元或监禁 2 年（任一项或两项） / Negligent acts endangering self/others carry up to $30,000 fine and/or 2 years jail",
+        "C. 工人只要觉得操作不方便，就可以自行拆掉机器上的安全防护装置 / Workers may remove machine safety guards whenever it feels inconvenient",
+        "D. 工人必须遵守安全工作程序（SWP），并在发现隐患时立即向主管报告 / Workers must follow SWP and report hazards to supervisors immediately"
+      ],
+      answer: 2,
+      expZh: "正确答案为 C（该说法错误）。工人严禁未使用或错误使用任何安全器具（最高罚款 1,000 / 2,000 新元）；若在无合理理由下做出危及自身或他人安全健康的疏忽行为，最高可罚款 30,000 新元及/或监禁 2 年。",
+      expEn: "Correct Answer: C (False statement). Misusing safety devices carries up to $1,000/$2,000 fine, while negligent acts endangering safety/health carry up to $30,000 fine and/or 2 years jail."
+    },
+
+    // 后五题：车间场景实例（正向 + 反向）
+    {
+      group: "B组（第 6–10 题）：金属加工车间场景实操 / Workshop Scenarios",
+      type: "neg",
+      tagText: "反向题 | 场景 1：机器防护罩",
+      qZh: "6. 【车间场景·反向题】金属加工车间里，小李为了加快冲压件送料速度，打算拆掉机器的光电保护幕和防护罩。面对这一做法，下列哪项认识是【错误】的？",
+      qEn: "[Workshop · Negative] In a metal workshop, Ali wants to remove the machine guard and light curtain to feed parts faster. Which view is WRONG?",
+      options: [
+        "A. 绝对不能拆除安全防护装置，必须保持完好有效 / Never remove safety guards; they must remain intact and functional",
+        "B. 只要小李技术熟练、自己小心一点，拆掉防护罩赶工是可以接受的 / As long as Ali is skilled and careful, removing the guard to rush production is acceptable",
+        "C. 主管发现后必须立即制止并恢复防护装置 / The supervisor must stop him immediately and restore the guard",
+        "D. 拆除防护装置不仅违法，还极易导致断指或重伤事故 / Removing guards is illegal and risks severe hand/finger amputation"
+      ],
+      answer: 1,
+      expZh: "正确答案为 B（错误做法）。任何“图快、自信”都不能成为拆除安全装置的理由。员工和主管都有法定责任确保机械防护装置完整无损。",
+      expEn: "Correct Answer: B (Wrong practice). Experience or production pressure never justifies bypassing machine guards."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 场景 2：机器卡料与维修",
+      qZh: "7. 【车间场景·正向题】数控车床在加工过程中突然发生铁屑卡料，需要伸手进机台内部清理和检修。此时员工最正确的执行步骤是什么？",
+      qEn: "[Workshop · Positive] A CNC lathe jams with metal swarf and requires reaching inside to clear and repair it. What is the right action?",
+      options: [
+        "A. 直接按下暂停键，趁机器还没完全停稳赶紧伸手掏出铁屑 / Press pause and quickly reach in before the spindle stops",
+        "B. 让同事帮忙按住急停按钮，自己直接伸手进去维修 / Ask a colleague to hold the E-stop while reaching inside",
+        "C. 先停机并切断电源，严格执行上锁挂牌（LOTO）并确认零能量状态后再操作 / Shut down, isolate power, apply Lockout/Tagout (LOTO), and verify zero energy before reaching in",
+        "D. 用长铁棒在机器运转时直接伸进去拨动卡料 / Use a long metal bar to poke the jam while the machine is running"
+      ],
+      answer: 2,
+      expZh: "正确答案为 C。仅按暂停或急停按钮不能防止意外启动，清理卡料或检修前必须执行完整的 LOTO（断电、上锁、挂牌、测试确认零能量）。",
+      expEn: "Correct Answer: C. Pressing pause or E-stop is not enough; full LOTO (isolate, lock, tag, and verify zero energy) is mandatory before reaching into machinery."
+    },
+    {
+      group: null,
+      type: "neg",
+      tagText: "反向题 | 场景 3：动火作业（焊接/切割）",
+      qZh: "8. 【车间场景·反向题】工人需要在靠近油漆桶和纸箱的维修区进行临时电焊切割（动火作业 Hot Work）。下列哪一项是员工【不应该执行】的行为？",
+      qEn: "[Workshop · Negative] A worker needs to perform welding/cutting (Hot Work) near paint drums and cartons. Which action should NOT be done?",
+      options: [
+        "A. 作业前申请并获得批准的动火工作许可证（PTW） / Obtain an approved Hot Work Permit-to-Work (PTW) before starting",
+        "B. 将周围的油漆桶、纸箱等易燃物移走或用防火毯严密遮盖 / Remove flammable paint drums/cartons or cover them with fire blankets",
+        "C. 在现场备好合格的灭火器并安排看火员（Fire Watch） / Keep a suitable extinguisher on site and assign a Fire Watch",
+        "D. 因为只需要焊 3 分钟，直接戴上面罩就开始焊接，省去申请 PTW 的时间 / Since it only takes 3 minutes, put on a welding shield and start immediately without a PTW"
+      ],
+      answer: 3,
+      expZh: "正确答案为 D（不应该执行）。火花飞溅只需几秒就能引燃周围油漆与纸箱，无论作业时间多短，高风险动火作业必须先获批 PTW 并清除易燃物。",
+      expEn: "Correct Answer: D (Should NOT be done). Sparks can ignite flammables in seconds; an approved PTW and hazard clearance are mandatory regardless of job duration."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 场景 4：角磨机与 PPE 佩戴",
+      qZh: "9. 【车间场景·正向题】张师傅准备使用手持式角磨机（Angle Grinder）打磨金属焊缝。开工前检查发现砂轮片有轻微裂纹，且护目镜找不到。他应该怎么做？",
+      qEn: "[Workshop · Positive] Master Zhang is about to grind a metal weld with an angle grinder. He notices a hairline crack on the disc and cannot find safety goggles. What should he do?",
+      options: [
+        "A. 裂纹很小没关系，先戴普通近视眼镜顶替护目镜把活干完 / Use the slightly cracked disc and wear regular prescription glasses to finish the job",
+        "B. 立即停止使用，更换完好无损的合格砂轮片，并领用合格护目镜与面罩后再开工 / Stop immediately, replace the cracked disc with a sound one, and wear proper goggles and face shield before starting",
+        "C. 站在下风口眯着眼睛打磨，避免铁屑飞进眼睛 / Stand downwind and squint while grinding to avoid sparks",
+        "D. 拆掉角磨机的保护罩这样看得更清楚 / Remove the grinder's wheel guard to see more clearly"
+      ],
+      answer: 1,
+      expZh: "正确答案为 B。高速旋转的裂纹砂轮片极易爆裂伤人，普通眼镜无法防飞溅冲击；必须更换合格砂轮片并佩戴双层眼面部防护（护目镜+面罩）。",
+      expEn: "Correct Answer: B. A cracked disc can shatter at high speed, and regular glasses offer no impact protection. Replace the disc and wear both safety goggles and a face shield."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 场景 5：起吊作业与现场安全",
+      qZh: "10. 【车间场景·正向题】车间行车（Overhead Crane）正在吊运一块重型钢板前往加工区，作为现场员工，下列哪项做法完全符合安全规范？",
+      qEn: "[Workshop · Positive] An overhead crane is lifting a heavy steel plate across the workshop. As a worker on site, which action follows safety rules?",
+      options: [
+        "A. 为了抄近路，快速从悬吊的钢板下方跑过去 / Run quickly underneath the suspended steel plate to take a shortcut",
+        "B. 用手直接扶着悬空摆动的钢板走动调整方向 / Hold the swinging suspended plate directly with bare hands to guide it",
+        "C. 远离吊装警戒区，绝不站在悬吊物下方，配合信号员并使用牵引绳（Tagline）控制方向 / Stay clear of the lifting zone, never walk under suspended loads, and use a tagline to guide the load",
+        "D. 吊运前发现钢丝绳有断丝，觉得还能撑一次就继续吊运 / Continue lifting even after noticing broken wires on the sling"
+      ],
+      answer: 2,
+      expZh: "正确答案为 C。严禁任何人站在或穿过悬吊物下方，引导重物应使用牵引绳（Tagline）保持安全距离，发现索具破损必须立即停用报废。",
+      expEn: "Correct Answer: C. Never stand or walk under a suspended load, always use a tagline to control load swing from a safe distance, and reject damaged slings."
     }
   ];
 
@@ -343,8 +499,20 @@
     const container = document.getElementById("quiz-container");
     container.innerHTML = "";
     questions.forEach((item, qIdx) => {
+      if (item.group) {
+        const groupLabel = document.createElement("div");
+        groupLabel.className = "quiz-group-label";
+        groupLabel.textContent = item.group;
+        container.appendChild(groupLabel);
+      }
+
       const card = document.createElement("div");
       card.className = "quiz-card";
+
+      const tag = document.createElement("span");
+      tag.className = `q-tag ${item.type === "pos" ? "pos" : "neg"}`;
+      tag.textContent = item.tagText;
+      card.appendChild(tag);
 
       const header = document.createElement("div");
       header.className = "q-header";
@@ -375,7 +543,7 @@
   }
 
   function selectOption(qIdx, selectedIdx) {
-    if (userAnswers[qIdx] !== null) return; // 每题锁定首次选择
+    if (userAnswers[qIdx] !== null) return;
     userAnswers[qIdx] = selectedIdx;
     answeredCount++;
 
@@ -406,7 +574,7 @@
     if (answeredCount === questions.length) {
       if (score === questions.length) {
         msgEl.textContent = "满分通过！安全意识非常棒！/ Full marks! Excellent safety awareness!";
-      } else if (score >= 3) {
+      } else if (score >= 7) {
         msgEl.textContent = "表现不错，建议查看错题解析巩固要点。/ Good job! Review the explanations for any missed items.";
       } else {
         msgEl.textContent = "建议重新阅读上方要点卡片后再测一次！/ Please review the key points above and try again!";
