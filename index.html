@@ -70,11 +70,6 @@
       color: #fff;
       border-color: var(--primary);
     }
-    .nav-btn.locked {
-      color: #6b7280;
-      background: #f3f4f6;
-      cursor: not-allowed;
-    }
 
     .container {
       max-width: 720px;
@@ -274,7 +269,7 @@
 <nav class="module-nav">
   <button id="nav-m1" class="nav-btn active" onclick="switchModule(1)">1. 责任与罚款</button>
   <button id="nav-m2" class="nav-btn" onclick="switchModule(2)">2. 隐患认识与防范</button>
-  <button id="nav-m3" class="nav-btn locked" onclick="alert('第三部分【火灾与逃生】即将推出，敬请期待！\nPart 3: Fire Safety & Evacuation coming soon!')">3. 火灾与逃生 🔒</button>
+  <button id="nav-m3" class="nav-btn" onclick="switchModule(3)">3. 火灾与逃生</button>
 </nav>
 
 <main class="container">
@@ -344,7 +339,6 @@
   <section id="panel-2" class="module-panel">
     <h2 class="section-title">第二部分：隐患认识与防范要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 2: Hazard Identification & Prevention</span></h2>
 
-    <!-- 卡片 1：Hazard 与 Risk 的区别 + 2 个案例 -->
     <div class="card">
       <span class="badge">卡片 1 · 核心概念 Hazard vs Risk</span>
       <h3>危险源（Hazard）与风险（Risk）的区别<div class="en">Difference Between Hazard and Risk</div></h3>
@@ -364,7 +358,6 @@
       </div>
     </div>
 
-    <!-- 卡片 2：常见金属加工车间隐患 -->
     <div class="card">
       <span class="badge">卡片 2 · 现场常见隐患 Workshop Hazards</span>
       <h3>常见金属加工车间隐患（8 大类）<div class="en">Common Metalworking Workshop Hazards (8 Categories)</div></h3>
@@ -380,7 +373,6 @@
       </ul>
     </div>
 
-    <!-- 卡片 3：防范措施 -->
     <div class="card">
       <span class="badge">卡片 3 · 防范与控制措施 Control Measures</span>
       <h3>常见安全隐患防范措施<div class="en">Key Hazard Control & Prevention Measures</div></h3>
@@ -400,6 +392,79 @@
       <div class="score-num" id="score-display-2">0 / 40</div>
       <div id="score-msg-2" style="font-size:0.92rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
       <button class="reset-btn" onclick="resetQuiz(2)">重新作答 / Reset Part 2</button>
+    </div>
+  </section>
+
+  <!-- ==================== 第三部分：火灾与逃生 ==================== -->
+  <section id="panel-3" class="module-panel">
+    <h2 class="section-title">第三部分：火灾与逃生要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 3: Fire Safety & Evacuation</span></h2>
+
+    <!-- 卡片 1：火灾的基本原理 -->
+    <div class="card">
+      <span class="badge">卡片 1 · 火灾基本原理 Fire Fundamentals</span>
+      <h3>燃烧条件与焊接/化学品间距控制<div class="en">Fire Triangle / Tetrahedron & Hot Work Separation</div></h3>
+      <ul class="point-list">
+        <li><strong>火灾四要素（火三角 + 链式反应）：</strong>燃烧需要<strong>可燃物（Fuel）</strong>、<strong>助燃物/氧气（Oxygen）</strong>、<strong>点火源（Ignition Source）</strong>以及<strong>自由基链式反应（Chemical Chain Reaction）</strong>。移除其中任一要素即可扑灭或阻止火灾。<div class="en">Fire requires Fuel, Oxygen/oxidiser, an Ignition Source, and a Chemical Chain Reaction. Removing any element stops or extinguishes fire.</div></li>
+        <li><strong>焊接/动火与化学品间距控制：</strong>电焊、气割、打磨产生的火花和高温飞溅物极易引燃易燃液体、气体或可燃物。动火前必须清除或隔离周围易燃化学品，保持足够的安全间距，必要时使用防火毯遮挡并配备灭火器材。<div class="en">Sparks and heat from welding, cutting, or grinding can easily ignite flammable liquids, gases, or combustibles. Clear or isolate flammables, maintain safe separation distances, and use fire blankets where needed.</div></li>
+        <li><strong>“先逃生、再灭火”原则：</strong>人身安全永远第一位。听到火警或火势扩大、烟雾浓密时，应立即逃生至集合点；只有在<strong>火势初起、确认自身安全且受过灭火器培训/具资质</strong>时，才可在确保退路畅通下尝试灭火。<div class="en">Life safety comes first. Evacuate to the assembly area immediately upon fire alarm, heavy smoke, or spreading fire; use a fire extinguisher only for small incipient fires when safe, trained/authorised, and with a clear escape route.</div></li>
+      </ul>
+    </div>
+
+    <!-- 卡片 2：灭火器的类别和应用 -->
+    <div class="card">
+      <span class="badge">卡片 2 · 灭火器类别与选用 Fire Extinguishers</span>
+      <h3>常见灭火器的类别与适用范围<div class="en">Types & Applications of Fire Extinguishers</div></h3>
+      <ul class="point-list">
+        <li><strong>干粉灭火器（Dry Powder / ABC）：</strong>适用于 A 类普通固体、B 类易燃液体、C 类可燃气体及带电电气设备初起火灾，灭火快，但喷射后粉尘较大、易影响视线。<div class="en">Suitable for Class A solids, Class B flammable liquids, Class C gases, and electrical fires. Fast-acting, though powder reduces visibility and leaves residue.</div></li>
+        <li><strong>二氧化碳灭火器（CO₂）：</strong>适用于电气设备及精密仪器火灾，不留残留物、不导电；但降温易复燃，且在狭小密闭空间大量喷射可能导致缺氧，使用时切勿握住喷筒金属管防冻伤。<div class="en">Suitable for electrical equipment and sensitive electronics with no residue and non-conductive discharge. Avoid confined spaces due to oxygen displacement, and never hold the metal horn due to cold burns.</div></li>
+        <li><strong>水基 / 泡沫灭火器（Water / Foam）：</strong>水基型主要用于 A 类固体火灾（木材、纸张、布料等），<strong>严禁用于带电设备或油类/易燃液体火灾</strong>；泡沫型适用于 A 类和 B 类液体火灾，但同样不可用于带电设备。<div class="en">Water is for Class A solids—never use on live electrical or flammable liquid fires. Foam suits Class A and Class B liquids, but not live electrical equipment.</div></li>
+      </ul>
+    </div>
+
+    <!-- 卡片 3：逃生知识（RACE 与 PASS） -->
+    <div class="card">
+      <span class="badge">卡片 3 · 应急逃生与灭火口诀 RACE & PASS</span>
+      <h3>逃生与灭火操作口诀：RACE 与 PASS<div class="en">Emergency Response & Extinguisher Mnemonics: RACE & PASS</div></h3>
+      <div class="case-box">
+        <strong class="case-title">遇到火警/火灾应急行动：RACE</strong>
+        <div>
+          <strong>R – Rescue / Report（救援与上报）：</strong>在安全前提下协助受困人员远离危险，并立即报告/通报现场人员与应急负责人。<br>
+          <strong>A – Alarm（触发警报）：</strong>按下火警手动报警按钮或大声发出警报，通知全员疏散。<br>
+          <strong>C – Contain / Confine（围堵阻隔）：</strong>在安全情况下随手关闭房门/防火门，阻挡火势与浓烟蔓延。<br>
+          <strong>E – Evacuate / Extinguish（撤离 / 灭火）：</strong>听从指令沿安全通道撤离至<strong>集合点（Assembly Point）</strong>；仅在安全且具备资质/培训时方可灭火，切勿贪恋财物。
+        </div>
+        <div class="en">
+          <strong>R – Rescue / Report:</strong> Assist endangered persons if safe and report immediately.<br>
+          <strong>A – Alarm:</strong> Sound/activate the fire alarm to alert everyone.<br>
+          <strong>C – Contain / Confine:</strong> Close doors if safe to limit smoke and fire spread.<br>
+          <strong>E – Evacuate / Extinguish:</strong> Evacuate via safe exits to the <strong>Assembly Point</strong>; extinguish only if safe and trained/authorised.
+        </div>
+      </div>
+      <div class="case-box">
+        <strong class="case-title">使用灭火器四步法：PASS</strong>
+        <div>
+          <strong>P – Pull（拔）：</strong>拔出灭火器安全销，破坏铅封/保险。<br>
+          <strong>A – Aim（瞄）：</strong>喷嘴对准火源<strong>根部（Base of the fire）</strong>。<br>
+          <strong>S – Squeeze（压）：</strong>握紧压把释放灭火剂。<br>
+          <strong>S – Sweep（扫）：</strong>喷嘴左右扫射覆盖火源根部，直至火焰熄灭并警惕复燃。
+        </div>
+        <div class="en">
+          <strong>P – Pull</strong> the safety pin.<br>
+          <strong>A – Aim</strong> the nozzle at the <strong>base of the fire</strong>.<br>
+          <strong>S – Squeeze</strong> the operating lever/handle.<br>
+          <strong>S – Sweep</strong> side to side across the base until extinguished, watching for re-ignition.
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">随堂自测：四选一互动练习（共 10 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Fire Safety & Evacuation Scenarios (10 Questions)</span></h2>
+    <div id="quiz-container-3"></div>
+
+    <div class="score-box">
+      <div>第三部分当前得分 / Part 3 Score</div>
+      <div class="score-num" id="score-display-3">0 / 10</div>
+      <div id="score-msg-3" style="font-size:0.92rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
+      <button class="reset-btn" onclick="resetQuiz(3)">重新作答 / Reset Part 3</button>
     </div>
   </section>
 </main>
@@ -487,8 +552,6 @@
       expZh: "正确答案为 C（该说法错误）。工人严禁未使用或错误使用任何安全器具（最高罚款 1,000 / 2,000 新元）；若在无合理理由下做出危及自身或他人安全健康的疏忽行为，最高可罚款 30,000 新元及/或监禁 2 年。",
       expEn: "Correct Answer: C (False statement). Misusing safety devices carries up to $1,000/$2,000 fine, while negligent acts endangering safety/health carry up to $30,000 fine and/or 2 years jail."
     },
-
-    // 后五题：车间场景实例（正向 + 反向）
     {
       group: "B组（第 6–10 题）：金属加工车间场景实操 / Workshop Scenarios",
       type: "neg",
@@ -571,9 +634,8 @@
     }
   ];
 
-  // ==================== 第二部分题库（40 题：1–20 隐患辨识，21–40 防范措施） ====================
+  // ==================== 第二部分题库（40 题） ====================
   const questionsPart2 = [
-    // -------- 第一阶段：第 1–20 题 隐患辨识与风险判断 --------
     {
       group: "阶段一（第 1–20 题）：隐患辨识与风险判断 / Stage 1: Hazard Identification & Risk Awareness",
       type: "pos",
@@ -894,8 +956,6 @@
       expZh: "正确答案为 A。现场同时存在液体致滑（STF）、带电线缆遇水触电风险以及化学品存放风险，需要多管齐下及时处理。",
       expEn: "Correct Answer: A. The scene combines slip/trip, electrical shock in wet conditions, and chemical/flammable hazards."
     },
-
-    // -------- 第二阶段：第 21–40 题 防范措施正确选用 --------
     {
       group: "阶段二（第 21–40 题）：隐患防范措施正确选用 / Stage 2: Applying Effective Control Measures",
       type: "pos",
@@ -1218,22 +1278,189 @@
     }
   ];
 
+  // ==================== 第三部分题库（10 题：火灾与逃生实战场景） ====================
+  const questionsPart3 = [
+    {
+      group: "火灾与逃生实战场景（第 1–10 题）/ Fire Safety & Evacuation Scenarios",
+      type: "pos",
+      tagText: "正向题 | 场景 1：听到火警优先撤离",
+      qZh: "1. 车间内突然响起火警警报，但你所在的角落暂时还没看到明火。最正确的做法是什么？",
+      qEn: "The fire alarm sounds in the workshop, though no open flames are visible right where you are. What is the right action?",
+      options: [
+        "A. 优先离开现场，按疏散路线有序撤离到指定的集合点（Assembly Point），切勿停留或折返拿私人物品 / Leave the area first and evacuate via safe exit routes to the designated Assembly Point—do not linger or return for belongings",
+        "B. 认为只是误报，继续安心干活或打游戏 / Assume it is a false alarm and keep working or using your phone",
+        "C. 乘普通客梯/货梯快速下楼 / Take a regular lift/elevator to go down quickly",
+        "D. 躲进厕所或储物间等封闭小房间里 / Hide inside a closed toilet or storage room"
+      ],
+      answer: 0,
+      expZh: "正确答案为 A。听到火警应立即按 RACE 原则优先撤离至集合点，便于点名核对人数；切勿贪恋物品、躲进封闭小空间或搭乘普通电梯。",
+      expEn: "Correct Answer: A. Upon fire alarm, evacuate immediately to the Assembly Point for headcount; never linger, hide in small rooms, or use regular lifts."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 场景 2：员工衣服着火",
+      qZh: "2. 旁边工友的工作服不小心溅上火花着火了，正在惊慌奔跑。最正确的急救处理方式是什么？",
+      qEn: "A colleague's work clothes catch fire from sparks and they start running in panic. What is the right immediate response?",
+      options: [
+        "A. 劝阻奔跑（越跑火势越大），迅速引导或协助其“停下、躺下、打滚（Stop, Drop & Roll）”扑灭火苗，或用灭火毯覆盖隔绝空气 / Stop them from running (running fans the flames), get them to Stop, Drop, and Roll, or smother flames with a fire blanket",
+        "B. 用干粉灭火器直接对着工友脸部猛喷 / Spray a dry powder extinguisher directly at their face",
+        "C. 让他们赶紧跑进密闭储物间里 / Tell them to run into a closed storage room",
+        "D. 在旁边拍视频记录过程 / Record a video of the incident"
+      ],
+      answer: 0,
+      expZh: "正确答案为 A。衣服着火切忌奔跑，应立即制止奔跑并采用“停、躺、滚（Stop, Drop & Roll）”或灭火毯隔绝氧气灭火，随后及时冷却与就医。",
+      expEn: "Correct Answer: A. Never run with burning clothes; use Stop, Drop, and Roll or a fire blanket to smother flames, then cool burns and seek medical help."
+    },
+    {
+      group: null,
+      type: "neg",
+      tagText: "反向题 | 场景 3：焊接与化学品间距控制",
+      qZh: "3. 【反向题】准备在金属构件上进行焊接或气割作业时，关于“焊接与易燃化学品的间距及隔离控制”，下列哪项做法是【错误】的？",
+      qEn: "[Negative] Before welding or cutting metal, regarding separation distance and controls from flammable chemicals, which practice is WRONG?",
+      options: [
+        "A. 作业前清理周围易燃溶剂、油漆桶与可燃杂物，保持足够安全间距 / Clear nearby flammable solvents, paint drums, and combustibles to maintain a safe distance",
+        "B. 无法移走或间距受限时，使用合格防火毯严密遮盖隔离并做好动火审批与监护 / Where items cannot be moved or distance is tight, shield with fire blankets with proper PTW and Fire Watch",
+        "C. 在距离敞口易燃溶剂桶仅 1–2 米且无任何隔离防护的情况下直接点火焊接 / Start welding right next to an open flammable solvent drum without separation or shielding",
+        "D. 在动火点附近备妥适用且完好的灭火器 / Keep suitable, serviceable fire extinguishers ready near the hot work area"
+      ],
+      answer: 2,
+      expZh: "正确答案为 C（错误做法）。焊接火花和高温极易引燃易燃溶剂与挥发气体，严禁在靠近易燃化学品且无隔离的情况下动火。",
+      expEn: "Correct Answer: C (Wrong). Welding sparks can ignite flammable liquids/vapours; never weld near unshielded flammables."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 场景 4：设备着火处置",
+      qZh: "4. 车间内一台通电的配电箱或数控设备冒烟起火，火势尚小且退路畅通。如果你具备资质且确认安全，应如何处置？",
+      qEn: "An electrical panel or CNC machine smokes and catches fire on a small scale with a clear escape route. If you are trained/authorised and safe, what should you do?",
+      options: [
+        "A. 先触发警报/通知他人，在确保自身安全前提下切断电源（如安全可行），选用适合电气火灾的灭火器（如 CO₂ 或干粉）按 PASS 灭火；若火势变大立即撤离 / Raise alarm, cut power if safe to do so, use a suitable extinguisher (CO₂ or dry powder) via PASS, and evacuate immediately if fire grows",
+        "B. 直接提一桶自来水泼向带电配电箱 / Throw a bucket of water directly onto a live electrical panel",
+        "C. 背对逃生门蹲在设备正前方灭火 / Crouch directly in front of the fire with your back to the exit",
+        "D. 不报警也不通知任何人，自己偷偷摸黑灭完就算了 / Do not sound the alarm or tell anyone and keep it secret"
+      ],
+      answer: 0,
+      expZh: "正确答案为 A。带电设备起火严禁用水泼救（防触电），应先报警、安全断电，选用 CO₂ 或干粉按 PASS 扑救，火势失控立即撤离。",
+      expEn: "Correct Answer: A. Never throw water on live electrical fires; sound alarm, isolate power if safe, use CO₂ or dry powder via PASS, and evacuate if it spreads."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 场景 5：化学品着火处置",
+      qZh: "5. 现场发生小范围易燃液体/化学品起火，下列哪项做法最符合安全规范？",
+      qEn: "A small flammable liquid/chemical fire breaks out on site. Which action best follows safety rules?",
+      options: [
+        "A. 立即发出警报；在确保安全且具备资质时，使用适用的灭火器（如干粉或泡沫，切忌盲目用水冲散流淌火）灭火，若火势扩大或烟雾浓烈则立即撤离到集合点 / Sound alarm; if safe and trained/authorised, use a suitable extinguisher (dry powder/foam—avoid spreading burning liquid with water), or evacuate to the Assembly Point immediately",
+        "B. 用普通清水猛冲导致着火液体四处流淌扩大火势 / Splash plain water to spread burning liquid further",
+        "C. 凑近深吸一口气观察是什么化学品在烧 / Lean in and take a deep breath to see what chemical is burning",
+        "D. 堵住所有逃生门防止烟雾飘出去 / Lock or block exit doors so smoke stays inside"
+      ],
+      answer: 0,
+      expZh: "正确答案为 A。易燃液体火灾盲目用水可能导致火势随液体扩散；应先报警，在安全且具备资质时用合适灭火器扑救，否则立即撤离至集合点。",
+      expEn: "Correct Answer: A. Plain water can spread burning liquids; raise alarm, use suitable extinguisher (dry powder/foam) if safe and authorised, or evacuate to the Assembly Point."
+    },
+    {
+      group: null,
+      type: "neg",
+      tagText: "反向题 | 场景 6：使用灭火器的前提条件",
+      qZh: "6. 【反向题】关于“员工使用灭火器灭火”，下列哪一项说法是【错误】的？",
+      qEn: "[Negative] Regarding 'workers using a fire extinguisher', which statement is FALSE?",
+      options: [
+        "A. 只有在火势处于初起小范围、自身安全有保障且具备相关培训/资质时才应使用灭火器 / Extinguishers should only be used on small incipient fires when safe and the person is trained/authorised",
+        "B. 灭火时应站在上风方向，并确保身后有清晰的逃生退路 / Stand upwind and ensure a clear escape path behind you",
+        "C. 即使火势已经很大、浓烟滚滚封住了退路，也应该拼命留下来把整罐灭火器喷完再跑 / Even when fire is large and smoke blocks the exit, stay behind to empty the extinguisher before leaving",
+        "D. 发现灭火器压力不足、插销损坏或过期应及时报告更换 / Report extinguishers with low pressure, damaged pins, or expired checks for replacement"
+      ],
+      answer: 2,
+      expZh: "正确答案为 C（错误说法）。生命安全高于一切，一旦火势扩大或退路受阻，绝不能恋战，应立即撤离到集合点。",
+      expEn: "Correct Answer: C (False). Life safety comes first—if the fire grows or escape is threatened, evacuate immediately rather than continuing to fight it."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 场景 7：PASS 操作要点",
+      qZh: "7. 当你在安全条件下使用灭火器扑救初起火源时，按 PASS 口诀，喷嘴应该对准哪里并如何移动？",
+      qEn: "When using a fire extinguisher safely on a small fire under PASS, where should you aim and how should you move the nozzle?",
+      options: [
+        "A. 对准火焰最顶端的烟雾上下乱晃 / Aim at the top of the flames and wave up and down randomly",
+        "B. 对准火源根部（Base of the fire），左右扫射（Sweep）并逐步向前推进，直至火灭 / Aim at the base of the fire and sweep side to side moving forward until extinguished",
+        "C. 对准天花板喷射让灭火剂往下掉 / Aim at the ceiling so the agent falls down",
+        "D. 不拔安全销直接用力压把手 / Squeeze the handle hard without pulling the safety pin"
+      ],
+      answer: 1,
+      expZh: "正确答案为 B。PASS 的核心是：Pull（拔销）→ Aim at the base（对准火源根部）→ Squeeze（压把）→ Sweep（左右扫射）。",
+      expEn: "Correct Answer: B. PASS means Pull the pin, Aim at the base of the fire, Squeeze the lever, and Sweep side to side."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 场景 8：集合点点名与秩序",
+      qZh: "8. 听到火警撤离到指定的集合点（Assembly Point）后，员工最正确的做法是什么？",
+      qEn: "After evacuating to the designated Assembly Point upon a fire alarm, what is the right action for workers?",
+      options: [
+        "A. 配合主管或应急人员清点人数，汇报是否有人失踪，未经允许不擅自离开集合点或返回危险区 / Assist supervisors/wardens with headcount, report any missing persons, and do not leave the assembly point or re-enter without clearance",
+        "B. 到了集合点立刻开车回家，不告诉任何人 / Drive home immediately upon reaching the assembly point without telling anyone",
+        "C. 趁乱跑回车间拿手机或工具箱 / Slip back into the workshop to grab a phone or toolbox",
+        "D. 站在消防车通道正中央围观 / Stand right in the middle of the fire engine access lane to watch"
+      ],
+      answer: 0,
+      expZh: "正确答案为 A。集合点用于核对人员是否全部安全撤离并保持救援通道畅通，严禁擅自离开或私自折返。",
+      expEn: "Correct Answer: A. The Assembly Point enables accurate headcounts and keeps emergency lanes clear; never leave or re-enter without authorisation."
+    },
+    {
+      group: null,
+      type: "neg",
+      tagText: "反向题 | 场景 9：烟雾环境逃生",
+      qZh: "9. 【反向题】疏散途中遇到走廊或通道有烟雾时，下列哪一项逃生做法是【错误】的？",
+      qEn: "[Negative] If you encounter smoke along a corridor or exit route during evacuation, which action is WRONG?",
+      options: [
+        "A. 尽量压低身体姿势（必要时弯腰或低姿前行），因为热烟和有毒气体往往聚集在上方 / Stay low (crouch/crawl if needed) as hot smoke and toxic gases rise toward the ceiling",
+        "B. 沿着墙壁或安全出口指示灯指引方向有序撤离 / Follow walls or exit signs toward a safe exit",
+        "C. 关门前若门把手发烫，说明门外可能有高温或火情，谨慎判断切勿盲目打开 / Check door temperature—a hot door warns of heat/fire on the other side",
+        "D. 迎着浓烟直立大步快跑，甚至推开他人抢先冲出 / Stand tall and sprint straight through thick smoke, pushing others aside"
+      ],
+      answer: 3,
+      expZh: "正确答案为 D（错误做法）。浓烟中直立吸气易吸入有毒烟气，推搡他人更会引发踩踏事故，应低姿有序撤离。",
+      expEn: "Correct Answer: D (Wrong). Standing upright in thick smoke increases inhalation of toxic gases, and pushing risks trampling; move low and orderly."
+    },
+    {
+      group: null,
+      type: "pos",
+      tagText: "正向题 | 场景 10：RACE 综合应急判断",
+      qZh: "10. 结合 RACE 应急口诀，车间突发火情时，下列哪一项对“C（Contain / 围堵阻隔）”的理解最准确？",
+      qEn: "Under the RACE emergency response steps, which best explains 'C – Contain / Confine' during a workplace fire?",
+      options: [
+        "A. 在确保自身安全的情况下随手关闭门窗/防火门，有助于限制火势蔓延和浓烟扩散，为人员撤离争取时间 / Closing doors/fire doors when safe helps contain fire and smoke spread, buying time for evacuation",
+        "B. 把所有窗户都打开让风把火吹大 / Open all windows so wind fans the fire",
+        "C. 把易燃物推到逃生通道门口堵住 / Push flammables in front of escape doors",
+        "D. 切断所有应急照明电源 / Turn off all emergency lighting"
+      ],
+      answer: 0,
+      expZh: "正确答案为 A。在安全前提下关闭门扇有助于阻隔烟火扩散，延缓火势蔓延并保护疏散通道。",
+      expEn: "Correct Answer: A. Closing doors when safe helps limit fire and smoke spread and protects evacuation routes."
+    }
+  ];
+
   // ==================== 状态与渲染逻辑 ====================
   const state = {
     1: { score: 0, answered: 0, answers: new Array(questionsPart1.length).fill(null) },
-    2: { score: 0, answered: 0, answers: new Array(questionsPart2.length).fill(null) }
+    2: { score: 0, answered: 0, answers: new Array(questionsPart2.length).fill(null) },
+    3: { score: 0, answered: 0, answers: new Array(questionsPart3.length).fill(null) }
   };
 
   function switchModule(modNum) {
-    document.getElementById("nav-m1").classList.toggle("active", modNum === 1);
-    document.getElementById("nav-m2").classList.toggle("active", modNum === 2);
-    document.getElementById("panel-1").classList.toggle("active", modNum === 1);
-    document.getElementById("panel-2").classList.toggle("active", modNum === 2);
+    [1, 2, 3].forEach((n) => {
+      document.getElementById(`nav-m${n}`).classList.toggle("active", n === modNum);
+      document.getElementById(`panel-${n}`).classList.toggle("active", n === modNum);
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function getQuestionsByPart(partNum) {
-    return partNum === 1 ? questionsPart1 : questionsPart2;
+    if (partNum === 1) return questionsPart1;
+    if (partNum === 2) return questionsPart2;
+    return questionsPart3;
   }
 
   function renderQuiz(partNum) {
@@ -1349,6 +1576,7 @@
 
   renderQuiz(1);
   renderQuiz(2);
+  renderQuiz(3);
 </script>
 
 </body>
