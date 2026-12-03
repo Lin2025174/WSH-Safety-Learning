@@ -40,6 +40,39 @@
     header h1 { font-size: 1.35rem; margin-bottom: 4px; }
     header p { font-size: 0.92rem; opacity: 0.95; }
 
+    /* 时段状态横幅 */
+    .session-banner {
+      background: #fef3c7;
+      color: #92400e;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-bottom: 1px solid #fde68a;
+    }
+
+    /* 未开放/已结束锁定页 */
+    .closed-screen {
+      display: none;
+      max-width: 640px;
+      margin: 36px auto;
+      padding: 28px 20px;
+      background: #fff;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    .closed-screen h2 {
+      color: #b45309;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+    .closed-screen p {
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+
     /* 三大模块导航栏 */
     .module-nav {
       display: flex;
@@ -265,211 +298,279 @@
   <p>Workplace Safety & Health (WSH) Mobile Learning</p>
 </header>
 
-<!-- 三大模块导航 -->
-<nav class="module-nav">
-  <button id="nav-m1" class="nav-btn active" onclick="switchModule(1)">1. 责任与罚款</button>
-  <button id="nav-m2" class="nav-btn" onclick="switchModule(2)">2. 隐患认识与防范</button>
-  <button id="nav-m3" class="nav-btn" onclick="switchModule(3)">3. 火灾与逃生</button>
-</nav>
+<div id="session-banner" class="session-banner"></div>
 
-<main class="container">
-  <!-- ==================== 第一部分：责任与罚款 ==================== -->
-  <section id="panel-1" class="module-panel active">
-    <h2 class="section-title">第一部分：WSH Act 责任与违规处罚要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 1: Duties & Penalties under the WSH Act</span></h2>
+<!-- 非开放时段提示界面 -->
+<div id="closed-screen" class="closed-screen">
+  <h2 id="closed-title">本时段课堂互动练习暂未开放 / Session Closed</h2>
+  <p id="closed-desc-zh"></p>
+  <p id="closed-desc-en" class="en"></p>
+</div>
 
-    <div class="card">
-      <span class="badge">利益相关方责任 Stakeholder Duties</span>
-      <h3>各方安全职责（雇主、主管、雇员及第三方）</h3>
-      <ul class="point-list">
-        <li><strong>雇主（Employer）：</strong>提供安全环境与设备、做足风险评估（RA）、实施安全工作程序（SWP）、提供充分培训与监督，并免费提供合格 PPE。<div class="en">Provide safe workplace/equipment, conduct RA, implement SWP, train/supervise workers, and provide suitable PPE free of charge.</div></li>
-        <li><strong>主管（Supervisor）：</strong>落实安全措施，监督工人遵守 SWP 并正确佩戴 PPE，及时纠正不安全行为。<div class="en">Enforce safety rules on site, ensure workers follow SWP and wear PPE properly, and stop unsafe acts immediately.</div></li>
-        <li><strong>雇员/工人（Employee）：</strong>遵守安全规定、正确使用不篡改安全装置与 PPE、不危及自己或他人，发现隐患立即报告。<div class="en">Follow SWP, use PPE properly without tampering with safety devices, protect self/others, and report hazards.</div></li>
-        <li><strong>第三方（Suppliers / Manufacturers / Installers）：</strong>供应商、制造商及安装人员必须确保所提供的机械或物质在正确使用时安全无害，并提供安全使用说明。<div class="en">Suppliers, manufacturers & installers must ensure machinery/substances are safe when properly used and provide safety information.</div></li>
-      </ul>
-    </div>
+<!-- 正常学习主区域 -->
+<div id="app-wrapper">
+  <!-- 三大模块导航 -->
+  <nav class="module-nav">
+    <button id="nav-m1" class="nav-btn active" onclick="switchModule(1)">1. 责任与罚款</button>
+    <button id="nav-m2" class="nav-btn" onclick="switchModule(2)">2. 隐患认识与防范</button>
+    <button id="nav-m3" class="nav-btn" onclick="switchModule(3)">3. 火灾与逃生</button>
+  </nav>
 
-    <div class="card">
-      <span class="badge">违规处罚标准 Penalties</span>
-      <h3>WSH Act 违规处罚对照表</h3>
-      <table class="penalty-table">
-        <thead>
-          <tr>
-            <th>违法者类别<br><span style="font-weight:normal;">Offender</span></th>
-            <th>最大罚款金额<br><span style="font-weight:normal;">Max Fine</span></th>
-            <th>最高监禁期与条件<br><span style="font-weight:normal;">Max Jail & Condition</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>个人</strong><br>（导致他人死亡）<br><span class="en">Individual (causing death)</span></td>
-            <td>a. 第 1 次违法：<span class="fine-1st">200,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">400,000 新元</span></td>
-            <td><strong>2 年</strong><br>（任一项或两项）</td>
-          </tr>
-          <tr>
-            <td><strong>法人团体</strong><br><span class="en">Body Corporate</span></td>
-            <td>a. 第 1 次违法：<span class="fine-1st">500,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">100 万新元</span></td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td><strong>工人</strong><br>未使用个人防护装备或错误使用任何安全器具</td>
-            <td>a. 第 1 次违法：<span class="fine-1st">1,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">2,000 新元</span></td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td><strong>任何人员</strong><br>在没有合理理由的情况下，做出任何危及自身或他人安全或健康的疏忽行为</td>
-            <td><span class="fine-1st">30,000 新元</span></td>
-            <td><strong>2 年</strong><br>（任一项或两项）</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <main class="container">
+    <!-- ==================== 第一部分：责任与罚款 ==================== -->
+    <section id="panel-1" class="module-panel active">
+      <h2 class="section-title">第一部分：WSH Act 责任与违规处罚要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 1: Duties & Penalties under the WSH Act</span></h2>
 
-    <h2 class="section-title">随堂自测：四选一互动练习（共 10 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Single-Choice Questions (10 Questions)</span></h2>
-    <div id="quiz-container-1"></div>
-
-    <div class="score-box">
-      <div>第一部分当前得分 / Part 1 Score</div>
-      <div class="score-num" id="score-display-1">0 / 10</div>
-      <div id="score-msg-1" style="font-size:0.92rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
-      <button class="reset-btn" onclick="resetQuiz(1)">重新作答 / Reset Part 1</button>
-    </div>
-  </section>
-
-  <!-- ==================== 第二部分：隐患认识与防范 ==================== -->
-  <section id="panel-2" class="module-panel">
-    <h2 class="section-title">第二部分：隐患认识与防范要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 2: Hazard Identification & Prevention</span></h2>
-
-    <div class="card">
-      <span class="badge">卡片 1 · 核心概念 Hazard vs Risk</span>
-      <h3>危险源（Hazard）与风险（Risk）的区别<div class="en">Difference Between Hazard and Risk</div></h3>
-      <ul class="point-list">
-        <li><strong>危险源（Hazard）：</strong>具有潜在造成人员伤害、职业病、财产损坏或工作环境破坏根源的物品、状况或活动。<div class="en">Hazard: A source or situation with a potential for harm in terms of human injury or ill health, property damage, or damage to the environment.</div></li>
-        <li><strong>风险（Risk）：</strong>特定危险事件发生的<strong>可能性（Likelihood）</strong>与造成后果的<strong>严重程度（Severity）</strong>的结合。<div class="en">Risk: Combination of the likelihood of an occurrence of a hazardous event and the severity of injury or ill health that may be caused by the event.</div></li>
-      </ul>
-      <div class="case-box">
-        <strong class="case-title">案例 1：设备高速旋转（High-Speed Rotating Equipment）</strong>
-        <div><strong>危险源（Hazard）：</strong>砂轮机、车床主轴或传动皮带高速旋转。<br><strong>风险（Risk）：</strong>衣物、手套或手指卷入/绞伤，或碎裂飞出击伤人员的可能性与严重后果。</div>
-        <div class="en"><strong>Hazard:</strong> High-speed rotating grinding wheel, lathe spindle, or drive belt.<br><strong>Risk:</strong> Likelihood and severity of clothing, gloves, or fingers getting caught/entangled, or parts flying out and causing injury.</div>
+      <div class="card">
+        <span class="badge">利益相关方责任 Stakeholder Duties</span>
+        <h3>各方安全职责（雇主、主管、雇员及第三方）</h3>
+        <ul class="point-list">
+          <li><strong>雇主（Employer）：</strong>提供安全环境与设备、做足风险评估（RA）、实施安全工作程序（SWP）、提供充分培训与监督，并免费提供合格 PPE。<div class="en">Provide safe workplace/equipment, conduct RA, implement SWP, train/supervise workers, and provide suitable PPE free of charge.</div></li>
+          <li><strong>主管（Supervisor）：</strong>落实安全措施，监督工人遵守 SWP 并正确佩戴 PPE，及时纠正不安全行为。<div class="en">Enforce safety rules on site, ensure workers follow SWP and wear PPE properly, and stop unsafe acts immediately.</div></li>
+          <li><strong>雇员/工人（Employee）：</strong>遵守安全规定、正确使用不篡改安全装置与 PPE、不危及自己或他人，发现隐患立即报告。<div class="en">Follow SWP, use PPE properly without tampering with safety devices, protect self/others, and report hazards.</div></li>
+          <li><strong>第三方（Suppliers / Manufacturers / Installers）：</strong>供应商、制造商及安装人员必须确保所提供的机械或物质在正确使用时安全无害，并提供安全使用说明。<div class="en">Suppliers, manufacturers & installers must ensure machinery/substances are safe when properly used and provide safety information.</div></li>
+        </ul>
       </div>
-      <div class="case-box">
-        <strong class="case-title">案例 2：地板有油污（Oil Spill on Floor）</strong>
-        <div><strong>危险源（Hazard）：</strong>车间走道或机台旁地板上的润滑油、切削液或积水。<br><strong>风险（Risk）：</strong>员工走过时滑倒摔伤、撞击设备甚至骨折的可能性与严重后果。</div>
-        <div class="en"><strong>Hazard:</strong> Lubricating oil, cutting fluid, or water/liquid on walkway or machine-side floors.<br><strong>Risk:</strong> Likelihood and severity of workers slipping, falling, hitting equipment, or suffering fractures.</div>
+
+      <div class="card">
+        <span class="badge">违规处罚标准 Penalties</span>
+        <h3>WSH Act 违规处罚对照表</h3>
+        <table class="penalty-table">
+          <thead>
+            <tr>
+              <th>违法者类别<br><span style="font-weight:normal;">Offender</span></th>
+              <th>最大罚款金额<br><span style="font-weight:normal;">Max Fine</span></th>
+              <th>最高监禁期与条件<br><span style="font-weight:normal;">Max Jail & Condition</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>个人</strong><br>（导致他人死亡）<br><span class="en">Individual (causing death)</span></td>
+              <td>a. 第 1 次违法：<span class="fine-1st">200,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">400,000 新元</span></td>
+              <td><strong>2 年</strong><br>（任一项或两项）</td>
+            </tr>
+            <tr>
+              <td><strong>法人团体</strong><br><span class="en">Body Corporate</span></td>
+              <td>a. 第 1 次违法：<span class="fine-1st">500,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">100 万新元</span></td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td><strong>工人</strong><br>未使用个人防护装备或错误使用任何安全器具</td>
+              <td>a. 第 1 次违法：<span class="fine-1st">1,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">2,000 新元</span></td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td><strong>任何人员</strong><br>在没有合理理由的情况下，做出任何危及自身或他人安全或健康的疏忽行为</td>
+              <td><span class="fine-1st">30,000 新元</span></td>
+              <td><strong>2 年</strong><br>（任一项或两项）</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </div>
 
-    <div class="card">
-      <span class="badge">卡片 2 · 现场常见隐患 Workshop Hazards</span>
-      <h3>常见金属加工车间隐患（8 大类）<div class="en">Common Metalworking Workshop Hazards (8 Categories)</div></h3>
-      <ul class="point-list">
-        <li><strong>机械夹卷/切割（Mechanical Entanglement / Cutting）：</strong>未加防护的旋转轴、齿轮、冲压模、砂轮片、锯片及锋利金属毛刺。<div class="en">Unguarded rotating shafts, gears, stamping dies, grinding wheels, saw blades, and sharp metal burrs.</div></li>
-        <li><strong>电气漏电（Electrical Shock / Leakage）：</strong>破损电线、裸露接头、接线盒松动、潮湿环境使用电动工具或缺乏接地保护。<div class="en">Damaged cables, exposed conductors, loose junction boxes, using power tools in damp areas, or missing earthing/ELCB protection.</div></li>
-        <li><strong>叉车风险（Forklift Hazards）：</strong>叉车行驶与行人混行、转弯盲区、超速、货叉载人或货物遮挡视线。<div class="en">Mixed pedestrian and forklift traffic, blind corner turns, speeding, carrying passengers on forks, or obstructed vision.</div></li>
-        <li><strong>高处坠落（Fall from Height）：</strong>在平台、梯具、设备顶部或临边作业时无护栏、梯具不稳或未佩戴防坠落装备。<div class="en">Working on platforms, ladders, equipment tops, or open edges without guardrails, unstable ladders, or fall protection.</div></li>
-        <li><strong>密闭空间（Confined Space）：</strong>储罐、反应釜、地下管沟或深坑等出入口受限、通风不良，易积聚有毒气体、可燃气体或缺氧。<div class="en">Tanks, vessels, pits, or trenches with restricted entry/exit and poor ventilation, risking toxic/flammable gas or oxygen deficiency.</div></li>
-        <li><strong>化学品 SDS（Hazardous Chemicals & SDS）：</strong>切削油、清洗溶剂、防锈剂、焊烟或气体等，若未查阅安全数据表（SDS）或无清晰标签，易导致灼伤、中毒或燃烧。<div class="en">Cutting oils, solvents, rust inhibitors, welding fumes, or gases without consulting the Safety Data Sheet (SDS) or clear labels, risking burns, poisoning, or fire.</div></li>
-        <li><strong>滑倒绊倒 STF（Slips, Trips & Falls）：</strong>油渍/水渍、散落电缆/气管、杂物堆放通道、高低落差或照明不足。<div class="en">Oil/water spills, trailing cables or air hoses, cluttered walkways, level changes, or poor lighting.</div></li>
-        <li><strong>噪声与粉尘（Noise & Dust）：</strong>打磨、切割、气刨、冲压产生的高分贝噪声（易致永久性听力损失）及金属粉尘/烟雾（危害呼吸系统）。<div class="en">High noise from grinding, cutting, gouging, or stamping (risking hearing loss) and metal dust/fumes harming the respiratory system.</div></li>
-      </ul>
-    </div>
+      <h2 class="section-title">随堂自测：四选一互动练习（共 10 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Single-Choice Questions (10 Questions)</span></h2>
+      <div id="quiz-container-1"></div>
 
-    <div class="card">
-      <span class="badge">卡片 3 · 防范与控制措施 Control Measures</span>
-      <h3>常见安全隐患防范措施<div class="en">Key Hazard Control & Prevention Measures</div></h3>
-      <ul class="point-list">
-        <li><strong>安全作业许可证（Permit-to-Work, PTW）：</strong>针对<strong>密闭空间（Confined Space）、动火作业（Hot Work）、高处作业（Work at Height）</strong>等高风险活动，开工前必须经过风险评估、落实控制措施并取得书面批准的 PTW。<div class="en">For high-risk work such as confined space entry, hot work, and work at height, complete risk assessment, put controls in place, and obtain an approved PTW before starting.</div></li>
-        <li><strong>安全数据表（Safety Data Sheet, SDS）与标签：</strong>使用或储存任何化学品前，必须先查看 <strong>SDS</strong> 和容器标签，了解危害分类、急救措施、泄漏处理、灭火方式及所需 PPE。<div class="en">Before using or storing any chemical, check the SDS and container label for hazards, first aid, spill response, fire-fighting, and required PPE.</div></li>
-        <li><strong>上锁挂牌（Lockout / Tagout, LOTO）：</strong>对机器进行维修、清理卡料或保养前，必须切断能源（电、气、液、机械势能），上锁并挂牌，且<strong>测试确认零能量状态</strong>后方可作业。<div class="en">Before maintenance, clearing jams, or servicing machinery, isolate energy sources (electrical, pneumatic, hydraulic, mechanical), apply lock and tag, and verify zero energy state.</div></li>
-        <li><strong>工程与行政控制 + PPE：</strong>优先采用消除、替代、固定防护罩、局部排风除尘、人车分流与安全工作程序（SWP），最后配合作业匹配且合格的 PPE（护目镜/面罩、耳塞/耳罩、防砸鞋、防割/防化手套、安全带等）。<div class="en">Prioritise elimination, substitution, fixed guards, local exhaust ventilation, traffic separation, and Safe Work Procedures (SWP), supported by suitable PPE (goggles/face shield, hearing protection, safety shoes, cut/chemical gloves, harness).</div></li>
-      </ul>
-    </div>
+      <div class="score-box">
+        <div>第一部分当前得分 / Part 1 Score</div>
+        <div class="score-num" id="score-display-1">0 / 10</div>
+        <div id="score-msg-1" style="font-size:0.92rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
+        <button class="reset-btn" onclick="resetQuiz(1)">重新作答 / Reset Part 1</button>
+      </div>
+    </section>
 
-    <h2 class="section-title">随堂自测：四选一互动练习（共 40 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Hazard Identification & Control Measures (40 Questions)</span></h2>
-    <div id="quiz-container-2"></div>
+    <!-- ==================== 第二部分：隐患认识与防范 ==================== -->
+    <section id="panel-2" class="module-panel">
+      <h2 class="section-title">第二部分：隐患认识与防范要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 2: Hazard Identification & Prevention</span></h2>
 
-    <div class="score-box">
-      <div>第二部分当前得分 / Part 2 Score</div>
-      <div class="score-num" id="score-display-2">0 / 40</div>
-      <div id="score-msg-2" style="font-size:0.92rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
-      <button class="reset-btn" onclick="resetQuiz(2)">重新作答 / Reset Part 2</button>
-    </div>
-  </section>
-
-  <!-- ==================== 第三部分：火灾与逃生 ==================== -->
-  <section id="panel-3" class="module-panel">
-    <h2 class="section-title">第三部分：火灾与逃生要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 3: Fire Safety & Evacuation</span></h2>
-
-    <!-- 卡片 1：火灾的基本原理 -->
-    <div class="card">
-      <span class="badge">卡片 1 · 火灾基本原理 Fire Fundamentals</span>
-      <h3>燃烧条件与焊接/化学品间距控制<div class="en">Fire Triangle / Tetrahedron & Hot Work Separation</div></h3>
-      <ul class="point-list">
-        <li><strong>火灾四要素（火三角 + 链式反应）：</strong>燃烧需要<strong>可燃物（Fuel）</strong>、<strong>助燃物/氧气（Oxygen）</strong>、<strong>点火源（Ignition Source）</strong>以及<strong>自由基链式反应（Chemical Chain Reaction）</strong>。移除其中任一要素即可扑灭或阻止火灾。<div class="en">Fire requires Fuel, Oxygen/oxidiser, an Ignition Source, and a Chemical Chain Reaction. Removing any element stops or extinguishes fire.</div></li>
-        <li><strong>焊接/动火与化学品间距控制：</strong>电焊、气割、打磨产生的火花和高温飞溅物极易引燃易燃液体、气体或可燃物。动火前必须清除或隔离周围易燃化学品，保持足够的安全间距，必要时使用防火毯遮挡并配备灭火器材。<div class="en">Sparks and heat from welding, cutting, or grinding can easily ignite flammable liquids, gases, or combustibles. Clear or isolate flammables, maintain safe separation distances, and use fire blankets where needed.</div></li>
-        <li><strong>“先逃生、再灭火”原则：</strong>人身安全永远第一位。听到火警或火势扩大、烟雾浓密时，应立即逃生至集合点；只有在<strong>火势初起、确认自身安全且受过灭火器培训/具资质</strong>时，才可在确保退路畅通下尝试灭火。<div class="en">Life safety comes first. Evacuate to the assembly area immediately upon fire alarm, heavy smoke, or spreading fire; use a fire extinguisher only for small incipient fires when safe, trained/authorised, and with a clear escape route.</div></li>
-      </ul>
-    </div>
-
-    <!-- 卡片 2：灭火器的类别和应用 -->
-    <div class="card">
-      <span class="badge">卡片 2 · 灭火器类别与选用 Fire Extinguishers</span>
-      <h3>常见灭火器的类别与适用范围<div class="en">Types & Applications of Fire Extinguishers</div></h3>
-      <ul class="point-list">
-        <li><strong>干粉灭火器（Dry Powder / ABC）：</strong>适用于 A 类普通固体、B 类易燃液体、C 类可燃气体及带电电气设备初起火灾，灭火快，但喷射后粉尘较大、易影响视线。<div class="en">Suitable for Class A solids, Class B flammable liquids, Class C gases, and electrical fires. Fast-acting, though powder reduces visibility and leaves residue.</div></li>
-        <li><strong>二氧化碳灭火器（CO₂）：</strong>适用于电气设备及精密仪器火灾，不留残留物、不导电；但降温易复燃，且在狭小密闭空间大量喷射可能导致缺氧，使用时切勿握住喷筒金属管防冻伤。<div class="en">Suitable for electrical equipment and sensitive electronics with no residue and non-conductive discharge. Avoid confined spaces due to oxygen displacement, and never hold the metal horn due to cold burns.</div></li>
-        <li><strong>水基 / 泡沫灭火器（Water / Foam）：</strong>水基型主要用于 A 类固体火灾（木材、纸张、布料等），<strong>严禁用于带电设备或油类/易燃液体火灾</strong>；泡沫型适用于 A 类和 B 类液体火灾，但同样不可用于带电设备。<div class="en">Water is for Class A solids—never use on live electrical or flammable liquid fires. Foam suits Class A and Class B liquids, but not live electrical equipment.</div></li>
-      </ul>
-    </div>
-
-    <!-- 卡片 3：逃生知识（RACE 与 PASS） -->
-    <div class="card">
-      <span class="badge">卡片 3 · 应急逃生与灭火口诀 RACE & PASS</span>
-      <h3>逃生与灭火操作口诀：RACE 与 PASS<div class="en">Emergency Response & Extinguisher Mnemonics: RACE & PASS</div></h3>
-      <div class="case-box">
-        <strong class="case-title">遇到火警/火灾应急行动：RACE</strong>
-        <div>
-          <strong>R – Rescue / Report（救援与上报）：</strong>在安全前提下协助受困人员远离危险，并立即报告/通报现场人员与应急负责人。<br>
-          <strong>A – Alarm（触发警报）：</strong>按下火警手动报警按钮或大声发出警报，通知全员疏散。<br>
-          <strong>C – Contain / Confine（围堵阻隔）：</strong>在安全情况下随手关闭房门/防火门，阻挡火势与浓烟蔓延。<br>
-          <strong>E – Evacuate / Extinguish（撤离 / 灭火）：</strong>听从指令沿安全通道撤离至<strong>集合点（Assembly Point）</strong>；仅在安全且具备资质/培训时方可灭火，切勿贪恋财物。
+      <div class="card">
+        <span class="badge">卡片 1 · 核心概念 Hazard vs Risk</span>
+        <h3>危险源（Hazard）与风险（Risk）的区别<div class="en">Difference Between Hazard and Risk</div></h3>
+        <ul class="point-list">
+          <li><strong>危险源（Hazard）：</strong>具有潜在造成人员伤害、职业病、财产损坏或工作环境破坏根源的物品、状况或活动。<div class="en">Hazard: A source or situation with a potential for harm in terms of human injury or ill health, property damage, or damage to the environment.</div></li>
+          <li><strong>风险（Risk）：</strong>特定危险事件发生的<strong>可能性（Likelihood）</strong>与造成后果的<strong>严重程度（Severity）</strong>的结合。<div class="en">Risk: Combination of the likelihood of an occurrence of a hazardous event and the severity of injury or ill health that may be caused by the event.</div></li>
+        </ul>
+        <div class="case-box">
+          <strong class="case-title">案例 1：设备高速旋转（High-Speed Rotating Equipment）</strong>
+          <div><strong>危险源（Hazard）：</strong>砂轮机、车床主轴或传动皮带高速旋转。<br><strong>风险（Risk）：</strong>衣物、手套或手指卷入/绞伤，或碎裂飞出击伤人员的可能性与严重后果。</div>
+          <div class="en"><strong>Hazard:</strong> High-speed rotating grinding wheel, lathe spindle, or drive belt.<br><strong>Risk:</strong> Likelihood and severity of clothing, gloves, or fingers getting caught/entangled, or parts flying out and causing injury.</div>
         </div>
-        <div class="en">
-          <strong>R – Rescue / Report:</strong> Assist endangered persons if safe and report immediately.<br>
-          <strong>A – Alarm:</strong> Sound/activate the fire alarm to alert everyone.<br>
-          <strong>C – Contain / Confine:</strong> Close doors if safe to limit smoke and fire spread.<br>
-          <strong>E – Evacuate / Extinguish:</strong> Evacuate via safe exits to the <strong>Assembly Point</strong>; extinguish only if safe and trained/authorised.
+        <div class="case-box">
+          <strong class="case-title">案例 2：地板有油污（Oil Spill on Floor）</strong>
+          <div><strong>危险源（Hazard）：</strong>车间走道或机台旁地板上的润滑油、切削液或积水。<br><strong>风险（Risk）：</strong>员工走过时滑倒摔伤、撞击设备甚至骨折的可能性与严重后果。</div>
+          <div class="en"><strong>Hazard:</strong> Lubricating oil, cutting fluid, or water/liquid on walkway or machine-side floors.<br><strong>Risk:</strong> Likelihood and severity of workers slipping, falling, hitting equipment, or suffering fractures.</div>
         </div>
       </div>
-      <div class="case-box">
-        <strong class="case-title">使用灭火器四步法：PASS</strong>
-        <div>
-          <strong>P – Pull（拔）：</strong>拔出灭火器安全销，破坏铅封/保险。<br>
-          <strong>A – Aim（瞄）：</strong>喷嘴对准火源<strong>根部（Base of the fire）</strong>。<br>
-          <strong>S – Squeeze（压）：</strong>握紧压把释放灭火剂。<br>
-          <strong>S – Sweep（扫）：</strong>喷嘴左右扫射覆盖火源根部，直至火焰熄灭并警惕复燃。
+
+      <div class="card">
+        <span class="badge">卡片 2 · 现场常见隐患 Workshop Hazards</span>
+        <h3>常见金属加工车间隐患（8 大类）<div class="en">Common Metalworking Workshop Hazards (8 Categories)</div></h3>
+        <ul class="point-list">
+          <li><strong>机械夹卷/切割（Mechanical Entanglement / Cutting）：</strong>未加防护的旋转轴、齿轮、冲压模、砂轮片、锯片及锋利金属毛刺。<div class="en">Unguarded rotating shafts, gears, stamping dies, grinding wheels, saw blades, and sharp metal burrs.</div></li>
+          <li><strong>电气漏电（Electrical Shock / Leakage）：</strong>破损电线、裸露接头、接线盒松动、潮湿环境使用电动工具或缺乏接地保护。<div class="en">Damaged cables, exposed conductors, loose junction boxes, using power tools in damp areas, or missing earthing/ELCB protection.</div></li>
+          <li><strong>叉车风险（Forklift Hazards）：</strong>叉车行驶与行人混行、转弯盲区、超速、货叉载人或货物遮挡视线。<div class="en">Mixed pedestrian and forklift traffic, blind corner turns, speeding, carrying passengers on forks, or obstructed vision.</div></li>
+          <li><strong>高处坠落（Fall from Height）：</strong>在平台、梯具、设备顶部或临边作业时无护栏、梯具不稳或未佩戴防坠落装备。<div class="en">Working on platforms, ladders, equipment tops, or open edges without guardrails, unstable ladders, or fall protection.</div></li>
+          <li><strong>密闭空间（Confined Space）：</strong>储罐、反应釜、地下管沟或深坑等出入口受限、通风不良，易积聚有毒气体、可燃气体或缺氧。<div class="en">Tanks, vessels, pits, or trenches with restricted entry/exit and poor ventilation, risking toxic/flammable gas or oxygen deficiency.</div></li>
+          <li><strong>化学品 SDS（Hazardous Chemicals & SDS）：</strong>切削油、清洗溶剂、防锈剂、焊烟或气体等，若未查阅安全数据表（SDS）或无清晰标签，易导致灼伤、中毒或燃烧。<div class="en">Cutting oils, solvents, rust inhibitors, welding fumes, or gases without consulting the Safety Data Sheet (SDS) or clear labels, risking burns, poisoning, or fire.</div></li>
+          <li><strong>滑倒绊倒 STF（Slips, Trips & Falls）：</strong>油渍/水渍、散落电缆/气管、杂物堆放通道、高低落差或照明不足。<div class="en">Oil/water spills, trailing cables or air hoses, cluttered walkways, level changes, or poor lighting.</div></li>
+          <li><strong>噪声与粉尘（Noise & Dust）：</strong>打磨、切割、气刨、冲压产生的高分贝噪声（易致永久性听力损失）及金属粉尘/烟雾（危害呼吸系统）。<div class="en">High noise from grinding, cutting, gouging, or stamping (risking hearing loss) and metal dust/fumes harming the respiratory system.</div></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge">卡片 3 · 防范与控制措施 Control Measures</span>
+        <h3>常见安全隐患防范措施<div class="en">Key Hazard Control & Prevention Measures</div></h3>
+        <ul class="point-list">
+          <li><strong>安全作业许可证（Permit-to-Work, PTW）：</strong>针对<strong>密闭空间（Confined Space）、动火作业（Hot Work）、高处作业（Work at Height）</strong>等高风险活动，开工前必须经过风险评估、落实控制措施并取得书面批准的 PTW。<div class="en">For high-risk work such as confined space entry, hot work, and work at height, complete risk assessment, put controls in place, and obtain an approved PTW before starting.</div></li>
+          <li><strong>安全数据表（Safety Data Sheet, SDS）与标签：</strong>使用或储存任何化学品前，必须先查看 <strong>SDS</strong> 和容器标签，了解危害分类、急救措施、泄漏处理、灭火方式及所需 PPE。<div class="en">Before using or storing any chemical, check the SDS and container label for hazards, first aid, spill response, fire-fighting, and required PPE.</div></li>
+          <li><strong>上锁挂牌（Lockout / Tagout, LOTO）：</strong>对机器进行维修、清理卡料或保养前，必须切断能源（电、气、液、机械势能），上锁并挂牌，且<strong>测试确认零能量状态</strong>后方可作业。<div class="en">Before maintenance, clearing jams, or servicing machinery, isolate energy sources (electrical, pneumatic, hydraulic, mechanical), apply lock and tag, and verify zero energy state.</div></li>
+          <li><strong>工程与行政控制 + PPE：</strong>优先采用消除、替代、固定防护罩、局部排风除尘、人车分流与安全工作程序（SWP），最后配合作业匹配且合格的 PPE（护目镜/面罩、耳塞/耳罩、防砸鞋、防割/防化手套、安全带等）。<div class="en">Prioritise elimination, substitution, fixed guards, local exhaust ventilation, traffic separation, and Safe Work Procedures (SWP), supported by suitable PPE (goggles/face shield, hearing protection, safety shoes, cut/chemical gloves, harness).</div></li>
+        </ul>
+      </div>
+
+      <h2 class="section-title">随堂自测：四选一互动练习（共 40 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Hazard Identification & Control Measures (40 Questions)</span></h2>
+      <div id="quiz-container-2"></div>
+
+      <div class="score-box">
+        <div>第二部分当前得分 / Part 2 Score</div>
+        <div class="score-num" id="score-display-2">0 / 40</div>
+        <div id="score-msg-2" style="font-size:0.92rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
+        <button class="reset-btn" onclick="resetQuiz(2)">重新作答 / Reset Part 2</button>
+      </div>
+    </section>
+
+    <!-- ==================== 第三部分：火灾与逃生 ==================== -->
+    <section id="panel-3" class="module-panel">
+      <h2 class="section-title">第三部分：火灾与逃生要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 3: Fire Safety & Evacuation</span></h2>
+
+      <div class="card">
+        <span class="badge">卡片 1 · 火灾基本原理 Fire Fundamentals</span>
+        <h3>燃烧条件与焊接/化学品间距控制<div class="en">Fire Triangle / Tetrahedron & Hot Work Separation</div></h3>
+        <ul class="point-list">
+          <li><strong>火灾四要素（火三角 + 链式反应）：</strong>燃烧需要<strong>可燃物（Fuel）</strong>、<strong>助燃物/氧气（Oxygen）</strong>、<strong>点火源（Ignition Source）</strong>以及<strong>自由基链式反应（Chemical Chain Reaction）</strong>。移除其中任一要素即可扑灭或阻止火灾。<div class="en">Fire requires Fuel, Oxygen/oxidiser, an Ignition Source, and a Chemical Chain Reaction. Removing any element stops or extinguishes fire.</div></li>
+          <li><strong>焊接/动火与化学品间距控制：</strong>电焊、气割、打磨产生的火花和高温飞溅物极易引燃易燃液体、气体或可燃物。动火前必须清除或隔离周围易燃化学品，保持足够的安全间距，必要时使用防火毯遮挡并配备灭火器材。<div class="en">Sparks and heat from welding, cutting, or grinding can easily ignite flammable liquids, gases, or combustibles. Clear or isolate flammables, maintain safe separation distances, and use fire blankets where needed.</div></li>
+          <li><strong>“先逃生、再灭火”原则：</strong>人身安全永远第一位。听到火警或火势扩大、烟雾浓密时，应立即逃生至集合点；只有在<strong>火势初起、确认自身安全且受过灭火器培训/具资质</strong>时，才可在确保退路畅通下尝试灭火。<div class="en">Life safety comes first. Evacuate to the assembly area immediately upon fire alarm, heavy smoke, or spreading fire; use a fire extinguisher only for small incipient fires when safe, trained/authorised, and with a clear escape route.</div></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge">卡片 2 · 灭火器类别与选用 Fire Extinguishers</span>
+        <h3>常见灭火器的类别与适用范围<div class="en">Types & Applications of Fire Extinguishers</div></h3>
+        <ul class="point-list">
+          <li><strong>干粉灭火器（Dry Powder / ABC）：</strong>适用于 A 类普通固体、B 类易燃液体、C 类可燃气体及带电电气设备初起火灾，灭火快，但喷射后粉尘较大、易影响视线。<div class="en">Suitable for Class A solids, Class B flammable liquids, Class C gases, and electrical fires. Fast-acting, though powder reduces visibility and leaves residue.</div></li>
+          <li><strong>二氧化碳灭火器（CO₂）：</strong>适用于电气设备及精密仪器火灾，不留残留物、不导电；但降温易复燃，且在狭小密闭空间大量喷射可能导致缺氧，使用时切勿握住喷筒金属管防冻伤。<div class="en">Suitable for electrical equipment and sensitive electronics with no residue and non-conductive discharge. Avoid confined spaces due to oxygen displacement, and never hold the metal horn due to cold burns.</div></li>
+          <li><strong>水基 / 泡沫灭火器（Water / Foam）：</strong>水基型主要用于 A 类固体火灾（木材、纸张、布料等），<strong>严禁用于带电设备或油类/易燃液体火灾</strong>；泡沫型适用于 A 类和 B 类液体火灾，但同样不可用于带电设备。<div class="en">Water is for Class A solids—never use on live electrical or flammable liquid fires. Foam suits Class A and Class B liquids, but not live electrical equipment.</div></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge">卡片 3 · 应急逃生与灭火口诀 RACE & PASS</span>
+        <h3>逃生与灭火操作口诀：RACE 与 PASS<div class="en">Emergency Response & Extinguisher Mnemonics: RACE & PASS</div></h3>
+        <div class="case-box">
+          <strong class="case-title">遇到火警/火灾应急行动：RACE</strong>
+          <div>
+            <strong>R – Rescue / Report（救援与上报）：</strong>在安全前提下协助受困人员远离危险，并立即报告/通报现场人员与应急负责人。<br>
+            <strong>A – Alarm（触发警报）：</strong>按下火警手动报警按钮或大声发出警报，通知全员疏散。<br>
+            <strong>C – Contain / Confine（围堵阻隔）：</strong>在安全情况下随手关闭房门/防火门，阻挡火势与浓烟蔓延。<br>
+            <strong>E – Evacuate / Extinguish（撤离 / 灭火）：</strong>听从指令沿安全通道撤离至<strong>集合点（Assembly Point）</strong>；仅在安全且具备资质/培训时方可灭火，切勿贪恋财物。
+          </div>
+          <div class="en">
+            <strong>R – Rescue / Report:</strong> Assist endangered persons if safe and report immediately.<br>
+            <strong>A – Alarm:</strong> Sound/activate the fire alarm to alert everyone.<br>
+            <strong>C – Contain / Confine:</strong> Close doors if safe to limit smoke and fire spread.<br>
+            <strong>E – Evacuate / Extinguish:</strong> Evacuate via safe exits to the <strong>Assembly Point</strong>; extinguish only if safe and trained/authorised.
+          </div>
         </div>
-        <div class="en">
-          <strong>P – Pull</strong> the safety pin.<br>
-          <strong>A – Aim</strong> the nozzle at the <strong>base of the fire</strong>.<br>
-          <strong>S – Squeeze</strong> the operating lever/handle.<br>
-          <strong>S – Sweep</strong> side to side across the base until extinguished, watching for re-ignition.
+        <div class="case-box">
+          <strong class="case-title">使用灭火器四步法：PASS</strong>
+          <div>
+            <strong>P – Pull（拔）：</strong>拔出灭火器安全销，破坏铅封/保险。<br>
+            <strong>A – Aim（瞄）：</strong>喷嘴对准火源<strong>根部（Base of the fire）</strong>。<br>
+            <strong>S – Squeeze（压）：</strong>握紧压把释放灭火剂。<br>
+            <strong>S – Sweep（扫）：</strong>喷嘴左右扫射覆盖火源根部，直至火焰熄灭并警惕复燃。
+          </div>
+          <div class="en">
+            <strong>P – Pull</strong> the safety pin.<br>
+            <strong>A – Aim</strong> the nozzle at the <strong>base of the fire</strong>.<br>
+            <strong>S – Squeeze</strong> the operating lever/handle.<br>
+            <strong>S – Sweep</strong> side to side across the base until extinguished, watching for re-ignition.
+          </div>
         </div>
       </div>
-    </div>
 
-    <h2 class="section-title">随堂自测：四选一互动练习（共 10 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Fire Safety & Evacuation Scenarios (10 Questions)</span></h2>
-    <div id="quiz-container-3"></div>
+      <h2 class="section-title">随堂自测：四选一互动练习（共 10 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Fire Safety & Evacuation Scenarios (10 Questions)</span></h2>
+      <div id="quiz-container-3"></div>
 
-    <div class="score-box">
-      <div>第三部分当前得分 / Part 3 Score</div>
-      <div class="score-num" id="score-display-3">0 / 10</div>
-      <div id="score-msg-3" style="font-size:0.92rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
-      <button class="reset-btn" onclick="resetQuiz(3)">重新作答 / Reset Part 3</button>
-    </div>
-  </section>
-</main>
+      <div class="score-box">
+        <div>第三部分当前得分 / Part 3 Score</div>
+        <div class="score-num" id="score-display-3">0 / 10</div>
+        <div id="score-msg-3" style="font-size:0.92rem;opacity:0.95;">点击上方选项即可查看正误与解析 / Tap an option above to check your answer</div>
+        <button class="reset-btn" onclick="resetQuiz(3)">重新作答 / Reset Part 3</button>
+      </div>
+    </section>
+  </main>
+</div>
 
 <script>
+  // =========================================================================
+  // 【林生教学时段总控区】每次开课前只需修改下面两行即可：
+  // 1. ACTIVE_DATE: 填写上课日期，例如 "2026-12-04"
+  // 2. SESSION_MODE 可选值：
+  //    "ALWAYS_OPEN" -> 永久开放（平时备课/自我测试使用）
+  //    "FULL_DAY"    -> 全天课程：08:00 - 16:00（16:00 结束准备笔试）
+  //    "AM_HALF"     -> 上午半天：09:00 - 13:00
+  //    "PM_HALF"     -> 下午半天：14:00 - 18:00
+  // =========================================================================
+  const COURSE_CONFIG = {
+    ACTIVE_DATE: "2026-12-04",
+    SESSION_MODE: "ALWAYS_OPEN"
+  };
+
+  function checkSessionAccess() {
+    const mode = COURSE_CONFIG.SESSION_MODE;
+    const banner = document.getElementById("session-banner");
+    const wrapper = document.getElementById("app-wrapper");
+    const closedScreen = document.getElementById("closed-screen");
+
+    if (mode === "ALWAYS_OPEN") {
+      banner.textContent = "当前模式：全天候开放学习（备课/复习模式） | Open Access Mode";
+      return;
+    }
+
+    const schedules = {
+      FULL_DAY: { startHour: 8, endHour: 16, labelZh: "全天班（08:00 – 16:00）", labelEn: "Full-Day Class (08:00 – 16:00)" },
+      AM_HALF:  { startHour: 9, endHour: 13, labelZh: "上午半天班（09:00 – 13:00）", labelEn: "Morning Session (09:00 – 13:00)" },
+      PM_HALF:  { startHour: 14, endHour: 18, labelZh: "下午半天班（14:00 – 18:00）", labelEn: "Afternoon Session (14:00 – 18:00)" }
+    };
+
+    const sched = schedules[mode];
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    const todayStr = `${yyyy}-${mm}-${dd}`;
+    const currentDecimalHour = now.getHours() + now.getMinutes() / 60;
+
+    const isDateMatch = (todayStr === COURSE_CONFIG.ACTIVE_DATE);
+    const isTimeMatch = (currentDecimalHour >= sched.startHour && currentDecimalHour < sched.endHour);
+
+    if (isDateMatch && isTimeMatch) {
+      banner.textContent = `今日课堂练习时段：${sched.labelZh}（到点自动关闭） | ${sched.labelEn}`;
+      wrapper.style.display = "block";
+      closedScreen.style.display = "none";
+    } else {
+      banner.textContent = `课堂练习时段已关闭 | Session Closed (${sched.labelEn})`;
+      wrapper.style.display = "none";
+      closedScreen.style.display = "block";
+      document.getElementById("closed-desc-zh").textContent =
+        `本课堂互动练习仅在 ${COURSE_CONFIG.ACTIVE_DATE} 的【${sched.labelZh}】开放。目前不在开放时段内，请专心准备笔试或听从讲师现场安排。`;
+      document.getElementById("closed-desc-en").textContent =
+        `This interactive session is only active on ${COURSE_CONFIG.ACTIVE_DATE} during ${sched.labelEn}. It is currently closed—please prepare for your written assessment or follow your trainer's instructions.`;
+    }
+  }
+
+  checkSessionAccess();
+
   // ==================== 第一部分题库（10 题） ====================
   const questionsPart1 = [
     {
@@ -1278,7 +1379,7 @@
     }
   ];
 
-  // ==================== 第三部分题库（10 题：火灾与逃生实战场景） ====================
+  // ==================== 第三部分题库（10 题） ====================
   const questionsPart3 = [
     {
       group: "火灾与逃生实战场景（第 1–10 题）/ Fire Safety & Evacuation Scenarios",
