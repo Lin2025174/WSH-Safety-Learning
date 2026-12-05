@@ -33,21 +33,21 @@
     header {
       background: linear-gradient(135deg, #0f4c81 0%, #1d6fa5 100%);
       color: #fff;
-      padding: 22px 16px;
+      padding: 20px 14px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
-    header h1 { font-size: 1.35rem; margin-bottom: 4px; }
-    header p { font-size: 0.92rem; opacity: 0.95; }
+    header h1 { font-size: 1.3rem; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; opacity: 0.95; }
 
     /* 时段状态横幅 */
     .session-banner {
       background: #fef3c7;
       color: #92400e;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-bottom: 1px solid #fde68a;
     }
 
@@ -55,8 +55,8 @@
     .closed-screen {
       display: none;
       max-width: 640px;
-      margin: 36px auto;
-      padding: 28px 20px;
+      margin: 32px 16px;
+      padding: 26px 18px;
       background: #fff;
       border-radius: 14px;
       border: 2px solid #f59e0b;
@@ -65,38 +65,56 @@
     }
     .closed-screen h2 {
       color: #b45309;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin-bottom: 12px;
     }
     .closed-screen p {
       margin-bottom: 10px;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
+    }
+    .trainer-unlock-btn {
+      margin-top: 16px;
+      padding: 9px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
 
-    /* 三大模块导航栏 */
+    /* 三大模块导航栏：手机端自适应三等分，不左右裁切 */
     .module-nav {
-      display: flex;
-      gap: 8px;
-      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 10px;
       background: #fff;
       border-bottom: 1px solid var(--border);
-      overflow-x: auto;
       position: sticky;
       top: 0;
       z-index: 10;
     }
     .nav-btn {
-      flex: 1;
-      min-width: 124px;
-      padding: 10px 8px;
+      width: 100%;
+      padding: 8px 4px;
       border: 1.5px solid var(--border);
       border-radius: 8px;
       background: #f9fafb;
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      line-height: 1.3;
       text-align: center;
       cursor: pointer;
+      word-break: keep-all;
+    }
+    .nav-btn span.nav-en {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-top: 2px;
     }
     .nav-btn.active {
       background: var(--primary);
@@ -107,38 +125,38 @@
     .container {
       max-width: 720px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px;
     }
     .module-panel { display: none; }
     .module-panel.active { display: block; }
 
     .section-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--primary);
-      margin: 20px 0 14px;
+      margin: 18px 0 12px;
       padding-left: 12px;
       border-left: 4px solid var(--accent);
     }
     .card {
       background: var(--card);
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 16px;
       border: 1px solid var(--border);
       box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
     .card h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--primary);
       margin-bottom: 10px;
     }
     .en {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-top: 3px;
     }
     .point-list {
-      padding-left: 20px;
+      padding-left: 18px;
       margin-top: 6px;
     }
     .point-list li {
@@ -148,7 +166,7 @@
       display: inline-block;
       background: var(--primary-light);
       color: var(--primary);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
@@ -168,15 +186,20 @@
       margin-bottom: 6px;
     }
 
+    /* 违规处罚表格自适应优化 */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
     .penalty-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.88rem;
+      margin-top: 8px;
+      font-size: 0.85rem;
     }
     .penalty-table th, .penalty-table td {
       border: 1px solid var(--border);
-      padding: 10px 8px;
+      padding: 9px 7px;
       text-align: left;
       vertical-align: top;
     }
@@ -201,8 +224,8 @@
     .quiz-card {
       background: var(--card);
       border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
       border: 1px solid var(--border);
       box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
@@ -218,22 +241,22 @@
     .q-tag.neg { background: #fce7f3; color: #9d174d; }
     .q-header {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       margin-bottom: 14px;
     }
     .options {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
     .opt-btn {
       width: 100%;
       text-align: left;
-      padding: 13px 15px;
+      padding: 12px 14px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #fff;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       line-height: 1.5;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -256,11 +279,11 @@
     .explanation {
       display: none;
       margin-top: 14px;
-      padding: 14px;
+      padding: 13px;
       border-radius: 8px;
       background: #f8fafc;
       border-left: 4px solid var(--primary);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     .explanation.show { display: block; }
 
@@ -269,24 +292,24 @@
       background: var(--primary);
       color: #fff;
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
-      margin-top: 24px;
+      margin-top: 22px;
     }
     .score-num {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 800;
       margin: 6px 0;
     }
     .reset-btn {
       margin-top: 12px;
-      padding: 11px 22px;
+      padding: 10px 20px;
       border: none;
       border-radius: 8px;
       background: #fff;
       color: var(--primary);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
     }
   </style>
@@ -300,20 +323,30 @@
 
 <div id="session-banner" class="session-banner"></div>
 
-<!-- 非开放时段提示界面 -->
+<!-- 非开放时段提示界面（附讲师免改代码随身阅读入口） -->
 <div id="closed-screen" class="closed-screen">
   <h2 id="closed-title">本时段课堂互动练习暂未开放 / Session Closed</h2>
   <p id="closed-desc-zh"></p>
   <p id="closed-desc-en" class="en"></p>
+  <button class="trainer-unlock-btn" onclick="unlockTrainerPreview()">🔑 讲师备课/随身阅读入口 | Trainer Preview</button>
 </div>
 
 <!-- 正常学习主区域 -->
 <div id="app-wrapper">
-  <!-- 三大模块导航 -->
+  <!-- 三大模块导航（双语自适应三等分） -->
   <nav class="module-nav">
-    <button id="nav-m1" class="nav-btn active" onclick="switchModule(1)">1. 责任与罚款</button>
-    <button id="nav-m2" class="nav-btn" onclick="switchModule(2)">2. 隐患认识与防范</button>
-    <button id="nav-m3" class="nav-btn" onclick="switchModule(3)">3. 火灾与逃生</button>
+    <button id="nav-m1" class="nav-btn active" onclick="switchModule(1)">
+      1. 责任与罚款
+      <span class="nav-en">Duties & Fines</span>
+    </button>
+    <button id="nav-m2" class="nav-btn" onclick="switchModule(2)">
+      2. 隐患与防范
+      <span class="nav-en">Hazards & Control</span>
+    </button>
+    <button id="nav-m3" class="nav-btn" onclick="switchModule(3)">
+      3. 火灾与逃生
+      <span class="nav-en">Fire & Escape</span>
+    </button>
   </nav>
 
   <main class="container">
@@ -321,9 +354,10 @@
     <section id="panel-1" class="module-panel active">
       <h2 class="section-title">第一部分：WSH Act 责任与违规处罚要点<br><span style="font-size:0.88rem;color:#4b5563;">Part 1: Duties & Penalties under the WSH Act</span></h2>
 
+      <!-- 卡片 1：各方安全职责 -->
       <div class="card">
         <span class="badge">利益相关方责任 Stakeholder Duties</span>
-        <h3>各方安全职责（雇主、主管、雇员及第三方）</h3>
+        <h3>各方安全职责（雇主、主管、雇员及第三方）<div class="en">Safety Duties of Stakeholders (Employers, Supervisors, Employees & Third Parties)</div></h3>
         <ul class="point-list">
           <li><strong>雇主（Employer）：</strong>提供安全环境与设备、做足风险评估（RA）、实施安全工作程序（SWP）、提供充分培训与监督，并免费提供合格 PPE。<div class="en">Provide safe workplace/equipment, conduct RA, implement SWP, train/supervise workers, and provide suitable PPE free of charge.</div></li>
           <li><strong>主管（Supervisor）：</strong>落实安全措施，监督工人遵守 SWP 并正确佩戴 PPE，及时纠正不安全行为。<div class="en">Enforce safety rules on site, ensure workers follow SWP and wear PPE properly, and stop unsafe acts immediately.</div></li>
@@ -332,40 +366,57 @@
         </ul>
       </div>
 
+      <!-- 卡片 2：员工自己的权利和责任（对齐图 2 & 图 3 六大项） -->
       <div class="card">
-        <span class="badge">违规处罚标准 Penalties</span>
-        <h3>WSH Act 违规处罚对照表</h3>
-        <table class="penalty-table">
-          <thead>
-            <tr>
-              <th>违法者类别<br><span style="font-weight:normal;">Offender</span></th>
-              <th>最大罚款金额<br><span style="font-weight:normal;">Max Fine</span></th>
-              <th>最高监禁期与条件<br><span style="font-weight:normal;">Max Jail & Condition</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>个人</strong><br>（导致他人死亡）<br><span class="en">Individual (causing death)</span></td>
-              <td>a. 第 1 次违法：<span class="fine-1st">200,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">400,000 新元</span></td>
-              <td><strong>2 年</strong><br>（任一项或两项）</td>
-            </tr>
-            <tr>
-              <td><strong>法人团体</strong><br><span class="en">Body Corporate</span></td>
-              <td>a. 第 1 次违法：<span class="fine-1st">500,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">100 万新元</span></td>
-              <td>-</td>
-            </tr>
-            <tr>
-              <td><strong>工人</strong><br>未使用个人防护装备或错误使用任何安全器具</td>
-              <td>a. 第 1 次违法：<span class="fine-1st">1,000 新元</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">2,000 新元</span></td>
-              <td>-</td>
-            </tr>
-            <tr>
-              <td><strong>任何人员</strong><br>在没有合理理由的情况下，做出任何危及自身或他人安全或健康的疏忽行为</td>
-              <td><span class="fine-1st">30,000 新元</span></td>
-              <td><strong>2 年</strong><br>（任一项或两项）</td>
-            </tr>
-          </tbody>
-        </table>
+        <span class="badge">员工权利与责任 Own Rights & Responsibilities</span>
+        <h3>员工自己的权利和责任（6 大核心职责）<div class="en">Own Rights and Responsibilities (6 Core Responsibilities)</div></h3>
+        <ul class="point-list">
+          <li><strong>1. 遵守法律（Legal Compliance）：</strong>工作时遵守《工作场所安全与健康法》（WSH Act）。<div class="en">Working in compliance with the WSH Act.</div></li>
+          <li><strong>2. 遵循安全工作程序（Follow Safe Work Procedures）：</strong>严格遵守各项安全标准与安全作业程序（SWP）。<div class="en">Observing safety standards and Safe Work Procedures.</div></li>
+          <li><strong>3. WSH 培训（WSH Training）：</strong>积极参加工前安全会议（Toolbox Meeting）和各类安全培训。<div class="en">Attending toolbox meeting and safety training.</div></li>
+          <li><strong>4. 工具和设备（Tools and Equipment）：</strong>正确使用并妥善维护工具、机械及个人防护装备。<div class="en">Proper use and maintain tools, equipment, and PPE.</div></li>
+          <li><strong>5. 应急响应（Emergency Response）：</strong>积极参与组织内的应急准备与演练活动。<div class="en">Engaging in emergency preparedness activities in the organisation.</div></li>
+          <li><strong>6. 报告（Reporting）：</strong>及时报告危险的工作条件、不安全行为、工作场所危险、工作相关事件、事故或险兆（Near-miss）。<div class="en">Report unsafe working conditions, unsafe acts, unsafe workplace hazards, work-related incidents, accidents, or near miss.</div></li>
+        </ul>
+      </div>
+
+      <!-- 卡片 3：违规处罚对照表（对齐图 1 完整英文原文） -->
+      <div class="card">
+        <span class="badge">违规处罚标准 Penalties for Non-Compliance</span>
+        <h3>WSH Act 违规处罚对照表<div class="en">Penalties for Non-Compliance under the WSH Act</div></h3>
+        <div class="table-wrap">
+          <table class="penalty-table">
+            <thead>
+              <tr>
+                <th>违法者类别<br><span style="font-weight:normal;">Category of offender</span></th>
+                <th>最大罚款金额<br><span style="font-weight:normal;">Maximum fine</span></th>
+                <th>最高监禁期与条件<br><span style="font-weight:normal;">Maximum imprisonment & Conditions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>个人（导致他人死亡）</strong><div class="en"><strong>Individual persons</strong><br>(causing death of other person)</div></td>
+                <td>a. 第 1 次违法：<span class="fine-1st">200,000 新元 (S$ 200,000)</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">400,000 新元 (S$ 400,000)</span><div class="en">a. 1st conviction: S$ 200,000<br>b. 2nd or subsequent conviction: S$ 400,000</div></td>
+                <td><strong>2 年 / 2 years</strong><br>（任一项或两项 / Either or both）</td>
+              </tr>
+              <tr>
+                <td><strong>法人团体</strong><div class="en"><strong>Corporate body</strong></div></td>
+                <td>a. 第 1 次违法：<span class="fine-1st">500,000 新元 (S$ 500,000)</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">100 万新元 (S$ 1 million)</span><div class="en">a. 1st conviction: S$ 500,000<br>b. 2nd or subsequent conviction: S$ 1 million</div></td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><strong>工人</strong><br>未使用个人防护装备或错误使用任何安全器具<div class="en"><strong>Workers</strong><br>For failure to use personal protective equipment or misuse of any safety appliance</div></td>
+                <td>a. 第 1 次违法：<span class="fine-1st">1,000 新元 (S$ 1,000)</span><br>b. 第 2 次或多次违法：<span class="fine-2nd">2,000 新元 (S$ 2,000)</span><div class="en">a. 1st conviction: S$ 1,000<br>b. 2nd or subsequent conviction: S$ 2,000</div></td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td><strong>任何人员</strong><br>在没有合理理由的情况下，做出任何危及自身或他人安全或健康的疏忽行为<div class="en">Without reasonable cause, does any negligent act which endangers the safety or health of himself or others</div></td>
+                <td><span class="fine-1st">30,000 新元 (S$ 30,000)</span></td>
+                <td><strong>2 年 / 2 years</strong><br>（任一项或两项 / Either or both）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <h2 class="section-title">随堂自测：四选一互动练习（共 10 题）<br><span style="font-size:0.88rem;color:#4b5563;">Self-Check Quiz: Single-Choice Questions (10 Questions)</span></h2>
@@ -514,17 +565,40 @@
 <script>
   // =========================================================================
   // 【林生教学时段总控区】每次开课前只需修改下面两行即可：
-  // 1. ACTIVE_DATE: 填写上课日期，例如 "2026-12-04"
+  // 1. ACTIVE_DATE: 填写上课日期，例如 "2026-12-05"
   // 2. SESSION_MODE 可选值：
   //    "ALWAYS_OPEN" -> 永久开放（平时备课/自我测试使用）
   //    "FULL_DAY"    -> 全天课程：07:00 - 16:00（16:00 结束准备笔试）
   //    "AM_HALF"     -> 上午半天：08:00 - 12:00
   //    "PM_HALF"     -> 下午半天：13:00 - 17:00
+  // 3. TRAINER_PIN: 讲师随身免改代码预览口令（默认 "8888"）
   // =========================================================================
   const COURSE_CONFIG = {
-    ACTIVE_DATE: "2026-12-04",
-    SESSION_MODE: "FULL_DAY"
+    ACTIVE_DATE: "2026-12-05",
+    SESSION_MODE: "FULL_DAY",
+    TRAINER_PIN: "8888"
   };
+
+  function isTrainerPreviewMode() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("preview") === "1") return true;
+    try {
+      if (sessionStorage.getItem("wsh_trainer_unlocked") === "true") return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function unlockTrainerPreview() {
+    const input = prompt("请输入讲师备课预览口令 / Enter Trainer Preview PIN:");
+    if (input === COURSE_CONFIG.TRAINER_PIN) {
+      try {
+        sessionStorage.setItem("wsh_trainer_unlocked", "true");
+      } catch (e) {}
+      checkSessionAccess();
+    } else if (input !== null) {
+      alert("口令不正确 / Incorrect PIN");
+    }
+  }
 
   function checkSessionAccess() {
     const mode = COURSE_CONFIG.SESSION_MODE;
@@ -532,18 +606,28 @@
     const wrapper = document.getElementById("app-wrapper");
     const closedScreen = document.getElementById("closed-screen");
 
+    // 讲师随身预览通行（无需修改 GitHub 设置即可随时在手机阅读）
+    if (isTrainerPreviewMode()) {
+      banner.textContent = "🔑 讲师备课随身阅读模式（不受时段限制） | Trainer Preview Mode";
+      wrapper.style.display = "block";
+      closedScreen.style.display = "none";
+      return;
+    }
+
     if (mode === "ALWAYS_OPEN") {
       banner.textContent = "当前模式：全天候开放学习（备课/复习模式） | Open Access Mode";
+      wrapper.style.display = "block";
+      closedScreen.style.display = "none";
       return;
     }
 
     const schedules = {
       FULL_DAY: { startHour: 7, endHour: 16, labelZh: "全天班（07:00 – 16:00）", labelEn: "Full-Day Class (07:00 – 16:00)" },
-      AM_HALF:  { startHour: 8, endHour: 12, labelZh: "上午半天班（08:00 – 12:00）", labelEn: "Morning Session (09:00 – 13:00)" },
-      PM_HALF:  { startHour: 13, endHour: 17, labelZh: "下午半天班（13:00 – 17:00）", labelEn: "Afternoon Session (14:00 – 18:00)" }
+      AM_HALF:  { startHour: 8, endHour: 12, labelZh: "上午半天班（08:00 – 12:00）", labelEn: "Morning Session (08:00 – 12:00)" },
+      PM_HALF:  { startHour: 13, endHour: 17, labelZh: "下午半天班（13:00 – 17:00）", labelEn: "Afternoon Session (13:00 – 17:00)" }
     };
 
-    const sched = schedules[mode];
+    const sched = schedules[mode] || schedules.FULL_DAY;
     const now = new Date();
     const yyyy = now.getFullYear();
     const mm = String(now.getMonth() + 1).padStart(2, "0");
@@ -590,1095 +674,3 @@
       expEn: "Correct Answer: A. Employers must provide training, SWP, and free PPE, while supervisors must enforce compliance on site."
     },
     {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 第三方责任（供应商/安装商）",
-      qZh: "2. 【反向题】关于第三方（如机械供应商、制造商及安装商）在 WSH Act 下的法定责任，下列哪一项说法是【错误】的？",
-      qEn: "[Negative] Regarding third parties (suppliers, manufacturers, installers) under the WSH Act, which statement is FALSE?",
-      options: [
-        "A. 供应商必须确保所提供的机械在正确使用时是安全的 / Suppliers must ensure supplied machinery is safe when properly used",
-        "B. 制造商需提供安全操作与维护的相关技术资料 / Manufacturers must provide safety information for safe operation and maintenance",
-        "C. 安装人员必须确保设备安装后不会危及使用者安全 / Installers must ensure equipment is safely installed without posing hazards",
-        "D. 机器一旦卖出交付，供应商就对机器本身的设计缺陷完全免责 / Once sold and delivered, suppliers have zero legal duty for design defects"
-      ],
-      answer: 3,
-      expZh: "正确答案为 D（该说法错误）。根据 WSH Act，机械或物质的制造商、供应商及安装商均负有法定的源头安全责任，不能因交货而免除。",
-      expEn: "Correct Answer: D (False statement). Designers, manufacturers, suppliers, and installers bear statutory safety duties under the WSH Act."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 个人（导致他人死亡）处罚额度",
-      qZh: "3. 根据 WSH Act 违规处罚规定，个人若违法并导致他人死亡，第 1 次违法与第 2 次（或多次）违法的最大罚款金额及最高监禁期分别是多少？",
-      qEn: "Under the WSH Act, if an individual's offence causes death, what are the maximum fines and imprisonment for 1st and 2nd/subsequent offences?",
-      options: [
-        "A. 第 1 次最高 30,000 新元；第 2 次最高 60,000 新元 / 1st: $30,000; 2nd: $60,000",
-        "B. 第 1 次最高 200,000 新元；第 2 次或多次最高 400,000 新元，最高监禁 2 年（任一项或两项） / 1st: $200,000; 2nd+: $400,000, up to 2 years jail (either or both)",
-        "C. 第 1 次最高 500,000 新元；第 2 次最高 100 万新元 / 1st: $500,000; 2nd: $1,000,000",
-        "D. 第 1 次最高 1,000 新元；第 2 次最高 2,000 新元 / 1st: $1,000; 2nd: $2,000"
-      ],
-      answer: 1,
-      expZh: "正确答案为 B。个人违法（导致他人死亡），第 1 次违法最高罚款 200,000 新元；第 2 次或多次违法最高罚款 400,000 新元，最高监禁 2 年（任一项或两项）。",
-      expEn: "Correct Answer: B. Individual causing death: up to $200,000 (1st offence) and $400,000 (2nd/subsequent offence), and/or up to 2 years jail."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 法人团体处罚额度",
-      qZh: "4. 若一家法人团体（Body Corporate，如雇主公司或供应商企业）因违反 WSH Act 被定罪，其第 1 次违法与第 2 次（或多次）违法的最大罚款金额分别是多少？",
-      qEn: "If a body corporate is convicted under the WSH Act, what are the maximum fines for 1st and 2nd/subsequent offences?",
-      options: [
-        "A. 第 1 次最高 200,000 新元；第 2 次最高 400,000 新元 / 1st: $200,000; 2nd: $400,000",
-        "B. 第 1 次最高 300,000 新元；第 2 次最高 600,000 新元 / 1st: $300,000; 2nd: $600,000",
-        "C. 第 1 次最高 500,000 新元；第 2 次或多次最高 100 万新元 / 1st: $500,000; 2nd+: $1,000,000",
-        "D. 第 1 次最高 100,000 新元；第 2 次最高 200,000 新元 / 1st: $100,000; 2nd: $200,000"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C。法人团体第 1 次违法最大罚款金额为 500,000 新元，第 2 次或多次违法最大罚款金额为 100 万新元。",
-      expEn: "Correct Answer: C. A body corporate faces a maximum fine of $500,000 for a 1st offence and $1,000,000 for a 2nd or subsequent offence."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 工人与疏忽行为处罚",
-      qZh: "5. 【反向题】关于工人及个人在工作场所的安全责任与违规处罚，下列哪一项说法是【错误】的？",
-      qEn: "[Negative] Regarding workers' safety duties and penalties at the workplace, which statement is FALSE?",
-      options: [
-        "A. 工人未使用 PPE 或错误使用安全器具，第 1 次违法最高罚款 1,000 新元，第 2 次最高 2,000 新元 / Misusing PPE/safety devices carries up to $1,000 (1st) and $2,000 (2nd) fine",
-        "B. 在没有合理理由下做出危及自身或他人安全健康的疏忽行为，最高可罚款 30,000 新元或监禁 2 年（任一项或两项） / Negligent acts endangering self/others carry up to $30,000 fine and/or 2 years jail",
-        "C. 工人只要觉得操作不方便，就可以自行拆掉机器上的安全防护装置 / Workers may remove machine safety guards whenever it feels inconvenient",
-        "D. 工人必须遵守安全工作程序（SWP），并在发现隐患时立即向主管报告 / Workers must follow SWP and report hazards to supervisors immediately"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C（该说法错误）。工人严禁未使用或错误使用任何安全器具（最高罚款 1,000 / 2,000 新元）；若在无合理理由下做出危及自身或他人安全健康的疏忽行为，最高可罚款 30,000 新元及/或监禁 2 年。",
-      expEn: "Correct Answer: C (False statement). Misusing safety devices carries up to $1,000/$2,000 fine, while negligent acts endangering safety/health carry up to $30,000 fine and/or 2 years jail."
-    },
-    {
-      group: "B组（第 6–10 题）：金属加工车间场景实操 / Workshop Scenarios",
-      type: "neg",
-      tagText: "反向题 | 场景 1：机器防护罩",
-      qZh: "6. 【车间场景·反向题】金属加工车间里，小李为了加快冲压件送料速度，打算拆掉机器的光电保护幕和防护罩。面对这一做法，下列哪项认识是【错误】的？",
-      qEn: "[Workshop · Negative] In a metal workshop, Ali wants to remove the machine guard and light curtain to feed parts faster. Which view is WRONG?",
-      options: [
-        "A. 绝对不能拆除安全防护装置，必须保持完好有效 / Never remove safety guards; they must remain intact and functional",
-        "B. 只要小李技术熟练、自己小心一点，拆掉防护罩赶工是可以接受的 / As long as Ali is skilled and careful, removing the guard to rush production is acceptable",
-        "C. 主管发现后必须立即制止并恢复防护装置 / The supervisor must stop him immediately and restore the guard",
-        "D. 拆除防护装置不仅违法，还极易导致断指或重伤事故 / Removing guards is illegal and risks severe hand/finger amputation"
-      ],
-      answer: 1,
-      expZh: "正确答案为 B（错误做法）。任何“图快、自信”都不能成为拆除安全装置的理由。员工和主管都有法定责任确保机械防护装置完整无损。",
-      expEn: "Correct Answer: B (Wrong practice). Experience or production pressure never justifies bypassing machine guards."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 场景 2：机器卡料与维修",
-      qZh: "7. 【车间场景·正向题】数控车床在加工过程中突然发生铁屑卡料，需要伸手进机台内部清理和检修。此时员工最正确的执行步骤是什么？",
-      qEn: "[Workshop · Positive] A CNC lathe jams with metal swarf and requires reaching inside to clear and repair it. What is the right action?",
-      options: [
-        "A. 直接按下暂停键，趁机器还没完全停稳赶紧伸手掏出铁屑 / Press pause and quickly reach in before the spindle stops",
-        "B. 让同事帮忙按住急停按钮，自己直接伸手进去维修 / Ask a colleague to hold the E-stop while reaching inside",
-        "C. 先停机并切断电源，严格执行上锁挂牌（LOTO）并确认零能量状态后再操作 / Shut down, isolate power, apply Lockout/Tagout (LOTO), and verify zero energy before reaching in",
-        "D. 用长铁棒在机器运转时直接伸进去拨动卡料 / Use a long metal bar to poke the jam while the machine is running"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C。仅按暂停或急停按钮不能防止意外启动，清理卡料或检修前必须执行完整的 LOTO（断电、上锁、挂牌、测试确认零能量）。",
-      expEn: "Correct Answer: C. Pressing pause or E-stop is not enough; full LOTO (isolate, lock, tag, and verify zero energy) is mandatory before reaching into machinery."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 场景 3：动火作业（焊接/切割）",
-      qZh: "8. 【车间场景·反向题】工人需要在靠近油漆桶和纸箱的维修区进行临时电焊切割（动火作业 Hot Work）。下列哪一项是员工【不应该执行】的行为？",
-      qEn: "[Workshop · Negative] A worker needs to perform welding/cutting (Hot Work) near paint drums and cartons. Which action should NOT be done?",
-      options: [
-        "A. 作业前申请并获得批准的动火工作许可证（PTW） / Obtain an approved Hot Work Permit-to-Work (PTW) before starting",
-        "B. 将周围的油漆桶、纸箱等易燃物移走或用防火毯严密遮盖 / Remove flammable paint drums/cartons or cover them with fire blankets",
-        "C. 在现场备好合格的灭火器并安排看火员（Fire Watch） / Keep a suitable extinguisher on site and assign a Fire Watch",
-        "D. 因为只需要焊 3 分钟，直接戴上面罩就开始焊接，省去申请 PTW 的时间 / Since it only takes 3 minutes, put on a welding shield and start immediately without a PTW"
-      ],
-      answer: 3,
-      expZh: "正确答案为 D（不应该执行）。火花飞溅只需几秒就能引燃周围油漆与纸箱，无论作业时间多短，高风险动火作业必须先获批 PTW 并清除易燃物。",
-      expEn: "Correct Answer: D (Should NOT be done). Sparks can ignite flammables in seconds; an approved PTW and hazard clearance are mandatory regardless of job duration."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 场景 4：角磨机与 PPE 佩戴",
-      qZh: "9. 【车间场景·正向题】张师傅准备使用手持式角磨机（Angle Grinder）打磨金属焊缝。开工前检查发现砂轮片有轻微裂纹，且护目镜找不到。他应该怎么做？",
-      qEn: "[Workshop · Positive] Master Zhang is about to grind a metal weld with an angle grinder. He notices a hairline crack on the disc and cannot find safety goggles. What should he do?",
-      options: [
-        "A. 裂纹很小没关系，先戴普通近视眼镜顶替护目镜把活干完 / Use the slightly cracked disc and wear regular prescription glasses to finish the job",
-        "B. 立即停止使用，更换完好无损的合格砂轮片，并领用合格护目镜与面罩后再开工 / Stop immediately, replace the cracked disc with a sound one, and wear proper goggles and face shield before starting",
-        "C. 站在下风口眯着眼睛打磨，避免铁屑飞进眼睛 / Stand downwind and squint while grinding to avoid sparks",
-        "D. 拆掉角磨机的保护罩这样看得更清楚 / Remove the grinder's wheel guard to see more clearly"
-      ],
-      answer: 1,
-      expZh: "正确答案为 B。高速旋转的裂纹砂轮片极易爆裂伤人，普通眼镜无法防飞溅冲击；必须更换合格砂轮片并佩戴双层眼面部防护（护目镜+面罩）。",
-      expEn: "Correct Answer: B. A cracked disc can shatter at high speed, and regular glasses offer no impact protection. Replace the disc and wear both safety goggles and a face shield."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 场景 5：起吊作业与现场安全",
-      qZh: "10. 【车间场景·正向题】车间行车（Overhead Crane）正在吊运一块重型钢板前往加工区，作为现场员工，下列哪项做法完全符合安全规范？",
-      qEn: "[Workshop · Positive] An overhead crane is lifting a heavy steel plate across the workshop. As a worker on site, which action follows safety rules?",
-      options: [
-        "A. 为了抄近路，快速从悬吊的钢板下方跑过去 / Run quickly underneath the suspended steel plate to take a shortcut",
-        "B. 用手直接扶着悬空摆动的钢板走动调整方向 / Hold the swinging suspended plate directly with bare hands to guide it",
-        "C. 远离吊装警戒区，绝不站在悬吊物下方，配合信号员并使用牵引绳（Tagline）控制方向 / Stay clear of the lifting zone, never walk under suspended loads, and use a tagline to guide the load",
-        "D. 吊运前发现钢丝绳有断丝，觉得还能撑一次就继续吊运 / Continue lifting even after noticing broken wires on the sling"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C。严禁任何人站在或穿过悬吊物下方，引导重物应使用牵引绳（Tagline）保持安全距离，发现索具破损必须立即停用报废。",
-      expEn: "Correct Answer: C. Never stand or walk under a suspended load, always use a tagline to control load swing from a safe distance, and reject damaged slings."
-    }
-  ];
-
-  // ==================== 第二部分题库（40 题） ====================
-  const questionsPart2 = [
-    {
-      group: "阶段一（第 1–20 题）：隐患辨识与风险判断 / Stage 1: Hazard Identification & Risk Awareness",
-      type: "pos",
-      tagText: "正向题 | 辨识：Hazard 与 Risk 区分",
-      qZh: "1. 在风险评估中，关于“危险源（Hazard）”与“风险（Risk）”的区别，下列哪项理解最准确？",
-      qEn: "In risk assessment, which statement best distinguishes a 'Hazard' from a 'Risk'?",
-      options: [
-        "A. Hazard 是可能造成伤害的来源或状况；Risk 是该危险发生可能性与后果严重程度的结合 / Hazard is a source/situation with potential for harm; Risk combines likelihood and severity",
-        "B. Hazard 和 Risk 是完全相同的词，可以随意互换 / Hazard and Risk mean the exact same thing and can be used interchangeably",
-        "C. Hazard 只存在于化学品中；Risk 只存在于机械设备中 / Hazard only exists in chemicals; Risk only exists in machinery",
-        "D. 只要没有发生事故，Risk 就永远等于零 / As long as no accident has happened, Risk is always zero"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。Hazard（危险源）是潜在伤害的来源（如高速旋转砂轮、地面油污），Risk（风险）则是伤害发生的可能性与严重程度结合。",
-      expEn: "Correct Answer: A. A hazard is the source of potential harm, while risk is the combination of likelihood and severity."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：设备高速旋转案例",
-      qZh: "2. 金属加工车间里，一台高速旋转的台式砂轮机正在运转。从“危险源与风险”角度分析，下列哪一项属于该场景下的“风险（Risk）”？",
-      qEn: "A bench grinder is spinning at high speed in a metal workshop. From a hazard-risk perspective, which is a 'Risk' in this scenario?",
-      options: [
-        "A. 高速旋转的砂轮片本身 / The high-speed rotating grinding wheel itself",
-        "B. 工人长发、宽松袖口或手指卷入旋转砂轮造成严重撕裂或断指的可能性与后果 / The likelihood and severity of hair, loose sleeves, or fingers getting caught and severely injured",
-        "C. 砂轮机摆放的车间位置 / The location of the grinder in the workshop",
-        "D. 砂轮机的出厂铭牌 / The manufacturer's nameplate on the grinder"
-      ],
-      answer: 1,
-      expZh: "正确答案为 B。高速旋转的砂轮片是“危险源（Hazard）”，而卷入/绞伤/击伤发生的可能性与严重后果才是“风险（Risk）”。",
-      expEn: "Correct Answer: B. The rotating wheel is the hazard; getting caught/injured and the severity of harm is the risk."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 辨识：地板油污案例",
-      qZh: "3. 【反向题】车间通道的地板上洒了一滩润滑油。关于这一场景，下列哪一项说法是【错误】的？",
-      qEn: "[Negative] There is a lubricating oil spill on a workshop walkway floor. Which statement is FALSE?",
-      options: [
-        "A. 地板上的油污属于潜在的滑倒绊倒（STF）危险源 / The oil spill on the floor is a potential slip hazard",
-        "B. 工人经过时滑倒摔伤、撞伤的可能性与严重程度构成了风险 / Slipping, falling, and getting injured by people walking past constitutes the risk",
-        "C. 因为油污在角落里，所以不会对经过的员工构成任何风险 / Because the oil is near a corner, it poses zero risk to passers-by",
-        "D. 及时清理油污并设置警示标志可以降低风险 / Cleaning up promptly and warning others reduces the risk"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C（错误说法）。只要有人走动或搬运经过，油污就存在滑倒摔伤的风险，不能掉以轻心。",
-      expEn: "Correct Answer: C (False). Any oil spill where people walk or move poses a slip-and-fall risk."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：磨床作业隐患",
-      qZh: "4. 员工使用台式磨床打磨工件时，下列哪一项属于典型的“机械夹卷与飞溅隐患”？",
-      qEn: "When a worker grinds a workpiece on a bench grinder, which is a typical mechanical entanglement and flying-particle hazard?",
-      options: [
-        "A. 砂轮与工件托架（Tool Rest）之间间隙过大，工件被卷入卡死并导致砂轮碎裂飞出 / Excessive gap between wheel and tool rest causing workpiece jam and wheel shatter",
-        "B. 车间空调温度设定在 25°C / Air-conditioning set at 25°C",
-        "C. 工人按规定佩戴了护目镜 / The worker wears safety goggles as required",
-        "D. 地面保持干燥整洁 / The floor is kept dry and tidy"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。台式磨床托架间隙过大容易把工件卷入砂轮与托架之间，引发砂轮破裂飞出和手指夹伤。",
-      expEn: "Correct Answer: A. An overly wide gap between the grinding wheel and tool rest can draw workpieces in and shatter the wheel."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：电动工具隐患",
-      qZh: "5. 在金属加工车间使用手持式电钻或角磨机等电动工具时，下列哪种情况提示存在明显的“电气隐患”？",
-      qEn: "When using power tools like electric drills or angle grinders in a metal workshop, which condition indicates a clear electrical hazard?",
-      options: [
-        "A. 电源线绝缘层破损露出内部铜线，或插头外壳开裂 / Power cord insulation is damaged exposing copper wires, or plug casing is cracked",
-        "B. 工具在空载时运转平稳无异响 / The tool runs smoothly without abnormal noise",
-        "C. 插座配有合格的漏电保护装置（ELCB/RCD） / The socket is protected by a functioning ELCB/RCD",
-        "D. 工具使用前已完成外观检查 / Visual inspection was completed before use"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。破损电线或开裂插头极易导致漏电触电，尤其在金属环境或潮湿地面风险更高。",
-      expEn: "Correct Answer: A. Damaged insulation or cracked plugs pose severe electric shock hazards, especially around metal."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 辨识：叉车风险",
-      qZh: "6. 【反向题】车间内有叉车正在搬运托盘货物。下列哪一项【不属于】叉车作业的常见安全隐患？",
-      qEn: "[Negative] A forklift is moving pallet loads in the workshop. Which is NOT a common forklift safety hazard?",
-      options: [
-        "A. 叉车在视线受阻的路口高速行驶且不鸣笛 / Forklift speeding at blind intersections without sounding horn",
-        "B. 行人与叉车共用狭窄通道且无明显人车分流标识 / Pedestrians and forklifts sharing narrow lanes without clear segregation",
-        "C. 货物堆得过高挡住司机正前方视线 / High load blocking the operator's forward view",
-        "D. 叉车在规定通道低速行驶、货叉离地约 10–15 cm 且警示灯正常 / Forklift driving slowly in designated lane with forks ~10–15 cm off ground and beacon working"
-      ],
-      answer: 3,
-      expZh: "正确答案为 D（不属于隐患，而是安全状态）。盲区超速、人车混行、货物遮挡视线才是叉车常见隐患。",
-      expEn: "Correct Answer: D (Safe practice, not a hazard). Blind corners, mixed traffic, and obstructed view are key forklift hazards."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：密闭空间隐患",
-      qZh: "7. 工人需要进入车间外一个大型金属储罐内部进行清理。该储罐属于“密闭空间（Confined Space）”，主要隐含哪类致命风险？",
-      qEn: "Workers need to enter a large metal tank outside the workshop for cleaning. As a confined space, what critical risks may exist?",
-      options: [
-        "A. 缺氧、有毒气体积聚、易燃气体或出入口受限导致救援困难 / Oxygen deficiency, toxic or flammable gases, and restricted entry/exit complicating rescue",
-        "B. 罐内光线太亮导致眼睛疲劳 / Excessive brightness inside the tank causing eye strain",
-        "C. 储罐外壁油漆颜色不够鲜艳 / Exterior paint color not being bright enough",
-        "D. 罐体重量太轻被风吹走 / Tank being too light and blown away"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。密闭空间空间封闭、通风差，容易缺氧或积聚有毒/易燃气体，且一旦发生意外进出和救援极为困难。",
-      expEn: "Correct Answer: A. Confined spaces carry risks of oxygen depletion, toxic/flammable atmospheres, and difficult rescue."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：高处坠落隐患",
-      qZh: "8. 员工爬上约 2.5 米高的设备平台检查管道，发现平台边缘有一段护栏缺失。这属于哪类隐患？",
-      qEn: "A worker climbs onto an equipment platform about 2.5m high and finds a missing guardrail along the edge. What hazard is this?",
-      options: [
-        "A. 高处坠落隐患（Fall from Height hazard） / Fall from height hazard",
-        "B. 低温冻伤隐患 / Cold stress hazard",
-        "C. 辐射灼伤隐患 / Radiation burn hazard",
-        "D. 生物传染隐患 / Biological hazard"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。存在人员从高处跌落可能性的位置（如缺少护栏的平台/临边）属于高处坠落隐患。",
-      expEn: "Correct Answer: A. An unguarded elevated edge presents a fall-from-height hazard."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 辨识：滑倒绊倒 STF",
-      qZh: "9. 【反向题】关于车间里的“滑倒与绊倒（Slips, Trips and Falls, STF）”，下列哪一项说法是【错误】的？",
-      qEn: "[Negative] Regarding Slips, Trips and Falls (STF) in a workshop, which statement is FALSE?",
-      options: [
-        "A. 横跨通道的焊接电缆或气管是典型的绊倒（Trip）隐患 / Welding cables or air hoses across walkways are typical trip hazards",
-        "B. 滴落在地面上的冷却液或油污是典型的滑倒（Slip）隐患 / Coolant or oil drips on the floor are typical slip hazards",
-        "C. STF 事故在车间里通常只会导致轻微擦伤，绝不会造成严重骨折或头部重伤 / STF incidents only cause minor scrapes and never serious fractures or head injuries",
-        "D. 保持通道畅通、及时清理液体有助于预防 STF / Keeping walkways clear and cleaning spills promptly helps prevent STF"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C（错误说法）。滑倒绊倒摔到坚硬地面或尖锐金属边缘，完全可能导致骨折、脑震荡甚至致命伤害。",
-      expEn: "Correct Answer: C (False). Slips and trips on hard or sharp surfaces can cause severe fractures, head trauma, or fatalities."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：化学品 SDS 隐患",
-      qZh: "10. 车间角落放着一桶没有标签、也找不到安全数据表（SDS）的透明液体，工人怀疑是脱脂溶剂或稀释剂。这种状况的主要隐患是什么？",
-      qEn: "An unlabelled drum of clear liquid with no Safety Data Sheet (SDS) sits in a corner, suspected to be degreaser or thinner. What is the main hazard?",
-      options: [
-        "A. 化学品未知导致的误用、火灾/爆炸、吸入中毒或皮肤腐蚀灼伤隐患 / Unknown chemical leading to misuse, fire/explosion, inhalation poisoning, or skin burns",
-        "B. 液体颜色透明说明它只是普通饮用水 / Being clear means it is just plain drinking water",
-        "C. 没有标签说明该液体没有任何危险性 / Having no label means the liquid has no hazards",
-        "D. 只会让桶身变重，不会影响人员安全 / Only makes the drum heavier without affecting safety"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。无标签、无 SDS 的化学品极易被误用或混用，可能引发易燃起火、有毒挥发或灼伤。",
-      expEn: "Correct Answer: A. Unlabelled chemicals without an SDS risk accidental misuse, fire, toxic fumes, or chemical burns."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：噪声与粉尘隐患",
-      qZh: "11. 金属打磨与切割区长期弥漫细小金属粉尘，同时角磨机和气动工具噪音很大。长期处于这种环境，工人最易面临哪两类健康隐患？",
-      qEn: "A metal grinding and cutting area has fine airborne dust and loud noise from grinders and pneumatic tools. Which two health hazards do workers face?",
-      options: [
-        "A. 噪声性听力损伤（NIHL）与粉尘吸入导致的呼吸道/肺部疾病 / Noise-induced hearing loss (NIHL) and respiratory/lung harm from inhaling dust",
-        "B. 视力突然提高与皮肤变白 / Sudden eyesight improvement and skin whitening",
-        "C. 只有中暑，没有任何慢性健康影响 / Only heat stroke with no chronic health effects",
-        "D. 牙齿变坚固 / Teeth becoming stronger"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。长期高噪声会导致不可逆的听力下降，长期吸入金属粉尘/烟雾则会损害肺部与呼吸系统。",
-      expEn: "Correct Answer: A. Prolonged high noise causes hearing loss, and inhaling metal dust/fumes harms the lungs and respiratory system."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 辨识：电动工具与金属加工",
-      qZh: "12. 【反向题】在金属切割与打磨场景中，下列哪一种情况【不是】应重点警惕的安全隐患？",
-      qEn: "[Negative] In metal cutting and grinding scenarios, which situation is NOT a primary safety hazard to watch for?",
-      options: [
-        "A. 飞溅的高温火花引燃附近可燃物或灼伤皮肤 / Hot sparks igniting nearby combustibles or burning skin",
-        "B. 砂轮或锯片旋转时缺乏有效防护罩 / Lack of an effective guard on a rotating wheel or saw blade",
-        "C. 工人佩戴手套操作高速旋转钻头导致手套被卷入 / Wearing gloves near a spinning drill bit where gloves can catch and pull the hand in",
-        "D. 作业前确认工具开关完好且工作区照明充足 / Confirming tool switch works properly and lighting is adequate before work"
-      ],
-      answer: 3,
-      expZh: "正确答案为 D（这是安全条件，不是隐患）。火花、无防护旋转件、易被卷入的手套才是关键隐患。",
-      expEn: "Correct Answer: D (Safe condition, not a hazard). Sparks, unguarded rotating parts, and entanglement risks are key hazards."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：机械夹卷场景",
-      qZh: "13. 冲床或折弯机在滑块下行成型时，如果工人手指停留在模具危险区内，最直接的机械伤害隐患是什么？",
-      qEn: "When a press or press brake ram descends to form metal, what direct mechanical hazard exists if fingers are inside the die danger zone?",
-      options: [
-        "A. 挤压、夹伤甚至断指/截肢等严重机械伤害 / Crushing, pinching, or severe amputation injuries",
-        "B. 轻微静电麻感 / Mild static tingling",
-        "C. 衣服褪色 / Clothes fading in colour",
-        "D. 地面结冰 / Ice forming on the floor"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。冲压/折弯模具具有极强挤压力，一旦手指进入危险区极易造成压伤或断指。",
-      expEn: "Correct Answer: A. Press and bending dies exert high force, risking severe crushing or amputation if hands enter the danger zone."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：电气漏电潮湿场景",
-      qZh: "14. 车间地面刚拖洗过尚有水迹，此时若有人在地上拖拉破损电源线的电焊机或手电钻，风险为何特别高？",
-      qEn: "If a floor is still damp from mopping and someone drags a power tool or welder with a damaged cable across it, why is the risk especially high?",
-      options: [
-        "A. 水和金属导电性强，一旦漏电电流更容易通过人体形成触电回路，后果可能致命 / Water and metal conduct electricity well, increasing electric shock severity—potentially fatal",
-        "B. 水迹会让电线自动修复 / Dampness automatically repairs damaged cables",
-        "C. 湿地面会让电钻失去电力，毫无危险 / Damp floors make drills powerless with zero danger",
-        "D. 只是会让电线变干净，没有触电风险 / Only cleans the cable with no shock risk"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。潮湿环境会大大降低人体电阻，一旦发生漏电，触电伤害会急剧加重。",
-      expEn: "Correct Answer: A. Moisture lowers electrical resistance and greatly increases the risk of severe or fatal electric shock."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 辨识：叉车盲区与通道",
-      qZh: "15. 【反向题】在叉车频繁作业的仓库与车间交界处，下列哪一项说法是【错误】的？",
-      qEn: "[Negative] At junctions between warehouses and workshops where forklifts operate frequently, which statement is FALSE?",
-      options: [
-        "A. 堆垛过高的货架或物料会遮挡视线，形成视觉盲区 / Tall stacks or materials can block sightlines and create blind spots",
-        "B. 叉车倒车时若无人指挥或无警报提示，容易撞到后方人员 / Reversing without spotters or alarms risks hitting people behind",
-        "C. 叉车货叉尖端朝前低速行驶时，行人仍需保持安全距离、切勿抢行 / Pedestrians should keep a safe distance and never rush in front of moving forklifts",
-        "D. 叉车司机为了让朋友顺路，可以站在货叉上载人行驶 / Forklift drivers may carry a passenger standing on the forks for convenience"
-      ],
-      answer: 3,
-      expZh: "正确答案为 D（错误说法）。叉车货叉严禁载人，站在货叉上极易跌落或被夹伤。",
-      expEn: "Correct Answer: D (False). Carrying passengers on forklift forks is strictly unsafe and poses severe fall/crushing hazards."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：密闭空间气体隐患",
-      qZh: "16. 工人进入一个长期封闭的金属地沟或储罐前，为何不能仅凭“闻起来没有异味”就判断安全？",
-      qEn: "Before entering a long-closed metal pit or tank, why can workers not judge it safe just because it 'has no strange smell'?",
-      options: [
-        "A. 缺氧、一氧化碳或某些有毒/易燃气体可能是无色无味的，无法靠嗅觉察觉 / Oxygen deficiency, carbon monoxide, or some toxic/flammable gases can be odourless and undetectable by smell",
-        "B. 因为眼睛看不见就代表没有气体 / Because invisible means no gas exists",
-        "C. 只要戴着安全帽就能过滤所有气体 / Wearing a safety helmet filters all gases",
-        "D. 密闭空间里不会产生气体 / Gases never form in enclosed spaces"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。缺氧和不少致命气体没有气味，必须依靠专业气体检测仪测量确认。",
-      expEn: "Correct Answer: A. Oxygen depletion and hazardous gases can be odourless; gas testing is essential."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：高处作业梯具隐患",
-      qZh: "17. 员工使用人字梯或直梯登高取放物料时，下列哪一种情况属于典型的高处坠落隐患？",
-      qEn: "When a worker uses a stepladder or straight ladder to reach materials at height, which condition is a typical fall hazard?",
-      options: [
-        "A. 梯子放在不平地面或湿滑瓷砖上未防滑固定，或人站在梯子最顶端作业 / Ladder placed on uneven/slippery surface without securing, or standing on the very top rung",
-        "B. 梯子稳固放置在平整地面，保持“三点接触”（如两脚加一手） / Ladder set firmly on level ground maintaining three points of contact",
-        "C. 梯子打开限位拉杆已完全拉直锁定 / Spreader braces on a stepladder are locked straight",
-        "D. 登高前先检查梯脚胶垫完好 / Checking ladder rubber feet are intact before climbing"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。梯子打滑、倾倒或站到最高踏步极易导致高处坠落。",
-      expEn: "Correct Answer: A. Unstable placement, slipping, or standing on the top rung creates a high risk of falling."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 辨识：噪声与粉尘综合场景",
-      qZh: "18. 【反向题】关于金属打磨/抛光岗位的粉尘与噪声隐患，下列哪一项认识是【错误】的？",
-      qEn: "[Negative] Regarding dust and noise hazards at metal grinding/polishing stations, which view is FALSE?",
-      options: [
-        "A. 长期暴露在 85 dB 及以上噪声环境中可能造成听力损伤 / Prolonged exposure to noise at or above 85 dB can cause hearing loss",
-        "B. 打磨产生的细微金属粉尘可能刺激呼吸道并引发肺部健康问题 / Fine metal dust from grinding can irritate airways and harm lungs",
-        "C. 只要戴上普通棉布口罩，就能完全阻挡所有细微粉尘和有毒烟雾 / A basic cloth mask completely blocks all fine dust and hazardous fumes",
-        "D. 配合局部排风（LEV）和合格呼吸防护能降低粉尘暴露 / Local exhaust ventilation (LEV) and proper respiratory protection reduce dust exposure"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C（错误说法）。普通棉布口罩无法有效过滤细微粉尘与有害气溶胶，需按风险选用合规的呼吸防护用品（RPE）。",
-      expEn: "Correct Answer: C (False). Simple cloth masks do not adequately filter fine dust or hazardous fumes; proper RPE is needed."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：磨床砂轮异常现象",
-      qZh: "19. 磨床运转时，如果出现剧烈震动、异常摩擦声或砂轮偏摆，这通常意味着什么？",
-      qEn: "If a grinder shows severe vibration, unusual scraping noise, or wheel wobble during operation, what does this usually indicate?",
-      options: [
-        "A. 砂轮可能存在裂纹、安装不当、失衡或托架/防护罩异常，有破裂飞出隐患 / Possible wheel crack, improper mounting, imbalance, or guard/rest issue with risk of wheel shatter",
-        "B. 机器进入节能省电模式 / The machine entered energy-saving mode",
-        "C. 砂轮正在自动抛光变得更安全 / The wheel is self-polishing and becoming safer",
-        "D. 说明砂轮寿命刚刚开始，最适合超速运转 / Means the wheel is brand new and ideal for overspeeding"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。异常震动和声响是机械故障或砂轮受损的早期信号，应立即停机检查，切勿硬撑使用。",
-      expEn: "Correct Answer: A. Abnormal vibration or noise signals potential wheel damage or improper mounting and requires immediate shutdown."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 辨识：综合隐患排查",
-      qZh: "20. 班前巡检时，你看到某工位同时存在：地面有冷却液积水、电线拖在积水中、旁边堆着几箱溶剂。这里至少包含哪几类隐患？",
-      qEn: "During a pre-shift check, you see a station with coolant puddle on the floor, a cable lying in the puddle, and solvent boxes nearby. Which hazards are present?",
-      options: [
-        "A. 滑倒绊倒（STF）、电气漏电及化学品/易燃物隐患 / Slip/trip (STF), electrical shock, and chemical/flammable hazards",
-        "B. 没有任何安全隐患 / No safety hazards at all",
-        "C. 只有光线太暗这一种隐患 / Only poor lighting",
-        "D. 只有噪音超标这一种隐患 / Only excessive noise"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。现场同时存在液体致滑（STF）、带电线缆遇水触电风险以及化学品存放风险，需要多管齐下及时处理。",
-      expEn: "Correct Answer: A. The scene combines slip/trip, electrical shock in wet conditions, and chemical/flammable hazards."
-    },
-    {
-      group: "阶段二（第 21–40 题）：隐患防范措施正确选用 / Stage 2: Applying Effective Control Measures",
-      type: "pos",
-      tagText: "正向题 | 防范：高风险作业 PTW",
-      qZh: "21. 员工计划进入车间储罐内部（密闭空间）进行焊接修补。在进入和动火前，必须落实哪项关键管理措施？",
-      qEn: "Workers plan to enter a tank (confined space) to do welding repairs. What key control must be in place before entry and hot work?",
-      options: [
-        "A. 取得有效的 Permit-to-Work（PTW，含密闭空间与动火审批）、完成气体检测与通风，并安排专人监护与应急救援准备 / Obtain approved PTW (confined space & hot work), test gas, ventilate, and assign standby/rescue readiness",
-        "B. 只要有人在旁边聊天就可以直接钻进去 / Just have someone nearby chatting and climb right in",
-        "C. 不用测气体，直接打开焊机开始焊接 / Skip gas testing and start welding right away",
-        "D. 完工后再补填一张安全表格即可 / Fill out a safety form after finishing the job"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。密闭空间与动火均属高风险作业，必须先获批 PTW、检测气体、充分通风并落实监护与救援措施。",
-      expEn: "Correct Answer: A. Confined space entry and hot work require approved PTW, gas testing, ventilation, and standby/rescue controls."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：使用化学品前查 SDS",
-      qZh: "22. 车间新采购了一批金属清洗剂，准备分配给工人使用。在开始使用前，最正确的做法是什么？",
-      qEn: "A new batch of metal cleaner arrives at the workshop for worker use. What is the right step before using it?",
-      options: [
-        "A. 查阅该化学品的 Safety Data Sheet（SDS）与容器标签，确认危害、通风要求、急救方法及所需 PPE / Review the chemical's SDS and label to check hazards, ventilation, first aid, and required PPE",
-        "B. 倒一点在手上闻一闻味道再决定怎么用 / Pour a little on bare hands to smell it first",
-        "C. 把原标签撕掉换上自己随便写的字 / Peel off the original label and write whatever you want",
-        "D. 认为所有清洗剂都一样，直接用普通纸巾擦拭即可 / Assume all cleaners are the same and wipe with tissue"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。使用化学品前必须查阅 SDS 与标签，按要求配备防护手套、护目镜和通风设施。",
-      expEn: "Correct Answer: A. Always check the SDS and label before use to follow hazard controls, ventilation, first aid, and PPE rules."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：LOTO 上锁挂牌",
-      qZh: "23. 维修人员要对一台大型金属冲剪机进行内部刀片更换与保养。下列哪一步是执行 LOTO 的关键动作？",
-      qEn: "A technician needs to replace blades and service a large metal shear. Which action is essential for LOTO?",
-      options: [
-        "A. 隔离主电源/气源等能源，上锁并挂上警告牌，随后尝试启动确认处于零能量状态 / Isolate energy sources (power/air), apply lock and tag, and test/verify zero energy state",
-        "B. 只挂一张纸条“正在维修”，不断电也不上锁 / Only leave a paper note 'Under repair' without isolating power or locking",
-        "C. 让操作工站在控制台旁盯着，维修工直接伸手 / Have an operator watch the console while reaching in",
-        "D. 维修中途觉得麻烦，把别人的锁剪掉 / Cut off another person's lock midway if it feels inconvenient"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。完整的 LOTO 包括隔离能源、上锁（Lockout）、挂牌（Tagout）以及测试确认零能量状态，严禁随意解除他人锁具。",
-      expEn: "Correct Answer: A. Proper LOTO requires energy isolation, locking, tagging, and verifying zero energy—never bypass or cut locks."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 防范：高处作业措施",
-      qZh: "24. 【反向题】进行高处作业（如屋顶、高架平台或登高维修）时，下列哪一项防范措施是【错误】的？",
-      qEn: "[Negative] During work at height (such as roofs, elevated platforms, or high maintenance), which control measure is WRONG?",
-      options: [
-        "A. 优先采用安全护栏、工作平台等集体防坠落设施 / Prioritize collective fall prevention such as guardrails or safe work platforms",
-        "B. 无法设置固定护栏时，正确佩戴全身式安全带并系挂在合格锚点上 / Wear a full-body safety harness tied to a sound anchor point when guardrails are not feasible",
-        "C. 强风、暴雨或雷电等恶劣天气下，继续坚持露天高处作业 / Continue outdoor work at height during strong wind, heavy rain, or lightning",
-        "D. 在下方设置警戒区，防止工具或零件坠落伤及下方人员 / Set up a below-zone barricade to prevent falling tools/parts from hitting people below"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C（错误措施）。恶劣天气（如强风、雷雨）下高处作业极易坠落或遭雷击，必须停止作业。",
-      expEn: "Correct Answer: C (Wrong). Outdoor work at height must stop during hazardous weather such as high winds, rain, or lightning."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：使用磨床措施",
-      qZh: "25. 员工使用台式磨床或角磨机打磨金属时，下列哪组防范措施最全面有效？",
-      qEn: "When grinding metal with a bench or angle grinder, which set of controls is most comprehensive and effective?",
-      options: [
-        "A. 确认防护罩与托架完好、检查砂轮无裂纹、清除周围易燃物，并佩戴护目镜+面罩及耳塞/耳罩 / Ensure guard and tool rest are intact, check wheel for cracks, clear flammables, and wear goggles/face shield plus hearing protection",
-        "B. 拆掉防护罩方便看清火花，戴棉线手套防烫 / Remove guard for better view of sparks and wear loose cotton gloves",
-        "C. 只要戴口罩就可以不戴护目镜 / Wear a mask only and skip eye protection",
-        "D. 直接用破损的旧砂轮片快速磨完 / Use an old cracked wheel to finish quickly"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。磨削作业需兼顾机械防护（护罩/托架/完好砂轮）、防火及眼面/听觉/呼吸防护。",
-      expEn: "Correct Answer: A. Grinding requires intact guards/rests, sound wheels, fire clearance, and eye/face, hearing, and respiratory protection."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：使用电动工具措施",
-      qZh: "26. 在金属车间使用手持电动工具前，员工应该采取哪项正确的防范措施？",
-      qEn: "Before using a handheld power tool in a metal workshop, what is the right preventive action?",
-      options: [
-        "A. 检查电源线、插头与外壳是否完好，确认开关正常并接入带漏电保护的电源 / Inspect cord, plug, and casing for damage, verify switch operation, and connect to ELCB/RCD-protected power",
-        "B. 用胶布随便缠一下破损电线就继续插电使用 / Wrap a damaged cord casually with tape and plug it in",
-        "C. 把三脚插头掰掉一根地线插进两孔插座 / Break off the earth pin to fit a two-pin socket",
-        "D. 拎着电源线把电动工具吊起来 / Carry or suspend the power tool by its power cord"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。电动工具使用前须检查绝缘与开关并配合漏电保护，严禁破坏接地或拎电线搬运。",
-      expEn: "Correct Answer: A. Check insulation and switches, use ELCB/RCD protection, and never defeat earthing or carry tools by their cords."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 防范：叉车安全管理",
-      qZh: "27. 【反向题】为了防范车间内的叉车风险，下列哪一项措施是【不应该采取】的？",
-      qEn: "[Negative] To prevent forklift hazards in the workshop, which measure should NOT be taken?",
-      options: [
-        "A. 划定清晰的行人走道与叉车通道，并在交叉口设凸面镜或警示标志 / Mark clear pedestrian and forklift lanes with convex mirrors or warning signs at junctions",
-        "B. 要求叉车司机持证操作并在起步、转弯前鸣笛与观察 / Require trained/authorized operators to sound horn and check before moving or turning",
-        "C. 允许未经培训的临时工随意开叉车挪动货物 / Allow untrained temporary workers to drive forklifts to move loads",
-        "D. 保持通道整洁，不将物料随意堆放在叉车行车线上 / Keep lanes clear and avoid stacking materials on forklift travel paths"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C（不应该采取）。叉车必须由经过培训并获授权的人员操作，严禁无证或未经培训人员驾驶。",
-      expEn: "Correct Answer: C (Should NOT be done). Forklifts must only be operated by trained and authorized personnel."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：滑倒绊倒 STF 处置",
-      qZh: "28. 发现车间走道上有油污或水渍，且旁边有散落的电源线，最稳妥的防范处置顺序是什么？",
-      qEn: "You spot oil or water on a walkway with loose cables nearby. What is the safest sequence of preventive actions?",
-      options: [
-        "A. 防止他人滑倒/绊倒（提醒或设置警示/围挡），断开相关电源并整理线缆，再彻底清理油水渍 / Warn/barricade to prevent slips/trips, isolate power and tidy cables, then clean up spills thoroughly",
-        "B. 先不管，等下班后再一起处理 / Ignore it and deal with it only at the end of the shift",
-        "C. 直接在油污上撒一层干沙后就不再理会 / Sprinkle dry sand on oil and leave it unattended",
-        "D. 跨过去继续干自己的活，让别人自己小心 / Step over it and continue working without warning others"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。先警示隔离防意外，再排除电气与绊倒源头，最后彻底清洁恢复安全地面。",
-      expEn: "Correct Answer: A. Warn/barricade first, clear electrical/trip hazards, and clean the spill thoroughly."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：噪声与粉尘控制",
-      qZh: "29. 面对金属打磨、切割产生的噪声与粉尘，下列哪项做法体现了“先工程控制、再个人防护”的原则？",
-      qEn: "For noise and dust from metal grinding and cutting, which practice reflects 'engineering controls first, then PPE'?",
-      options: [
-        "A. 开启局部排风除尘（LEV）与隔音/降噪设施，同时正确佩戴合格的护耳器与防尘/防毒口罩 / Use local exhaust ventilation (LEV) and noise/enclosure controls alongside proper hearing and respiratory PPE",
-        "B. 完全关闭除尘设备以省电，只靠员工憋气操作 / Turn off dust extraction to save electricity and ask workers to hold their breath",
-        "C. 既不开除尘也不戴任何防护用品 / Neither run dust extraction nor wear any PPE",
-        "D. 只在车间门口贴一张标语就不再采取任何措施 / Only post a sign at the entrance with no other controls"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。工程控制（如排风除尘、隔离）能从源头降低暴露，配合合格 PPE 提供双重保障。",
-      expEn: "Correct Answer: A. Combining engineering controls (exhaust/enclosure) with proper PPE provides layered protection."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 防范：化学品分装与存放",
-      qZh: "30. 【反向题】车间需要将大桶化学品分装到小瓶中供日常使用。下列哪一项做法是【错误】的？",
-      qEn: "[Negative] Chemicals are decanted from a large drum into smaller bottles for daily use. Which action is WRONG?",
-      options: [
-        "A. 选用与该化学品兼容的合格容器，严禁使用饮料瓶装化学品 / Use compatible containers and never use beverage bottles for chemicals",
-        "B. 在分装后的小瓶上清楚粘贴化学品名称与危险警示标签 / Label decanted bottles clearly with chemical name and hazard warnings",
-        "C. 在通风良好处操作并佩戴相应的手套与护目镜 / Work in a well-ventilated area wearing suitable gloves and eye protection",
-        "D. 分装后不贴标签，放在工作台上让大家自己猜是什么液体 / Leave bottles unlabelled on the bench so people can guess what is inside"
-      ],
-      answer: 3,
-      expZh: "正确答案为 D（错误做法）。分装容器必须明确标识且严禁使用饮料瓶，否则极易导致误饮或误用。",
-      expEn: "Correct Answer: D (Wrong). Decanted containers must be clearly labelled and never use food/drink bottles."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：密闭空间应急意识",
-      qZh: "31. 如果密闭空间内有同伴突然晕倒，外部人员最正确的做法是什么？",
-      qEn: "If a colleague collapses inside a confined space, what is the right action for personnel outside?",
-      options: [
-        "A. 立即启动应急预案与救援程序、呼叫紧急支援，切勿在无适当防护与救援装备下盲目冲入施救 / Activate emergency/rescue procedures and call for help immediately—never enter blindly without proper PPE and rescue gear",
-        "B. 自己什么防护都不戴就直接跳进去拉人 / Jump straight in with no PPE or rescue equipment to pull them out",
-        "C. 等半小时看他会不会自己醒过来 / Wait 30 minutes to see if they wake up on their own",
-        "D. 关掉照明灯后离开现场 / Switch off lights and leave the area"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。密闭空间救援中盲目进入常导致二次伤亡，必须按应急救援方案在安全防护下施救。",
-      expEn: "Correct Answer: A. Unprepared entry during confined space emergencies often causes multiple casualties; follow rescue procedures safely."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：动火作业周边隔离",
-      qZh: "32. 准备在金属构件上进行焊接或气割前，除了申请 PTW 外，对作业点周围环境还必须做什么？",
-      qEn: "Before welding or gas cutting on metal parts, besides getting a PTW, what must be done to the surrounding area?",
-      options: [
-        "A. 清除可燃易燃物（或用防火毯严密遮盖），配备合格灭火器并落实动火监护（Fire Watch） / Remove or shield combustibles with fire blankets, keep a suitable fire extinguisher ready, and assign a Fire Watch",
-        "B. 在旁边堆放木箱和废纸方便随时取用 / Stack wooden crates and waste paper nearby for convenience",
-        "C. 关掉附近所有排风设备 / Turn off all nearby ventilation",
-        "D. 只要焊工戴手套就可以不管周围有没有油污 / Ignore nearby oil spills as long as the welder wears gloves"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。动火作业火花四溅，必须清理/隔离可燃物、备妥灭火器并安排监护人员。",
-      expEn: "Correct Answer: A. Hot work requires clearing/shielding flammables, having fire extinguishers ready, and maintaining a Fire Watch."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 防范：PPE 使用误区",
-      qZh: "33. 【反向题】关于个人防护装备（PPE）的使用，下列哪一项说法是【错误】的？",
-      qEn: "[Negative] Regarding Personal Protective Equipment (PPE), which statement is FALSE?",
-      options: [
-        "A. PPE 应根据具体风险评估结果选择合适类型并正确佩戴 / PPE should be selected based on risk assessment and worn properly",
-        "B. 破损、失效或过期的 PPE 应及时更换，不能继续凑合使用 / Damaged, defective, or expired PPE must be replaced rather than used as a makeshift",
-        "C. 只要佩戴了 PPE，就可以完全取消工程控制和安全操作规程 / Wearing PPE allows you to eliminate engineering controls and safe work procedures",
-        "D. 雇员应爱护并妥善保管发放的 PPE / Employees should take care of and properly store issued PPE"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C（错误说法）。PPE 是最后一道防线，不能替代风险控制层级中的工程控制与安全规程。",
-      expEn: "Correct Answer: C (False). PPE is the last line of defence and cannot replace engineering controls or safe work procedures."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：金属毛刺与锋利边缘",
-      qZh: "34. 搬运刚剪切或冲压出来的金属板材时，边缘锋利且可能有毛刺。员工应采取哪项防范措施？",
-      qEn: "When handling freshly sheared or stamped metal sheets with sharp edges or burrs, what preventive measure should workers take?",
-      options: [
-        "A. 佩戴防割/耐磨手套与安全鞋，必要时先去除毛刺或使用搬运夹具，避免徒手抓握锋利边缘 / Wear cut-resistant gloves and safety shoes, deburr or use lifting clamps if needed, and avoid gripping sharp edges bare-handed",
-        "B. 光着双手直接捏住薄铁皮边缘搬运 / Hold thin sheet metal edges bare-handed",
-        "C. 把金属板材甩向地面滑行过去 / Toss or slide metal sheets across the floor",
-        "D. 穿着拖鞋在车间里搬运重物 / Carry heavy loads wearing slippers"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。锋利边缘与毛刺容易割伤手部，需配合防割手套、安全鞋及适当工具搬运。",
-      expEn: "Correct Answer: A. Sharp metal edges and burrs require cut-resistant gloves, safety shoes, and proper handling tools."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：LOTO 后的“测试验证”",
-      qZh: "35. 为什么在完成断电、上锁和挂牌后，还要按一下启动按钮做“零能量测试（Try/Verify）”？",
-      qEn: "After isolating power, locking, and tagging, why must you also test/try controls to verify zero energy?",
-      options: [
-        "A. 确认能源确实已被完全切断，且残余能量（如余压、重力、电容）已释放，防止误判安全 / To confirm energy is truly isolated and residual energy (pressure, gravity, stored charge) is released",
-        "B. 为了测试机器能不能继续正常生产 / To see if the machine can keep running normally",
-        "C. 这只是一个多余动作，可以跳过 / It is an unnecessary step that can be skipped",
-        "D. 为了让警告牌掉下来 / To make the warning tag fall off"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。有时可能挂错开关或存在残余能量，测试验证（Verify Zero Energy）是确保真正安全的关键一步。",
-      expEn: "Correct Answer: A. Testing verifies that the right isolator was opened and residual energy is controlled before work starts."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 防范：梯具与高处作业",
-      qZh: "36. 【反向题】使用梯子进行短时高处作业时，下列哪一项做法是【错误】的？",
-      qEn: "[Negative] When using a ladder for short-duration work at height, which practice is WRONG?",
-      options: [
-        "A. 登高前检查梯子结构是否稳固、踏步是否完好防滑 / Inspect ladder structure and rungs for stability and slip resistance before climbing",
-        "B. 身体尽量向外侧伸长去够远处物品，省得挪动梯子 / Lean far out to the side to reach distant items without moving the ladder",
-        "C. 面向梯子上下，双手不持笨重物品 / Face the ladder when climbing or descending with hands free of bulky items",
-        "D. 梯子应放在坚实平整的地面上 / Place the ladder on firm, level ground"
-      ],
-      answer: 1,
-      expZh: "正确答案为 B（错误做法）。身体过度外倾会使重心超出梯子支撑范围，极易翻倒坠落，应下来重新移动梯子。",
-      expEn: "Correct Answer: B (Wrong). Overreaching shifts your centre of gravity outside the ladder base and risks tipping over."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：SDS 信息查阅",
-      qZh: "37. 在查阅某工业化学品的 Safety Data Sheet（SDS）时，重点应关注哪些实用信息？",
-      qEn: "When checking the Safety Data Sheet (SDS) of an industrial chemical, what practical information should you focus on?",
-      options: [
-        "A. 危险性概述、急救措施、消防措施、泄漏应急处理、操作处置与储存及个体防护（PPE） / Hazards, first-aid measures, fire-fighting, accidental release, handling/storage, and PPE",
-        "B. 只看供应商公司的成立年份 / Only the year the supplier company was founded",
-        "C. 只看包装箱的颜色喜好 / Only preferred packaging colours",
-        "D. 化学品采购发票的价格 / Only the purchase invoice price"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。SDS 核心内容涵盖危险特性、应急处置、储存与防护要求，是安全使用化学品的重要依据。",
-      expEn: "Correct Answer: A. An SDS provides vital details on hazards, first aid, fire/spill response, safe handling, and PPE."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：隐患报告与跟进",
-      qZh: "38. 车间里某台电动工具的接地线松动，或者通道常年有油渍。员工发现后除了暂时避开，还应该怎么做？",
-      qEn: "If you find a loose earth wire on a power tool or recurring oil spills on a walkway, what should you do besides avoiding the hazard?",
-      options: [
-        "A. 立即报告主管或安全负责人并做好标识/隔离，推动隐患彻底整改 / Report immediately to the supervisor or safety lead and mark/isolate the hazard so it is properly rectified",
-        "B. 假装没看到，等出事了再说 / Pretend not to see it and wait until something happens",
-        "C. 把坏工具藏到别人工具箱里 / Hide the faulty tool in someone else's toolbox",
-        "D. 撕掉安全告示牌 / Tear down safety notices"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。及时报告并推动闭环整改，才能从根本上消除隐患、防止事故发生。",
-      expEn: "Correct Answer: A. Prompt reporting and isolation enable timely corrective action to prevent incidents."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 防范：车间综合安全判断",
-      qZh: "39. 【反向题】在金属加工车间面对多种潜在隐患时，下列哪一项做法是【错误】的？",
-      qEn: "[Negative] When facing multiple potential hazards in a metal workshop, which action is WRONG?",
-      options: [
-        "A. 作业前开展风险评估（RA）并遵照安全工作程序（SWP） / Conduct risk assessment (RA) and follow Safe Work Procedures (SWP) before work",
-        "B. 密闭空间、动火等高风险作业严格执行 PTW 审批 / Follow PTW approval strictly for high-risk work like confined space and hot work",
-        "C. 检修机械前执行 LOTO 并验证零能量 / Perform LOTO and verify zero energy before servicing machinery",
-        "D. 为了赶工期，在没有 PTW 和没有 LOTO 的情况下直接进入设备内部检修 / Enter inside equipment to repair without PTW or LOTO just to meet a deadline"
-      ],
-      answer: 3,
-      expZh: "正确答案为 D（错误做法）。工期压力绝不能成为放弃 PTW 和 LOTO 的借口，无保护进入设备内部极易酿成重伤或死亡事故。",
-      expEn: "Correct Answer: D (Wrong). Schedule pressure never justifies skipping PTW or LOTO when entering or servicing equipment."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 防范：总结与日常习惯",
-      qZh: "40. 将“辨识隐患”与“落实防范”融入日常金属加工工作，最核心的日常习惯是什么？",
-      qEn: "To integrate 'identifying hazards' and 'applying controls' into daily metalworking, what is the core daily habit?",
-      options: [
-        "A. 养成“先看隐患、再定措施、确认安全后才开工”的习惯，做到不麻痹、不侥幸、不违规 / Build the habit of 'spot hazards, apply controls, verify safety before starting'—staying alert with zero complacency",
-        "B. 凭运气行事，出事后再想办法 / Rely on luck and figure things out only after an incident",
-        "C. 只有上级检查时才注意安全 / Pay attention to safety only during management or inspector visits",
-        "D. 觉得安全规程太麻烦就绕着走 / Bypass safety rules whenever they seem inconvenient"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。安全源于日常每一个细节的坚持：先辨识、再控制、确认安全后再动手，守护自己与工友平安。",
-      expEn: "Correct Answer: A. Consistent daily habits—identifying hazards, applying controls, and verifying safety before starting—keep everyone safe."
-    }
-  ];
-
-  // ==================== 第三部分题库（10 题） ====================
-  const questionsPart3 = [
-    {
-      group: "火灾与逃生实战场景（第 1–10 题）/ Fire Safety & Evacuation Scenarios",
-      type: "pos",
-      tagText: "正向题 | 场景 1：听到火警优先撤离",
-      qZh: "1. 车间内突然响起火警警报，但你所在的角落暂时还没看到明火。最正确的做法是什么？",
-      qEn: "The fire alarm sounds in the workshop, though no open flames are visible right where you are. What is the right action?",
-      options: [
-        "A. 优先离开现场，按疏散路线有序撤离到指定的集合点（Assembly Point），切勿停留或折返拿私人物品 / Leave the area first and evacuate via safe exit routes to the designated Assembly Point—do not linger or return for belongings",
-        "B. 认为只是误报，继续安心干活或打游戏 / Assume it is a false alarm and keep working or using your phone",
-        "C. 乘普通客梯/货梯快速下楼 / Take a regular lift/elevator to go down quickly",
-        "D. 躲进厕所或储物间等封闭小房间里 / Hide inside a closed toilet or storage room"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。听到火警应立即按 RACE 原则优先撤离至集合点，便于点名核对人数；切勿贪恋物品、躲进封闭小空间或搭乘普通电梯。",
-      expEn: "Correct Answer: A. Upon fire alarm, evacuate immediately to the Assembly Point for headcount; never linger, hide in small rooms, or use regular lifts."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 场景 2：员工衣服着火",
-      qZh: "2. 旁边工友的工作服不小心溅上火花着火了，正在惊慌奔跑。最正确的急救处理方式是什么？",
-      qEn: "A colleague's work clothes catch fire from sparks and they start running in panic. What is the right immediate response?",
-      options: [
-        "A. 劝阻奔跑（越跑火势越大），迅速引导或协助其“停下、躺下、打滚（Stop, Drop & Roll）”扑灭火苗，或用灭火毯覆盖隔绝空气 / Stop them from running (running fans the flames), get them to Stop, Drop, and Roll, or smother flames with a fire blanket",
-        "B. 用干粉灭火器直接对着工友脸部猛喷 / Spray a dry powder extinguisher directly at their face",
-        "C. 让他们赶紧跑进密闭储物间里 / Tell them to run into a closed storage room",
-        "D. 在旁边拍视频记录过程 / Record a video of the incident"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。衣服着火切忌奔跑，应立即制止奔跑并采用“停、躺、滚（Stop, Drop & Roll）”或灭火毯隔绝氧气灭火，随后及时冷却与就医。",
-      expEn: "Correct Answer: A. Never run with burning clothes; use Stop, Drop, and Roll or a fire blanket to smother flames, then cool burns and seek medical help."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 场景 3：焊接与化学品间距控制",
-      qZh: "3. 【反向题】准备在金属构件上进行焊接或气割作业时，关于“焊接与易燃化学品的间距及隔离控制”，下列哪项做法是【错误】的？",
-      qEn: "[Negative] Before welding or cutting metal, regarding separation distance and controls from flammable chemicals, which practice is WRONG?",
-      options: [
-        "A. 作业前清理周围易燃溶剂、油漆桶与可燃杂物，保持足够安全间距 / Clear nearby flammable solvents, paint drums, and combustibles to maintain a safe distance",
-        "B. 无法移走或间距受限时，使用合格防火毯严密遮盖隔离并做好动火审批与监护 / Where items cannot be moved or distance is tight, shield with fire blankets with proper PTW and Fire Watch",
-        "C. 在距离敞口易燃溶剂桶仅 1–2 米且无任何隔离防护的情况下直接点火焊接 / Start welding right next to an open flammable solvent drum without separation or shielding",
-        "D. 在动火点附近备妥适用且完好的灭火器 / Keep suitable, serviceable fire extinguishers ready near the hot work area"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C（错误做法）。焊接火花和高温极易引燃易燃溶剂与挥发气体，严禁在靠近易燃化学品且无隔离的情况下动火。",
-      expEn: "Correct Answer: C (Wrong). Welding sparks can ignite flammable liquids/vapours; never weld near unshielded flammables."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 场景 4：设备着火处置",
-      qZh: "4. 车间内一台通电的配电箱或数控设备冒烟起火，火势尚小且退路畅通。如果你具备资质且确认安全，应如何处置？",
-      qEn: "An electrical panel or CNC machine smokes and catches fire on a small scale with a clear escape route. If you are trained/authorised and safe, what should you do?",
-      options: [
-        "A. 先触发警报/通知他人，在确保自身安全前提下切断电源（如安全可行），选用适合电气火灾的灭火器（如 CO₂ 或干粉）按 PASS 灭火；若火势变大立即撤离 / Raise alarm, cut power if safe to do so, use a suitable extinguisher (CO₂ or dry powder) via PASS, and evacuate immediately if fire grows",
-        "B. 直接提一桶自来水泼向带电配电箱 / Throw a bucket of water directly onto a live electrical panel",
-        "C. 背对逃生门蹲在设备正前方灭火 / Crouch directly in front of the fire with your back to the exit",
-        "D. 不报警也不通知任何人，自己偷偷摸黑灭完就算了 / Do not sound the alarm or tell anyone and keep it secret"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。带电设备起火严禁用水泼救（防触电），应先报警、安全断电，选用 CO₂ 或干粉按 PASS 扑救，火势失控立即撤离。",
-      expEn: "Correct Answer: A. Never throw water on live electrical fires; sound alarm, isolate power if safe, use CO₂ or dry powder via PASS, and evacuate if it spreads."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 场景 5：化学品着火处置",
-      qZh: "5. 现场发生小范围易燃液体/化学品起火，下列哪项做法最符合安全规范？",
-      qEn: "A small flammable liquid/chemical fire breaks out on site. Which action best follows safety rules?",
-      options: [
-        "A. 立即发出警报；在确保安全且具备资质时，使用适用的灭火器（如干粉或泡沫，切忌盲目用水冲散流淌火）灭火，若火势扩大或烟雾浓烈则立即撤离到集合点 / Sound alarm; if safe and trained/authorised, use a suitable extinguisher (dry powder/foam—avoid spreading burning liquid with water), or evacuate to the Assembly Point immediately",
-        "B. 用普通清水猛冲导致着火液体四处流淌扩大火势 / Splash plain water to spread burning liquid further",
-        "C. 凑近深吸一口气观察是什么化学品在烧 / Lean in and take a deep breath to see what chemical is burning",
-        "D. 堵住所有逃生门防止烟雾飘出去 / Lock or block exit doors so smoke stays inside"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。易燃液体火灾盲目用水可能导致火势随液体扩散；应先报警，在安全且具备资质时用合适灭火器扑救，否则立即撤离至集合点。",
-      expEn: "Correct Answer: A. Plain water can spread burning liquids; raise alarm, use suitable extinguisher (dry powder/foam) if safe and authorised, or evacuate to the Assembly Point."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 场景 6：使用灭火器的前提条件",
-      qZh: "6. 【反向题】关于“员工使用灭火器灭火”，下列哪一项说法是【错误】的？",
-      qEn: "[Negative] Regarding 'workers using a fire extinguisher', which statement is FALSE?",
-      options: [
-        "A. 只有在火势处于初起小范围、自身安全有保障且具备相关培训/资质时才应使用灭火器 / Extinguishers should only be used on small incipient fires when safe and the person is trained/authorised",
-        "B. 灭火时应站在上风方向，并确保身后有清晰的逃生退路 / Stand upwind and ensure a clear escape path behind you",
-        "C. 即使火势已经很大、浓烟滚滚封住了退路，也应该拼命留下来把整罐灭火器喷完再跑 / Even when fire is large and smoke blocks the exit, stay behind to empty the extinguisher before leaving",
-        "D. 发现灭火器压力不足、插销损坏或过期应及时报告更换 / Report extinguishers with low pressure, damaged pins, or expired checks for replacement"
-      ],
-      answer: 2,
-      expZh: "正确答案为 C（错误说法）。生命安全高于一切，一旦火势扩大或退路受阻，绝不能恋战，应立即撤离到集合点。",
-      expEn: "Correct Answer: C (False). Life safety comes first—if the fire grows or escape is threatened, evacuate immediately rather than continuing to fight it."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 场景 7：PASS 操作要点",
-      qZh: "7. 当你在安全条件下使用灭火器扑救初起火源时，按 PASS 口诀，喷嘴应该对准哪里并如何移动？",
-      qEn: "When using a fire extinguisher safely on a small fire under PASS, where should you aim and how should you move the nozzle?",
-      options: [
-        "A. 对准火焰最顶端的烟雾上下乱晃 / Aim at the top of the flames and wave up and down randomly",
-        "B. 对准火源根部（Base of the fire），左右扫射（Sweep）并逐步向前推进，直至火灭 / Aim at the base of the fire and sweep side to side moving forward until extinguished",
-        "C. 对准天花板喷射让灭火剂往下掉 / Aim at the ceiling so the agent falls down",
-        "D. 不拔安全销直接用力压把手 / Squeeze the handle hard without pulling the safety pin"
-      ],
-      answer: 1,
-      expZh: "正确答案为 B。PASS 的核心是：Pull（拔销）→ Aim at the base（对准火源根部）→ Squeeze（压把）→ Sweep（左右扫射）。",
-      expEn: "Correct Answer: B. PASS means Pull the pin, Aim at the base of the fire, Squeeze the lever, and Sweep side to side."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 场景 8：集合点点名与秩序",
-      qZh: "8. 听到火警撤离到指定的集合点（Assembly Point）后，员工最正确的做法是什么？",
-      qEn: "After evacuating to the designated Assembly Point upon a fire alarm, what is the right action for workers?",
-      options: [
-        "A. 配合主管或应急人员清点人数，汇报是否有人失踪，未经允许不擅自离开集合点或返回危险区 / Assist supervisors/wardens with headcount, report any missing persons, and do not leave the assembly point or re-enter without clearance",
-        "B. 到了集合点立刻开车回家，不告诉任何人 / Drive home immediately upon reaching the assembly point without telling anyone",
-        "C. 趁乱跑回车间拿手机或工具箱 / Slip back into the workshop to grab a phone or toolbox",
-        "D. 站在消防车通道正中央围观 / Stand right in the middle of the fire engine access lane to watch"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。集合点用于核对人员是否全部安全撤离并保持救援通道畅通，严禁擅自离开或私自折返。",
-      expEn: "Correct Answer: A. The Assembly Point enables accurate headcounts and keeps emergency lanes clear; never leave or re-enter without authorisation."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "反向题 | 场景 9：烟雾环境逃生",
-      qZh: "9. 【反向题】疏散途中遇到走廊或通道有烟雾时，下列哪一项逃生做法是【错误】的？",
-      qEn: "[Negative] If you encounter smoke along a corridor or exit route during evacuation, which action is WRONG?",
-      options: [
-        "A. 尽量压低身体姿势（必要时弯腰或低姿前行），因为热烟和有毒气体往往聚集在上方 / Stay low (crouch/crawl if needed) as hot smoke and toxic gases rise toward the ceiling",
-        "B. 沿着墙壁或安全出口指示灯指引方向有序撤离 / Follow walls or exit signs toward a safe exit",
-        "C. 关门前若门把手发烫，说明门外可能有高温或火情，谨慎判断切勿盲目打开 / Check door temperature—a hot door warns of heat/fire on the other side",
-        "D. 迎着浓烟直立大步快跑，甚至推开他人抢先冲出 / Stand tall and sprint straight through thick smoke, pushing others aside"
-      ],
-      answer: 3,
-      expZh: "正确答案为 D（错误做法）。浓烟中直立吸气易吸入有毒烟气，推搡他人更会引发踩踏事故，应低姿有序撤离。",
-      expEn: "Correct Answer: D (Wrong). Standing upright in thick smoke increases inhalation of toxic gases, and pushing risks trampling; move low and orderly."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "正向题 | 场景 10：RACE 综合应急判断",
-      qZh: "10. 结合 RACE 应急口诀，车间突发火情时，下列哪一项对“C（Contain / 围堵阻隔）”的理解最准确？",
-      qEn: "Under the RACE emergency response steps, which best explains 'C – Contain / Confine' during a workplace fire?",
-      options: [
-        "A. 在确保自身安全的情况下随手关闭门窗/防火门，有助于限制火势蔓延和浓烟扩散，为人员撤离争取时间 / Closing doors/fire doors when safe helps contain fire and smoke spread, buying time for evacuation",
-        "B. 把所有窗户都打开让风把火吹大 / Open all windows so wind fans the fire",
-        "C. 把易燃物推到逃生通道门口堵住 / Push flammables in front of escape doors",
-        "D. 切断所有应急照明电源 / Turn off all emergency lighting"
-      ],
-      answer: 0,
-      expZh: "正确答案为 A。在安全前提下关闭门扇有助于阻隔烟火扩散，延缓火势蔓延并保护疏散通道。",
-      expEn: "Correct Answer: A. Closing doors when safe helps limit fire and smoke spread and protects evacuation routes."
-    }
-  ];
-
-  // ==================== 状态与渲染逻辑 ====================
-  const state = {
-    1: { score: 0, answered: 0, answers: new Array(questionsPart1.length).fill(null) },
-    2: { score: 0, answered: 0, answers: new Array(questionsPart2.length).fill(null) },
-    3: { score: 0, answered: 0, answers: new Array(questionsPart3.length).fill(null) }
-  };
-
-  function switchModule(modNum) {
-    [1, 2, 3].forEach((n) => {
-      document.getElementById(`nav-m${n}`).classList.toggle("active", n === modNum);
-      document.getElementById(`panel-${n}`).classList.toggle("active", n === modNum);
-    });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function getQuestionsByPart(partNum) {
-    if (partNum === 1) return questionsPart1;
-    if (partNum === 2) return questionsPart2;
-    return questionsPart3;
-  }
-
-  function renderQuiz(partNum) {
-    const questions = getQuestionsByPart(partNum);
-    const container = document.getElementById(`quiz-container-${partNum}`);
-    container.innerHTML = "";
-
-    questions.forEach((item, qIdx) => {
-      if (item.group) {
-        const groupLabel = document.createElement("div");
-        groupLabel.className = "quiz-group-label";
-        groupLabel.textContent = item.group;
-        container.appendChild(groupLabel);
-      }
-
-      const card = document.createElement("div");
-      card.className = "quiz-card";
-
-      const tag = document.createElement("span");
-      tag.className = `q-tag ${item.type === "pos" ? "pos" : "neg"}`;
-      tag.textContent = item.tagText;
-      card.appendChild(tag);
-
-      const header = document.createElement("div");
-      header.className = "q-header";
-      header.innerHTML = `${item.qZh}<div class="en">${item.qEn}</div>`;
-      card.appendChild(header);
-
-      const optsDiv = document.createElement("div");
-      optsDiv.className = "options";
-
-      item.options.forEach((optText, optIdx) => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.textContent = optText;
-        btn.onclick = () => selectOption(partNum, qIdx, optIdx);
-        btn.id = `p${partNum}_q${qIdx}_opt${optIdx}`;
-        optsDiv.appendChild(btn);
-      });
-
-      const expDiv = document.createElement("div");
-      expDiv.className = "explanation";
-      expDiv.id = `p${partNum}_exp_${qIdx}`;
-      expDiv.innerHTML = `<strong>解析 / Explanation：</strong><br>${item.expZh}<div class="en">${item.expEn}</div>`;
-
-      card.appendChild(optsDiv);
-      card.appendChild(expDiv);
-      container.appendChild(card);
-    });
-  }
-
-  function selectOption(partNum, qIdx, selectedIdx) {
-    const st = state[partNum];
-    const questions = getQuestionsByPart(partNum);
-    if (st.answers[qIdx] !== null) return;
-
-    st.answers[qIdx] = selectedIdx;
-    st.answered++;
-
-    const correctIdx = questions[qIdx].answer;
-    const totalOpts = questions[qIdx].options.length;
-
-    for (let i = 0; i < totalOpts; i++) {
-      const btn = document.getElementById(`p${partNum}_q${qIdx}_opt${i}`);
-      btn.disabled = true;
-      if (i === correctIdx) {
-        btn.classList.add("correct");
-      } else if (i === selectedIdx) {
-        btn.classList.add("wrong");
-      }
-    }
-
-    if (selectedIdx === correctIdx) {
-      st.score++;
-    }
-
-    document.getElementById(`p${partNum}_exp_${qIdx}`).classList.add("show");
-    updateScoreBoard(partNum);
-  }
-
-  function updateScoreBoard(partNum) {
-    const st = state[partNum];
-    const questions = getQuestionsByPart(partNum);
-    const total = questions.length;
-    const passLine = Math.ceil(total * 0.7);
-
-    document.getElementById(`score-display-${partNum}`).textContent = `${st.score} / ${total}`;
-    const msgEl = document.getElementById(`score-msg-${partNum}`);
-
-    if (st.answered === total) {
-      if (st.score === total) {
-        msgEl.textContent = "满分通过！安全意识非常棒！/ Full marks! Excellent safety awareness!";
-      } else if (st.score >= passLine) {
-        msgEl.textContent = "表现不错，建议查看错题解析巩固要点。/ Good job! Review the explanations for any missed items.";
-      } else {
-        msgEl.textContent = "建议重新阅读上方要点卡片后再测一次！/ Please review the key points above and try again!";
-      }
-    } else {
-      msgEl.textContent = `已完成 ${st.answered} / ${total} 题 | Answered ${st.answered} of ${total}`;
-    }
-  }
-
-  function resetQuiz(partNum) {
-    const questions = getQuestionsByPart(partNum);
-    state[partNum] = {
-      score: 0,
-      answered: 0,
-      answers: new Array(questions.length).fill(null)
-    };
-    renderQuiz(partNum);
-    updateScoreBoard(partNum);
-  }
-
-  renderQuiz(1);
-  renderQuiz(2);
-  renderQuiz(3);
-</script>
-
-</body>
-</html>
