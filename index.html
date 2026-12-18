@@ -521,7 +521,7 @@
       </div>
     </section>
 
-    <!-- ==================== 第三部分：火灾与逃生（保持原样） ==================== -->
+    <!-- ==================== 第三部分：火灾与逃生 ==================== -->
     <section id="panel-3" class="module-panel">
       <h2 class="section-title">第三部分：着火了怎么办与怎么逃生（大白话版）<br><span style="font-size:0.88rem;color:#4b5563;">Part 3: Fire Safety & Evacuation</span></h2>
 
@@ -673,7 +673,7 @@
     out.textContent = `评估效果：${s} × ${l} = ${score}（${level}）`;
   }
 
-   // ==================== 第一部分题库（10题·完整自然短句 + 似是而非干扰） ====================
+  // ==================== 第一部分题库（10题） ====================
   const questionsPart1 = [
     {
       group: "A组（第 1–5 题）：管工职责与罚则 / Duties & Fines",
@@ -819,7 +819,7 @@
     }
   ];
 
-  // ==================== 第二部分题库（45题·完整自然短句 + 似是而非干扰） ====================
+  // ==================== 第二部分题库（45题） ====================
   const questionsPart2 = [
     {
       group: "阶段一（第 1–20 题）：危险与风险辨识 / Hazard & Risk",
@@ -911,7 +911,7 @@
       qZh: "7. 无测气进入缺氧密闭空间，后果是？",
       qEn: "What happens if entering an oxygen-poor confined space?",
       options: [
-        "A. 只有在连续干活几小时后才感乏力 / Fatigue only after hours of work",
+        "A. 仅在连续干活几小时后才感乏力 / Fatigue only after hours of work",
         "B. 很快头晕窒息晕倒，甚至危及生命 / Fast dizziness, collapse, or fatal harm",
         "C. 只是觉得有点困而已，休息下就好 / Only feels a bit sleepy",
         "D. 戴上普通防尘口罩就能抵消缺氧 / Dust masks offset low oxygen levels"
@@ -1406,10 +1406,57 @@
         "A. 只向总公司董事会做内部报备 / Notify headquarters board only",
         "B. 依法向新加坡人力部 MOM 报告 / Report to MOM under statutory rules",
         "C. 只通知保险公司的理赔经办人 / Notify insurer claims team only",
-        "D. 仅在厂内公告栏贴出事故说明
+        "D. 仅在厂内公告栏贴出事故说明 / Post on internal noticeboard"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！严重伤亡事故须依法向人力部 MOM 报告。",
+      expEn: "B is right. Report to MOM under statutory rules."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 瞒报后果",
+      qZh: "43. 【哪句不对？】关于危险与事故报告：",
+      qEn: "[FALSE] Regarding hazard and accident reporting:",
+      options: [
+        "A. 主管不理时，可向上级或安委会报 / Escalate if ignored by supervisor",
+        "B. 严重伤亡事故，须依法报 MOM / Serious or fatal cases go to MOM",
+        "C. 险兆事件也值得分享，提前防患 / Share near misses to prevent harm",
+        "D. 给伤者调岗疗伤，就能免报 MOM / Reassigning care bypasses MOM reporting"
+      ],
+      answer: 3,
+      expZh: "选 D 对了（D 错）！不能靠调岗或私了规避 MOM 通报。",
+      expEn: "D is right (false). Reassigning workers does not bypass MOM reporting."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 高空防坠",
+      qZh: "44. 超 3 米或危险高空活，关键措施是？",
+      qEn: "Key measure for >3m or hazardous work at height?",
+      options: [
+        "A. 落实防坠措施，并按规取得批单 / Fall protection plus approved PTW",
+        "B. 穿好安全带，但未扣挂锚点钩子 / Wear harness without hooking anchor",
+        "C. 只在地面铺缓冲垫，免系挂钩 / Floor mats without lanyard",
+        "D. 由两人扶梯子，即可免办批单 / Spotter holds ladder, no PTW"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！须落实防坠措施并按规取得批单，未扣钩不算有效防护。",
+      expEn: "A is right. Unhooked harnesses do not prevent falls; use controls and PTW."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 高空禁区",
+      qZh: "45. 【哪项错？】在进行高空作业时：",
+      qEn: "[WRONG] Which action is wrong during work at height?",
+      options: [
+        "A. 优先设安全护栏或稳固工作平台 / Prioritize guardrails or platforms",
+        "B. 安全带挂钩牢牢扣在可靠锚点 / Anchor harness lanyard securely",
+        "C. 只凭旧批单，跨日继续作业补件 / Reuse prior-day PTW to continue",
+        "D. 给工具系防坠绳，防止高空掉落 / Tether tools against falling"
+      ],
+      answer: 2,
+      expZh: "选 C 对了（C 错）！高空作业须按有效期限与条件审批，不能跨日套用旧单。",
+      expEn: "C is right (false). Do not reuse expired or prior-day PTWs."
+    }
+  ];
 
-
-  // ==================== 第三部分题库（10 题，保持原样） ====================
+  // ==================== 第三部分题库（10 题） ====================
   const questionsPart3 = [
     {
       group: "火灾与逃生实战场景（第 1–10 题）/ Fire Safety & Evacuation Scenarios",
