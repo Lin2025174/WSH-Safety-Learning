@@ -20,9 +20,7 @@
       --wrong-border: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      font-size: 18px;
-    }
+    html { font-size: 18px; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
@@ -61,15 +59,8 @@
       text-align: center;
       box-shadow: 0 4px 14px rgba(0,0,0,0.06);
     }
-    .closed-screen h2 {
-      color: #b45309;
-      font-size: 1.2rem;
-      margin-bottom: 12px;
-    }
-    .closed-screen p {
-      margin-bottom: 10px;
-      font-size: 0.95rem;
-    }
+    .closed-screen h2 { color: #b45309; font-size: 1.2rem; margin-bottom: 12px; }
+    .closed-screen p { margin-bottom: 10px; font-size: 0.95rem; }
     .trainer-unlock-btn {
       margin-top: 16px;
       padding: 9px 16px;
@@ -119,11 +110,7 @@
       border-color: var(--primary);
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px;
-    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
     .module-panel { display: none; }
     .module-panel.active { display: block; }
 
@@ -142,23 +129,10 @@
       border: 1px solid var(--border);
       box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
-    .card h3 {
-      font-size: 1.02rem;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-    .en {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 3px;
-    }
-    .point-list {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-    .point-list li {
-      margin-bottom: 11px;
-    }
+    .card h3 { font-size: 1.02rem; color: var(--primary); margin-bottom: 10px; }
+    .en { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+    .point-list { padding-left: 18px; margin-top: 6px; }
+    .point-list li { margin-bottom: 11px; }
     .badge {
       display: inline-block;
       background: var(--primary-light);
@@ -177,16 +151,56 @@
       margin-top: 10px;
       font-size: 0.92rem;
     }
-    .case-box strong.case-title {
+    .case-box strong.case-title { color: var(--primary); display: block; margin-bottom: 6px; }
+
+    /* 5x5 矩阵与自评填空 */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      text-align: center;
+    }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border);
+      padding: 5px 3px;
+    }
+    .matrix-table th { background: var(--primary-light); color: var(--primary); }
+    .lv-low { background: #dcfce7; color: #14532d; font-weight: 700; }
+    .lv-mid { background: #fef9c3; color: #854d0e; font-weight: 700; }
+    .lv-high { background: #ffedd5; color: #9a3412; font-weight: 700; }
+    .lv-crit { background: #fee2e2; color: #991b1b; font-weight: 700; }
+
+    .ra-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+    .ra-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .ra-controls select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .ra-result {
+      margin-top: 8px;
+      font-weight: 700;
       color: var(--primary);
-      display: block;
-      margin-bottom: 6px;
+      font-size: 0.9rem;
     }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
+    .table-wrap { width: 100%; overflow-x: auto; }
     .penalty-table {
       width: 100%;
       border-collapse: collapse;
@@ -199,10 +213,7 @@
       text-align: left;
       vertical-align: top;
     }
-    .penalty-table th {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
+    .penalty-table th { background: var(--primary-light); color: var(--primary); }
     .fine-1st { color: #1d4ed8; font-weight: 700; }
     .fine-2nd { color: #be123c; font-weight: 700; }
 
@@ -234,16 +245,8 @@
     }
     .q-tag.pos { background: #e0f2fe; color: #0369a1; }
     .q-tag.neg { background: #fce7f3; color: #9d174d; }
-    .q-header {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin-bottom: 14px;
-    }
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .q-header { font-weight: 700; font-size: 0.98rem; margin-bottom: 14px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
     .opt-btn {
       width: 100%;
       text-align: left;
@@ -256,21 +259,9 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-    .opt-btn.correct {
-      background: var(--correct-bg);
-      border-color: var(--correct-border);
-      color: #14532d;
-      font-weight: 700;
-    }
-    .opt-btn.wrong {
-      background: var(--wrong-bg);
-      border-color: var(--wrong-border);
-      color: #7f1d1d;
-    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .opt-btn.correct { background: var(--correct-bg); border-color: var(--correct-border); color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: #7f1d1d; }
     .explanation {
       display: none;
       margin-top: 14px;
@@ -290,11 +281,7 @@
       text-align: center;
       margin-top: 22px;
     }
-    .score-num {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin: 6px 0;
-    }
+    .score-num { font-size: 1.65rem; font-weight: 800; margin: 6px 0; }
     .reset-btn {
       margin-top: 12px;
       padding: 10px 20px;
@@ -341,16 +328,15 @@
   </nav>
 
   <main class="container">
-    <!-- ==================== 第一部分：责任与罚款（10题：5基础 + 5模拟案例） ==================== -->
+    <!-- ==================== 第一部分：责任与罚款 ==================== -->
     <section id="panel-1" class="module-panel active">
       <h2 class="section-title">第一部分：WSH 法案责任与罚款（大白话版）<br><span style="font-size:0.88rem;color:#4b5563;">Part 1: Duties & Penalties under the WSH Act</span></h2>
 
       <div class="card">
         <span class="badge">大家各自要管的事 Stakeholder Duties</span>
-        <h3>公司、管工、员工和卖机器的人，各自要做什么？<div class="en">Safety Duties of Employers, Supervisors, Workers & Third Parties</div></h3>
+        <h3>管工、员工和卖机器的人，各自要做什么？<div class="en">Safety Duties of Supervisors, Workers & Third Parties</div></h3>
         <ul class="point-list">
-          <li><strong>老板/公司（Employer）：</strong>要把工作环境搞安全、机器修好，开工前先看清楚有什么危险（做风险评估 RA），定好安全做法（SWP），教导和看着大家做，还要<strong>免费</strong>发合格的安全鞋、眼镜等防护用品。<div class="en">Keep workplace and machines safe, do risk assessment (RA) and safe work procedures (SWP), train and supervise workers, and provide suitable PPE free.</div></li>
-          <li><strong>管工/主管（Supervisor）：</strong>在现场盯紧大家按规矩做、戴好防护用品，看到有人违规马上出声拦住。<div class="en">Enforce safety rules on site, make sure workers follow SWP and wear PPE properly, and stop unsafe acts right away.</div></li>
+          <li><strong>管工/主管（Supervisor）：</strong>在现场盯紧大家按规矩做、核查并督促戴好防护用品，看到有人违规马上拦住。<div class="en">Enforce safety rules on site, check and urge proper PPE use, and stop unsafe acts right away.</div></li>
           <li><strong>员工/工友（Employee）：</strong>按安全规矩干活，好好戴防护用品，<strong>不能乱拆机器上的安全罩</strong>，不害自己也不害别人，看到危险马上讲出来。<div class="en">Follow safe rules, wear PPE properly, never tamper with safety guards, do not endanger self or others, and report hazards promptly.</div></li>
           <li><strong>卖机器/装机器的人（Suppliers / Installers）：</strong>卖机器、造机器或来装设备的公司，东西本身要安全好用，还要写清楚怎么安全使用和保养。<div class="en">Suppliers, manufacturers, and installers must supply safe equipment/substances and provide clear safety instructions.</div></li>
         </ul>
@@ -360,12 +346,12 @@
         <span class="badge">工友自己要做的 6 件事 Own Rights & Responsibilities</span>
         <h3>自己在厂里上班，这 6 件事要记牢<div class="en">Own Rights and Responsibilities (6 Key Points)</div></h3>
         <ul class="point-list">
-          <li><strong>1. 守规矩、不违法（Legal Compliance）：</strong>上班时遵守 WSH 安全法律，不拿命开玩笑。<div class="en">Working in compliance with the WSH Act.</div></li>
-          <li><strong>2. 照着安全步骤做（Follow Safe Work Procedures）：</strong>机器怎么开、怎么停、怎么干活，按安全规程一步步来。<div class="en">Observing safety standards and Safe Work Procedures.</div></li>
-          <li><strong>3. 参加安全会议和培训（WSH Training）：</strong>开工前的早会（Toolbox Meeting）和安全课要认真听、按时参加。<div class="en">Attending toolbox meeting and safety training.</div></li>
-          <li><strong>4. 爱惜工具和防护用品（Tools and Equipment）：</strong>工具、机器和防护装备要正确用、好好收，不乱丢乱用。<div class="en">Proper use and maintain tools, equipment, and PPE.</div></li>
-          <li><strong>5. 配合救火和逃生演练（Emergency Response）：</strong>厂里搞消防或逃生演习时认真参与，平时知道往哪跑。<div class="en">Engaging in emergency preparedness activities in the organisation.</div></li>
-          <li><strong>6. 看到危险马上报（Reporting）：</strong>看到地上有油、电线破皮、有人乱操作，或者差一点出事（险兆），立刻告诉管工或安全员。<div class="en">Report unsafe working conditions, unsafe acts, unsafe workplace hazards, work-related incidents, accidents, or near miss.</div></li>
+          <li><strong>1. 守规矩、不违法（Legal Compliance）：</strong>上班时遵守 WSH 安全法律。<div class="en">Working in compliance with the WSH Act.</div></li>
+          <li><strong>2. 照着安全步骤做（Follow Safe Work Procedures）：</strong>按安全规程一步步操作。<div class="en">Observing safety standards and Safe Work Procedures.</div></li>
+          <li><strong>3. 参加安全会议和培训（WSH Training）：</strong>认真听早会（Toolbox Meeting）和安全课。<div class="en">Attending toolbox meeting and safety training.</div></li>
+          <li><strong>4. 爱惜工具和防护用品（Tools and Equipment）：</strong>正确使用并妥善保管工具与防护装备。<div class="en">Proper use and maintain tools, equipment, and PPE.</div></li>
+          <li><strong>5. 配合救火和逃生演练（Emergency Response）：</strong>参与消防和逃生演习，记清路线。<div class="en">Engaging in emergency preparedness activities in the organisation.</div></li>
+          <li><strong>6. 看到危险马上报（Reporting）：</strong>看到危险、违规或险兆，立刻报告。<div class="en">Report unsafe conditions, unsafe acts, hazards, incidents, accidents, or near miss.</div></li>
         </ul>
       </div>
 
@@ -376,31 +362,31 @@
           <table class="penalty-table">
             <thead>
               <tr>
-                <th>是哪一种人犯错<br><span style="font-weight:normal;">Category of offender</span></th>
+                <th>违法者类别<br><span style="font-weight:normal;">Category of offender</span></th>
                 <th>最多罚多少钱<br><span style="font-weight:normal;">Maximum fine</span></th>
                 <th>最多坐牢多久 & 怎么判<br><span style="font-weight:normal;">Maximum imprisonment & Conditions</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>个人（害死人）</strong><br>比如因为违规导致别人死亡<div class="en"><strong>Individual persons</strong><br>(causing death of other person)</div></td>
-                <td>a. 第 1 次犯错：<span class="fine-1st">最多罚 200,000 新元</span><br>b. 第 2 次或再犯：<span class="fine-2nd">最多罚 400,000 新元</span><div class="en">a. 1st conviction: S$ 200,000<br>b. 2nd or subsequent conviction: S$ 400,000</div></td>
-                <td><strong>最多 2 年</strong><br>可以只罚钱、只坐牢，或者两样一起罚<div class="en"><strong>2 years</strong><br>Either or both</div></td>
+                <td><strong>个人（害死人）</strong><div class="en"><strong>Individual persons</strong> (causing death)</div></td>
+                <td>a. 第 1 次：<span class="fine-1st">200,000 新元</span><br>b. 第 2 次或再犯：<span class="fine-2nd">400,000 新元</span></td>
+                <td><strong>最多 2 年</strong>（可单判或两样一起判）</td>
               </tr>
               <tr>
-                <td><strong>公司/机构</strong><br>比如雇主公司、供应商公司<div class="en"><strong>Corporate body</strong></div></td>
-                <td>a. 第 1 次犯错：<span class="fine-1st">最多罚 500,000 新元</span><br>b. 第 2 次或再犯：<span class="fine-2nd">最多罚 100 万新元</span><div class="en">a. 1st conviction: S$ 500,000<br>b. 2nd or subsequent conviction: S$ 1 million</div></td>
+                <td><strong>公司/机构</strong><div class="en"><strong>Corporate body</strong></div></td>
+                <td>a. 第 1 次：<span class="fine-1st">500,000 新元</span><br>b. 第 2 次或再犯：<span class="fine-2nd">100 万新元</span></td>
                 <td>-</td>
               </tr>
               <tr>
-                <td><strong>工人</strong><br>不戴安全防护用品，或者乱用/用错安全器具<div class="en"><strong>Workers</strong><br>For failure to use personal protective equipment or misuse of any safety appliance</div></td>
-                <td>a. 第 1 次犯错：<span class="fine-1st">最多罚 1,000 新元</span><br>b. 第 2 次或再犯：<span class="fine-2nd">最多罚 2,000 新元</span><div class="en">a. 1st conviction: S$ 1,000<br>b. 2nd or subsequent conviction: S$ 2,000</div></td>
+                <td><strong>工人</strong><br>不戴防护用品或乱用安全器具<div class="en"><strong>Workers</strong> (PPE / appliance misuse)</div></td>
+                <td>a. 第 1 次：<span class="fine-1st">1,000 新元</span><br>b. 第 2 次或再犯：<span class="fine-2nd">2,000 新元</span></td>
                 <td>-</td>
               </tr>
               <tr>
-                <td><strong>任何人</strong><br>没有好理由，却做出会害自己或别人受伤生病的粗心行为<div class="en">Without reasonable cause, does any negligent act which endangers the safety or health of himself or others</div></td>
-                <td><span class="fine-1st">最多罚 30,000 新元</span></td>
-                <td><strong>最多 2 年</strong><br>可以只罚钱、只坐牢，或者两样一起罚<div class="en"><strong>2 years</strong><br>Either or both</div></td>
+                <td><strong>任何人</strong><br>无合理理由做出危及安全健康的粗心行为<div class="en">Negligent act endangering safety/health</div></td>
+                <td><span class="fine-1st">30,000 新元</span></td>
+                <td><strong>最多 2 年</strong>（可单判或两样一起判）</td>
               </tr>
             </tbody>
           </table>
@@ -418,26 +404,81 @@
       </div>
     </section>
 
-    <!-- ==================== 第二部分：隐患认识与防范（含原B组5题 + 报告MOM 3题 + 高空作业2题 = 45题） ==================== -->
+    <!-- ==================== 第二部分：隐患认识与防范 ==================== -->
     <section id="panel-2" class="module-panel">
       <h2 class="section-title">第二部分：看懂危险与怎么防范（大白话版）<br><span style="font-size:0.88rem;color:#4b5563;">Part 2: Hazard Identification & Prevention</span></h2>
 
       <div class="card">
-        <span class="badge">卡片 1 · 分清“危险源”和“风险” Hazard vs Risk</span>
-        <h3>什么是危险源（Hazard）？什么是风险（Risk）？<div class="en">Difference Between Hazard and Risk</div></h3>
+        <span class="badge">卡片 1 · 危险源、风险与 5×5 风险评估</span>
+        <h3>危险源、风险与风险评估（S × L）<div class="en">Hazard, Risk & 5×5 Risk Assessment</div></h3>
         <ul class="point-list">
-          <li><strong>危险源（Hazard）：</strong>就是<strong>会害人的东西或情况</strong>（比如高速转动的砂轮、地上的一滩油）。<div class="en">Hazard: Anything or any situation that can cause harm (e.g., spinning wheel, oil on floor).</div></li>
-          <li><strong>风险（Risk）：</strong>就是<strong>有多容易出事（可能性）</strong>，加上<strong>出事后伤得有多重（严重性）</strong>。<div class="en">Risk: How likely an accident will happen and how bad the injury will be.</div></li>
+          <li><strong>危险源（Hazard）：</strong>会害人的东西或情况。<div class="en">Hazard: Source or situation that can cause harm.</div></li>
+          <li><strong>风险（Risk）：</strong>出事机会与严重程度的结合。<div class="en">Risk: Likelihood and severity of harm.</div></li>
+          <li><strong>风险评估（Risk Assessment）：</strong><strong>严重性（S）× 可能性（L）</strong>。1 分最轻/极少，5 分最重/极易发生。</li>
         </ul>
+
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>S \ L</th>
+                <th>L=1</th>
+                <th>L=2</th>
+                <th>L=3</th>
+                <th>L=4</th>
+                <th>L=5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th>S=5</th><td class="lv-mid">5</td><td class="lv-high">10</td><td class="lv-crit">15</td><td class="lv-crit">20</td><td class="lv-crit">25</td></tr>
+              <tr><th>S=4</th><td class="lv-low">4</td><td class="lv-mid">8</td><td class="lv-high">12</td><td class="lv-crit">16</td><td class="lv-crit">20</td></tr>
+              <tr><th>S=3</th><td class="lv-low">3</td><td class="lv-mid">6</td><td class="lv-mid">9</td><td class="lv-high">12</td><td class="lv-high">15</td></tr>
+              <tr><th>S=2</th><td class="lv-low">2</td><td class="lv-low">4</td><td class="lv-mid">6</td><td class="lv-mid">8</td><td class="lv-high">10</td></tr>
+              <tr><th>S=1</th><td class="lv-low">1</td><td class="lv-low">2</td><td class="lv-low">3</td><td class="lv-low">4</td><td class="lv-mid">5</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="case-box">
-          <strong class="case-title">例子 1：机器转得飞快（High-Speed Rotating Equipment）</strong>
-          <div><strong>危险源（Hazard）：</strong>砂轮机、车床主轴或皮带转得很快。<br><strong>风险（Risk）：</strong>衣服袖子、手套或手指卷进去绞伤，或者砂轮碎裂飞出来打伤人的机会和严重后果。</div>
-          <div class="en"><strong>Hazard:</strong> Fast-spinning grinding wheel, lathe spindle, or belt.<br><strong>Risk:</strong> Chance and severity of sleeves, gloves, or fingers getting pulled in, or broken pieces flying out and hitting someone.</div>
+          <strong class="case-title">例子 1：机器转得飞快</strong>
+          <div>危险源：高速旋转砂轮。风险：卷入或飞出伤人。</div>
         </div>
         <div class="case-box">
-          <strong class="case-title">例子 2：地上有油污（Oil Spill on Floor）</strong>
-          <div><strong>危险源（Hazard）：</strong>走道或机器旁地上漏了润滑油、切削液或积水。<br><strong>风险（Risk）：</strong>工友走过时脚下一滑摔倒、撞到机器甚至摔断骨头的机会和严重后果。</div>
-          <div class="en"><strong>Hazard:</strong> Oil, cutting fluid, or water spilled on the walkway or machine floor.<br><strong>Risk:</strong> Chance and severity of workers slipping, falling, hitting machines, or breaking bones.</div>
+          <strong class="case-title">例子 2：地上有油污</strong>
+          <div>危险源：油渍或积水。风险：滑倒摔伤。</div>
+        </div>
+        <div class="case-box">
+          <strong class="case-title">例子 3：在家无人看管烹饪</strong>
+          <div>危险源：炉火与热油。风险：干烧起火或烫伤。</div>
+        </div>
+
+        <h3 style="margin-top:16px;">日常风险自评填空（自动算 S × L）<div class="en">Self-Check Risk Assessment (Auto-Calculated)</div></h3>
+
+        <div class="ra-item">
+          <div>1. 路边步行时一边看手机：严重性 S = ? | 可能性 L = ? | 评估效果 = S×L = ??</div>
+          <div class="ra-controls">
+            <label>S: <select id="ra1-s" onchange="calcRA(1)"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <label>L: <select id="ra1-l" onchange="calcRA(1)"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          </div>
+          <div id="ra1-out" class="ra-result">评估效果：待填写</div>
+        </div>
+
+        <div class="ra-item">
+          <div>2. 吵杂区不戴耳塞磨铁：严重性 S = ? | 可能性 L = ? | 评估效果 = S×L = ??</div>
+          <div class="ra-controls">
+            <label>S: <select id="ra2-s" onchange="calcRA(2)"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <label>L: <select id="ra2-l" onchange="calcRA(2)"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          </div>
+          <div id="ra2-out" class="ra-result">评估效果：待填写</div>
+        </div>
+
+        <div class="ra-item">
+          <div>3. 在家无人看管烹饪：严重性 S = ? | 可能性 L = ? | 评估效果 = S×L = ??</div>
+          <div class="ra-controls">
+            <label>S: <select id="ra3-s" onchange="calcRA(3)"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <label>L: <select id="ra3-l" onchange="calcRA(3)"><option value="">?</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          </div>
+          <div id="ra3-out" class="ra-result">评估效果：待填写</div>
         </div>
       </div>
 
@@ -445,14 +486,14 @@
         <span class="badge">卡片 2 · 金属厂最常见的 8 种危险 Workshop Hazards</span>
         <h3>车间干活时，这 8 种危险最常见<div class="en">Common Metalworking Workshop Hazards (8 Types)</div></h3>
         <ul class="point-list">
-          <li><strong>1. 机器夹手、卷入或割伤（Mechanical）：</strong>没装防护罩的转轴、齿轮、冲床模具、砂轮片、锯片，还有铁板边上的锋利毛刺。<div class="en">Unguarded spinning shafts, gears, press dies, grinding wheels, saw blades, and sharp metal burrs.</div></li>
-          <li><strong>2. 电线漏电触电（Electrical）：</strong>电线外皮破掉露铜线、插头裂开、电箱没关好、地上有水还拖电线或用电动工具。<div class="en">Damaged cords, exposed wires, cracked plugs, open electrical boxes, or using power tools on wet floors.</div></li>
-          <li><strong>3. 叉车撞人或翻车（Forklift）：</strong>叉车和人走同一条路、转弯盲区不按喇叭、开太快、货叉站人或货物堆太高挡住视线。<div class="en">Forklifts and pedestrians sharing lanes, blind turns without horn, speeding, riding on forks, or high loads blocking view.</div></li>
-          <li><strong>4. 从高处摔下来（Fall from Height）：</strong>站在高台、梯子、脚手架或机器顶上干活，旁边没护栏、梯子放不稳，或者没系安全带。在新加坡 WSH 规定下，<strong>超过 3 米高处作业或有严重跌落危险的高空活</strong>，通常要做足防坠落措施（牢固护栏、安全带/防坠器挂在可靠锚点上），工厂内危险高空作业还要先办好批准的 <strong>PTW 批单</strong>。<div class="en">Working on platforms, ladders, scaffolds, or machine tops without guardrails, unstable ladders, or safety harness. Under Singapore WSH rules, work at height above 3m or hazardous work at height requires fall prevention (guardrails, harness/fall arrest anchored properly) and an approved PTW in factories.</div></li>
-          <li><strong>5. 密闭空间缺氧中毒（Confined Space）：</strong>钻进油罐、反应釜、地下管道或深坑里，通风差，里面可能没氧气或有剧毒、易燃气体，出事也很难救。<div class="en">Entering tanks, vessels, pits, or trenches with poor airflow—risk of low oxygen, toxic or flammable gas, and hard rescue.</div></li>
-          <li><strong>6. 化学品伤人起火（Chemicals & SDS）：</strong>切削油、清洗水、防锈剂、天拿水等，没看说明书（SDS）或瓶子没贴标签，容易烧伤皮肤、吸中毒或着火。<div class="en">Cutting oil, cleaners, rust removers, or thinners without checking SDS or labels—risk of skin burns, poisoning, or fire.</div></li>
-          <li><strong>7. 滑倒、绊倒摔伤（STF - Slips, Trips & Falls）：</strong>地上有油有水、电线气管横拉在走道上、杂物乱堆、台阶看不清。<div class="en">Oil/water on floor, cables or air hoses across walkways, cluttered paths, or poor lighting.</div></li>
-          <li><strong>8. 噪音太响和吸进粉尘（Noise & Dust）：</strong>磨铁、割铁、冲压声音太吵（久了耳朵会聋），吸进金属粉尘和焊烟会伤肺。<div class="en">Loud grinding/cutting/pressing noise (causes hearing loss) and breathing in metal dust or welding fumes (harms lungs).</div></li>
+          <li><strong>1. 机器夹手、卷入或割伤：</strong>无护罩转轴、齿轮、模具、砂轮与毛刺。</li>
+          <li><strong>2. 电线漏电触电：</strong>破皮电线、裂开插头、湿手湿脚用电动工具。</li>
+          <li><strong>3. 叉车撞人或翻车：</strong>人车混行、盲区超速、货叉载人、遮挡视线。</li>
+          <li><strong>4. 从高处摔下来（高空作业重点）：</strong>新加坡 WSH 一般以<strong>超 3 米或危险高空活</strong>为重点；就算 1.5 米左右，梯子不稳或边沿无护栏也会摔伤。工厂危险高空活需设防坠措施并按规定办 <strong>PTW</strong>。</li>
+          <li><strong>5. 密闭空间缺氧中毒：</strong>储罐、地坑通风差，易缺氧或积聚毒气。</li>
+          <li><strong>6. 化学品伤人起火：</strong>无标签或未看 SDS 的油剂、溶剂。</li>
+          <li><strong>7. 滑倒、绊倒摔伤（STF）：</strong>油渍积水、横拉线缆、杂物挡路。</li>
+          <li><strong>8. 噪音太响和吸进粉尘：</strong>长期高噪音伤耳，金属粉尘烟雾伤肺。</li>
         </ul>
       </div>
 
@@ -460,11 +501,11 @@
         <span class="badge">卡片 3 · 怎么防住这些危险 Control Measures</span>
         <h3>遇到危险怎么防？记住这 5 招<div class="en">5 Key Ways to Prevent Workshop Hazards</div></h3>
         <ul class="point-list">
-          <li><strong>第 1 招：危险活先拿批单（Permit-to-Work, PTW）：</strong>进密闭空间、动火焊接、爬高处干活前，必须先检查安全并拿到批准的 <strong>PTW 许可证</strong>才能动手。<div class="en">For confined space, hot work, or work at height, check safety and get an approved PTW before starting.</div></li>
-          <li><strong>第 2 招：用化学品先看说明书和标签（SDS & Label）：</strong>拿任何药水、溶剂前，先看瓶子标签和 <strong>SDS 安全数据表</strong>，搞清楚有毒没毒、会不会烧、要戴什么手套口罩。<div class="en">Check the container label and SDS before using any chemical to know hazards, first aid, fire rules, and needed PPE.</div></li>
-          <li><strong>第 3 招：修机器先断电、上锁、挂牌（LOTO）：</strong>清理卡料或修机器前，先关总电/总气，<strong>自己上锁并挂牌</strong>，再按一下启动钮确认真的没电、不会动了才伸手。<div class="en">Before clearing jams or repairing machines, cut power/air, put on your lock and tag, and test controls to confirm zero energy.</div></li>
-          <li><strong>第 4 招：先挡好源头，再戴齐防护用品（PPE）：</strong>先把防护罩装好、抽风打开、人车分开、地上擦干；最后按工作需要戴好护目镜、面罩、耳塞、安全鞋、防割手套或安全带。<div class="en">Keep machine guards, exhaust fans, lane markings, and dry floors first; then wear the right PPE (goggles, face shield, earplugs, safety shoes, gloves, harness).</div></li>
-          <li><strong>第 5 招：发现危险或出事马上报（逐级上报 & 报 MOM）：</strong>看到危险或出事，<strong>先报告直接主管/管工</strong>；如果主管不重视、拖着不理，<strong>直接向公司管理层或安全委员会（WSH Committee）反映</strong>；如果发生<strong>严重工伤或死亡事故</strong>，公司管理层必须依法向新加坡<strong>人力部（MOM）</strong>报告。<div class="en">Report hazards or incidents to your supervisor first; if ignored, escalate directly to management or the WSH Committee. For serious injuries or fatal accidents, management must report to the Ministry of Manpower (MOM).</div></li>
+          <li><strong>第 1 招：拿批单（PTW）：</strong>密闭空间、动火、危险高空活先获批。</li>
+          <li><strong>第 2 招：看标签与 SDS：</strong>用化学品前先看危害、急救与防护要求。</li>
+          <li><strong>第 3 招：断电上锁挂牌（LOTO）：</strong>修机器先断能、上锁、挂牌并试机确认。</li>
+          <li><strong>第 4 招：先挡后护（PPE）：</strong>先做护罩/抽风/隔离，再配对防护用品。</li>
+          <li><strong>第 5 招：逐级上报与报 MOM：</strong>先报管工；不理则报管理层或安全委员会；严重伤亡由管理层报 <strong>MOM</strong>。</li>
         </ul>
       </div>
 
@@ -479,7 +520,7 @@
       </div>
     </section>
 
-    <!-- ==================== 第三部分：火灾与逃生 ==================== -->
+    <!-- ==================== 第三部分：火灾与逃生（保持原样） ==================== -->
     <section id="panel-3" class="module-panel">
       <h2 class="section-title">第三部分：着火了怎么办与怎么逃生（大白话版）<br><span style="font-size:0.88rem;color:#4b5563;">Part 3: Fire Safety & Evacuation</span></h2>
 
@@ -552,18 +593,8 @@
 </div>
 
 <script>
-  // =========================================================================
-  // 【林生教学时段总控区】每次开课前只需修改下面两行即可：
-  // 1. ACTIVE_DATE: 填写上课日期，例如 "2026-12-05"
-  // 2. SESSION_MODE 可选值：
-  //    "ALWAYS_OPEN" -> 永久开放（平时备课/自我测试使用）
-  //    "FULL_DAY"    -> 全天课程：07:00 - 16:00（16:00 结束准备笔试）
-  //    "AM_HALF"     -> 上午半天：08:00 - 12:00
-  //    "PM_HALF"     -> 下午半天：13:00 - 17:00
-  // 3. TRAINER_PIN: 讲师随身免改代码预览口令（默认 "8888"）
-  // =========================================================================
   const COURSE_CONFIG = {
-    ACTIVE_DATE: "2026-12-16",
+    ACTIVE_DATE: "2026-12-05",
     SESSION_MODE: "FULL_DAY",
     TRAINER_PIN: "8888"
   };
@@ -571,18 +602,14 @@
   function isTrainerPreviewMode() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("preview") === "1") return true;
-    try {
-      if (sessionStorage.getItem("wsh_trainer_unlocked") === "true") return true;
-    } catch (e) {}
+    try { if (sessionStorage.getItem("wsh_trainer_unlocked") === "true") return true; } catch (e) {}
     return false;
   }
 
   function unlockTrainerPreview() {
     const input = prompt("请输入讲师备课预览口令 / Enter Trainer Preview PIN:");
     if (input === COURSE_CONFIG.TRAINER_PIN) {
-      try {
-        sessionStorage.setItem("wsh_trainer_unlocked", "true");
-      } catch (e) {}
+      try { sessionStorage.setItem("wsh_trainer_unlocked", "true"); } catch (e) {}
       checkSessionAccess();
     } else if (input !== null) {
       alert("口令不对，再试一次 / Incorrect PIN");
@@ -601,32 +628,22 @@
       closedScreen.style.display = "none";
       return;
     }
-
     if (mode === "ALWAYS_OPEN") {
       banner.textContent = "随时可看模式 | Open Access Mode";
       wrapper.style.display = "block";
       closedScreen.style.display = "none";
       return;
     }
-
     const schedules = {
       FULL_DAY: { startHour: 7, endHour: 16, labelZh: "全天班（07:00 – 16:00）", labelEn: "Full-Day Class (07:00 – 16:00)" },
       AM_HALF:  { startHour: 8, endHour: 12, labelZh: "上午半天班（08:00 – 12:00）", labelEn: "Morning Session (08:00 – 12:00)" },
       PM_HALF:  { startHour: 13, endHour: 17, labelZh: "下午半天班（13:00 – 17:00）", labelEn: "Afternoon Session (13:00 – 17:00)" }
     };
-
     const sched = schedules[mode] || schedules.FULL_DAY;
     const now = new Date();
-    const yyyy = now.getFullYear();
-    const mm = String(now.getMonth() + 1).padStart(2, "0");
-    const dd = String(now.getDate()).padStart(2, "0");
-    const todayStr = `${yyyy}-${mm}-${dd}`;
-    const currentDecimalHour = now.getHours() + now.getMinutes() / 60;
-
-    const isDateMatch = (todayStr === COURSE_CONFIG.ACTIVE_DATE);
-    const isTimeMatch = (currentDecimalHour >= sched.startHour && currentDecimalHour < sched.endHour);
-
-    if (isDateMatch && isTimeMatch) {
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+    const decHour = now.getHours() + now.getMinutes() / 60;
+    if (todayStr === COURSE_CONFIG.ACTIVE_DATE && decHour >= sched.startHour && decHour < sched.endHour) {
       banner.textContent = `今日练习时段：${sched.labelZh}（到点自动关闭） | ${sched.labelEn}`;
       wrapper.style.display = "block";
       closedScreen.style.display = "none";
@@ -635,909 +652,811 @@
       wrapper.style.display = "none";
       closedScreen.style.display = "block";
       document.getElementById("closed-desc-zh").textContent =
-        `这堂课的练习只在 ${COURSE_CONFIG.ACTIVE_DATE} 的【${sched.labelZh}】开放。现在不在练习时段内，请专心准备笔试或听讲师安排。`;
+        `这堂课的练习只在 ${COURSE_CONFIG.ACTIVE_DATE} 的【${sched.labelZh}】开放。`;
       document.getElementById("closed-desc-en").textContent =
-        `This session is only open on ${COURSE_CONFIG.ACTIVE_DATE} during ${sched.labelEn}. Please prepare for your test or follow your trainer.`;
+        `This session is only active on ${COURSE_CONFIG.ACTIVE_DATE} during ${sched.labelEn}.`;
     }
   }
-
   checkSessionAccess();
 
-  // ==================== 第一部分题库（10 题：5基础 + 5模拟案例） ====================
+  function calcRA(idx) {
+    const s = parseInt(document.getElementById(`ra${idx}-s`).value, 10);
+    const l = parseInt(document.getElementById(`ra${idx}-l`).value, 10);
+    const out = document.getElementById(`ra${idx}-out`);
+    if (!s || !l) { out.textContent = "评估效果：待填写"; return; }
+    const score = s * l;
+    let level = "低风险 / Low";
+    if (score >= 15) level = "极高风险 / Critical";
+    else if (score >= 10) level = "高风险 / High";
+    else if (score >= 5) level = "中风险 / Medium";
+    out.textContent = `评估效果：${s} × ${l} = ${score}（${level}）`;
+  }
+
+  // ==================== 第一部分题库（10题） ====================
   const questionsPart1 = [
     {
-      group: "A组（第 1–5 题）：谁要负责、犯错罚多少钱？ / Duties & Fines",
+      group: "A组（第 1–5 题）：管工职责与罚则 / Duties & Fines",
       type: "pos",
-      tagText: "选对的 | 老板和管工要做的事",
-      qZh: "1. 在新加坡 WSH 安全规矩下，老板和管工哪一件事【一定要做】？",
-      qEn: "Under Singapore's WSH rules, which duty MUST employers and supervisors carry out?",
+      tagText: "选对的 | 管工职责",
+      qZh: "1. 在 WSH 规矩下，管工哪件事【一定要做】？",
+      qEn: "Which duty MUST a supervisor carry out?",
       options: [
-        "A. 教大家安全做法、在现场盯紧有没有照做，并免费发合格防护用品 / Train and supervise workers on safe work procedures and provide suitable PPE free",
-        "B. 等出了严重工伤之后才教大家安全 / Only teach safety after a serious injury happens",
-        "C. 老师傅经验丰富，不用看危险就可以直接开工 / Let experienced workers skip risk checks and start right away",
-        "D. 让工人自己出钱买安全鞋，还扣薪水 / Make workers buy safety shoes and deduct pay"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！老板要出钱买合格防护用品、教安全步骤，管工要在现场看着大家按规矩做。",
-      expEn: "A is right. Employers provide training and free PPE, while supervisors check that safe steps are followed on site."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 卖机器/装机器的人",
-      qZh: "2. 【哪句话说错了？】卖机器、造机器或来装设备的公司，下面哪一句话是【不对】的？",
-      qEn: "[Which is WRONG?] Regarding suppliers, makers, and installers of machines, which statement is FALSE?",
-      options: [
-        "A. 卖机器的公司要确保机器正常用的时候是安全的 / Suppliers must make sure machines are safe when used properly",
-        "B. 造机器的公司要写清楚怎么安全用和保养 / Makers must give clear safety and maintenance info",
-        "C. 装设备的工人要装稳妥，不能留下危险 / Installers must install equipment safely without hazards",
-        "D. 机器一卖出去、交了货，卖方就完全不用管机器本身有没有危险了 / Once sold and delivered, sellers have zero duty for machine hazards"
-      ],
-      answer: 3,
-      expZh: "选 D 对了（因为 D 说错了）！机器卖出去、装好后，造机器和卖机器的人还是要对东西本身的安全负责。",
-      expEn: "D is right (it is the false statement). Suppliers, makers, and installers still have safety duties for their equipment."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 个人违规害死人怎么罚",
-      qZh: "3. 如果因为违规导致别人死亡，【个人】第 1 次犯错和第 2 次（或再犯），最多会罚多少钱、坐几年牢？",
-      qEn: "If an individual's offence causes someone's death, what is the maximum fine and jail for 1st and 2nd/repeat offences?",
-      options: [
-        "A. 第 1 次最多罚 30,000 新元；第 2 次最多罚 60,000 新元 / 1st: S$ 30,000; 2nd: S$ 60,000",
-        "B. 第 1 次最多罚 200,000 新元；第 2 次或再犯最多罚 400,000 新元，坐牢最多 2 年（可单罚或两样一起罚） / 1st: S$ 200,000; 2nd+: S$ 400,000, up to 2 years jail (either or both)",
-        "C. 第 1 次最多罚 500,000 新元；第 2 次最多罚 100 万新元 / 1st: S$ 500,000; 2nd: S$ 1 million",
-        "D. 第 1 次最多罚 1,000 新元；第 2 次最多罚 2,000 新元 / 1st: S$ 1,000; 2nd: S$ 2,000"
+        "A. 乱拆机器安全罩 / Remove guards",
+        "B. 督促戴防护用品 / Urge PPE use",
+        "C. 出事后再教安全 / Train after injury",
+        "D. 扣薪水买鞋 / Deduct pay for shoes"
       ],
       answer: 1,
-      expZh: "选 B 对了！个人犯错害死人：第 1 次最多罚 200,000 新元，第 2 次或再犯最多罚 400,000 新元，坐牢最多 2 年（罚钱、坐牢可单判或一起判）。",
-      expEn: "B is right. Individual causing death: up to S$ 200,000 (1st) and S$ 400,000 (2nd/repeat), plus up to 2 years jail (either or both)."
+      expZh: "选 B 对了！管工要在现场盯紧并督促员工按规矩戴好防护用品。",
+      expEn: "B is right. Supervisors must enforce rules and check PPE on site."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 公司违规怎么罚",
-      qZh: "4. 如果是【公司/机构】违反安全规矩被判有罪，第 1 次和第 2 次（或再犯）最多罚多少钱？",
-      qEn: "If a corporate body (company) is convicted under the WSH Act, what is the maximum fine for 1st and 2nd/repeat offences?",
+      group: null, type: "neg", tagText: "找错的 | 供应商责任",
+      qZh: "2. 【哪句不对？】卖机器或装设备的人：",
+      qEn: "[FALSE] About machine suppliers/installers:",
       options: [
-        "A. 第 1 次最多罚 200,000 新元；第 2 次最多罚 400,000 新元 / 1st: S$ 200,000; 2nd: S$ 400,000",
-        "B. 第 1 次最多罚 300,000 新元；第 2 次最多罚 600,000 新元 / 1st: S$ 300,000; 2nd: S$ 600,000",
-        "C. 第 1 次最多罚 500,000 新元；第 2 次或再犯最多罚 100 万新元 / 1st: S$ 500,000; 2nd+: S$ 1 million",
-        "D. 第 1 次最多罚 100,000 新元；第 2 次最多罚 200,000 新元 / 1st: S$ 100,000; 2nd: S$ 200,000"
+        "A. 机器要安全好用 / Safe equipment",
+        "B. 写清保养方法 / Clear maintenance info",
+        "C. 装稳妥无隐患 / Safe installation",
+        "D. 交货后免责 / Zero duty after sale"
+      ],
+      answer: 3,
+      expZh: "选 D 对了（D 错）！卖方和安装方仍需对源头安全负责。",
+      expEn: "D is right (false). Suppliers retain safety duties."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 个人致死罚则",
+      qZh: "3. 员工违规致人死亡，个人最高判罚是？",
+      qEn: "Max penalty for individual causing death?",
+      options: [
+        "A. 罚 3 万新元 / S$30k fine",
+        "B. 罚 100 万 / S$1M fine",
+        "C. 第1次20万、再犯40万及/或坐牢2年 / 200k/400k &/or 2 yrs",
+        "D. 只罚 2 千 / Only S$2k"
       ],
       answer: 2,
-      expZh: "选 C 对了！公司第 1 次犯错最多罚 500,000 新元，第 2 次或再犯最多罚 100 万新元。",
-      expEn: "C is right. A company faces up to S$ 500,000 for a 1st offence and up to S$ 1 million for a 2nd or repeat offence."
+      expZh: "选 C 对了！个人致死第 1 次最高 20 万、再犯 40 万新元，最高监禁 2 年。",
+      expEn: "C is right. S$200k/S$400k and/or up to 2 years jail."
     },
     {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 工人规矩与罚款",
-      qZh: "5. 【哪句话说错了？】关于工人在厂里上班的规矩和罚款，下面哪一句话是【不对】的？",
-      qEn: "[Which is WRONG?] About workers' safety duties and penalties at work, which statement is FALSE?",
+      group: null, type: "pos", tagText: "选对的 | 公司罚则",
+      qZh: "4. 公司（法人）违规被定罪，最高罚款是？",
+      qEn: "Max fine for a corporate body?",
       options: [
-        "A. 工人不戴防护用品或乱用安全器具，第 1 次最多罚 1,000 新元，第 2 次最多罚 2,000 新元 / Not using PPE or misusing safety gear: up to S$ 1,000 (1st) and S$ 2,000 (2nd)",
-        "B. 没有好理由却做出害自己或别人受伤的粗心行为，最多罚 30,000 新元或坐牢 2 年（可单罚或两样一起罚） / Careless act endangering self/others: up to S$ 30,000 and/or 2 years jail",
-        "C. 工人只要觉得麻烦，就可以自己把机器上的安全罩拆掉 / Workers can remove machine safety guards whenever it feels troublesome",
-        "D. 工人要照着安全规程做、参加早会，看到危险马上报告 / Workers must follow safe steps, attend toolbox talks, and report hazards"
+        "A. 20 万 / 40 万 / S$200k / S$400k",
+        "B. 50 万 / 100 万 / S$500k / S$1M",
+        "C. 1 千 / 2 千 / S$1k / S$2k",
+        "D. 3 万 / S$30k"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！公司第 1 次最高 50 万、再犯 100 万新元。",
+      expEn: "B is right. S$500k (1st) and S$1M (2nd+)."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 员工底线",
+      qZh: "5. 【哪句不对？】员工在厂里上班：",
+      qEn: "[FALSE] Workers at the workplace:",
+      options: [
+        "A. 听早会学安全 / Attend toolbox talk",
+        "B. 乱用器具可受罚 / Misuse can be fined",
+        "C. 嫌麻烦可拆护罩 / Remove guard if slow",
+        "D. 见隐患马上报 / Report hazards fast"
       ],
       answer: 2,
-      expZh: "选 C 对了（因为 C 说错了）！不能图省事拆安全罩。乱用安全器具最多罚 1,000 / 2,000 新元；粗心害人害己最多罚 30,000 新元和/或坐牢 2 年。",
-      expEn: "C is right (it is false). Never remove safety guards for convenience; misusing safety gear can lead to fines or jail."
+      expZh: "选 C 对了（C 错）！任何时候都不能拆安全罩。",
+      expEn: "C is right (false). Never remove guards."
     },
-
-    // ---- 第一部分新增 5 道模拟案例题（第 6–10 题） ----
     {
-      group: "B组（第 6–10 题）：责任与罚款模拟案例 / Liability & Penalty Case Scenarios",
-      type: "pos",
-      tagText: "模拟案例 1 | 不戴防护用品",
-      qZh: "6. 【模拟案例】阿华在金属厂磨铁，公司免费发了护目镜和耳塞，但他觉得戴着闷，没戴就开工，结果被巡查人员抓到。按规矩，阿华自己可能会面临什么处罚？",
-      qEn: "[Case 1] Ah Hua grinds metal without wearing free issued goggles and earplugs because they feel stuffy, and gets caught. What penalty may Ah Hua face?",
+      group: "B组（第 6–10 题）：模拟案例 / Case Scenarios",
+      type: "pos", tagText: "模拟案例 1 | 不戴防护",
+      qZh: "6. 员工嫌闷不戴护目镜被抓，可能面临？",
+      qEn: "Worker skips goggles and gets caught:",
       options: [
-        "A. 工人不戴防护用品或乱用安全器具，第 1 次违法最高可罚 1,000 新元，第 2 次或再犯最高罚 2,000 新元 / Workers failing to use PPE or misusing safety gear face up to S$ 1,000 (1st) and S$ 2,000 (2nd)",
-        "B. 工人不戴防护用品绝对不会受罚，只罚公司老板 / Workers are never fined for not wearing PPE; only the boss is fined",
-        "C. 第一次没戴就要直接坐牢 5 年 / First offence automatically brings 5 years in jail",
-        "D. 只要口头说“下次会戴”就完全没事 / Just saying 'I will wear it next time' ends the matter"
+        "A. 第1次1,000、第2次2,000 / S$1,000 & S$2,000",
+        "B. 只罚管工不罚人 / Only supervisor fined",
+        "C. 第1次1,000、第2次1,800 / S$1,000 & S$1,800",
+        "D. 肯定免罚 / Always exempt"
       ],
       answer: 0,
-      expZh: "选 A 对了！防护用品是保命的，工人不戴或乱用安全器具，自己也会吃罚单（第 1 次最高 1,000 新元，第 2 次最高 2,000 新元）。",
-      expEn: "A is right. Failure to use PPE or misuse of safety gear carries up to S$ 1,000 (1st) and S$ 2,000 (2nd) fine."
+      expZh: "选 A 对了！C 的 1,800 是似是而非的干扰数字（测验设定，非实际法例）。",
+      expEn: "A is right. Option C (1,800) is a distractor; actual WSH reference here is S$1,000 / S$2,000."
     },
     {
-      group: null,
-      type: "neg",
-      tagText: "模拟案例 2 | 随便乱扔重物砸伤人",
-      qZh: "7. 【模拟案例·哪句话说错了？】小陈在二楼平台干活，没有好理由也没看下面有没有人，随手把一块铁件往楼下扔，砸伤了路过工友。下面哪句话是【不对】的？",
-      qEn: "[Case 2 · Which is WRONG?] Without reasonable cause or checking below, Xiao Chen throws a metal piece down from a 2nd-floor platform, injuring a worker below. Which is FALSE?",
+      group: null, type: "neg", tagText: "模拟案例 2 | 乱扔重物",
+      qZh: "7. 【哪句不对？】员工从高处扔铁件砸伤人：",
+      qEn: "[FALSE] Throwing metal from height injures worker:",
       options: [
-        "A. 没有好理由却做出危及他人安全健康的粗心行为，最高可罚 30,000 新元或坐牢 2 年（可单罚或两样一起罚） / Careless act endangering others without reasonable cause carries up to S$ 30,000 fine and/or 2 years jail",
-        "B. 这种随手乱丢东西的行为属于危险的粗心行为 / Throwing items carelessly without checking is a dangerous, negligent act",
-        "C. 因为是“不小心、没想害人”，所以法律上完全不用承担任何责任 / Because it was accidental and not meant to harm, there is zero legal responsibility",
-        "D. 平时拿东西要走安全通道或用吊具，不能乱扔东西 / Use safe paths or lifting gear—never throw objects down"
+        "A. 属粗心危险行为 / Negligent act",
+        "B. 最高罚 3 万或坐牢 / Up to S$30k or jail",
+        "C. 没故意就零责任 / No intent, no duty",
+        "D. 应改用吊具运送 / Use lifting gear"
       ],
       answer: 2,
-      expZh: "选 C 对了（因为 C 说错了）！不能拿“不是故意的”当借口，无合理理由做出危及他人安全健康的粗心行为，最高可罚 30,000 新元和/或坐牢 2 年。",
-      expEn: "C is right (it is false). Lack of intent does not excuse negligent acts endangering others (up to S$ 30,000 fine and/or 2 years jail)."
+      expZh: "选 C 对了（C 错）！没故意也不能免除粗心伤人责任。",
+      expEn: "C is right (false). Lack of intent does not remove liability."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "模拟案例 3 | 管工看到违规不制止",
-      qZh: "8. 【模拟案例】车间里一名工人没戴眼罩在用砂轮机，管工老王路过看到了，但因为赶货没有出声制止。老王的做法哪里不对？",
-      qEn: "[Case 3] A worker grinds without eye protection and Supervisor Wong walks past without stopping him to avoid delaying output. What is wrong with Wong's action?",
+      group: null, type: "pos", tagText: "模拟案例 3 | 管工不拦违规",
+      qZh: "8. 员工没戴眼罩磨铁，管工赶货没出声：",
+      qEn: "Worker grinds without goggles; supervisor stays silent:",
       options: [
-        "A. 管工有责任在现场监督大家按规矩做、戴好防护用品，看到违规要马上出声拦住，不能装没看到 / Supervisors must enforce safe rules and PPE on site and stop unsafe acts immediately—not look away",
-        "B. 只要机器还在转，管工不用管工人戴不戴眼罩 / As long as the machine runs, supervisors do not need to check eye protection",
-        "C. 管工只管算产量，安全全靠工人自己 / Supervisors only count output and leave safety completely to workers",
-        "D. 赶货的时候可以睁一只眼闭一只眼 / Turning a blind eye is allowed when rushing orders"
+        "A. 赶货可睁眼闭眼 / OK when rushing",
+        "B. 管工应马上制止 / Supervisor must stop",
+        "C. 管工只管产量 / Only output matters",
+        "D. 员工自己担责 / Only worker's issue"
       ],
-      answer: 0,
-      expZh: "选 A 对了！管工在现场就是安全的“守门员”，看到违规不拦住，一旦出事同样要担责。",
-      expEn: "A is right. Supervisors must actively enforce safety and stop unsafe acts immediately."
+      answer: 1,
+      expZh: "选 B 对了！管工看到违规必须立刻制止。",
+      expEn: "B is right. Supervisors must stop unsafe acts."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "模拟案例 4 | 厂里发生严重伤亡后",
-      qZh: "9. 【模拟案例】一家工厂因为安全措施不到位发生严重伤亡事故被追究责任，公司是法人团体，之前也曾经犯过同类错。公司最高可能面临多少罚款？",
-      qEn: "[Case 4] A factory (corporate body) with a prior conviction faces conviction again over a serious incident due to poor safety controls. What is the maximum fine for a corporate body?",
+      group: null, type: "pos", tagText: "模拟案例 4 | 公司再犯",
+      qZh: "9. 公司再犯严重伤亡案，最高罚款是？",
+      qEn: "Repeat corporate conviction max fine?",
       options: [
-        "A. 最多罚 2,000 新元 / Up to S$ 2,000",
-        "B. 最多罚 30,000 新元 / Up to S$ 30,000",
-        "C. 法人团体第 2 次或再犯，最高可罚 100 万新元（S$ 1 million） / A corporate body faces up to S$ 1 million for a 2nd or subsequent conviction",
-        "D. 最多罚 5,000 新元 / Up to S$ 5,000"
+        "A. 2,000 新元 / S$2,000",
+        "B. 30,000 新元 / S$30,000",
+        "C. 100 万新元 / S$1 million",
+        "D. 5,000 新元 / S$5,000"
       ],
       answer: 2,
-      expZh: "选 C 对了！法人团体第 1 次犯错最高罚 500,000 新元，第 2 次或再犯最高可罚 100 万新元，代价非常惨重。",
-      expEn: "C is right. Corporate bodies face up to S$ 500,000 (1st conviction) and up to S$ 1 million (2nd or subsequent conviction)."
+      expZh: "选 C 对了！法人团体第 2 次或再犯最高 100 万新元。",
+      expEn: "C is right. Up to S$1 million."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "模拟案例 5 | 工人看到隐患的正确做法",
-      qZh: "10. 【模拟案例】小丽在通道边发现一台机器的电源线外皮磨破了，露出一截铜线。作为工友，小丽最正确的做法是什么？",
-      qEn: "[Case 5] Xiao Li spots a machine power cord worn through near a walkway with copper wire exposed. What is the right action?",
+      group: null, type: "pos", tagText: "模拟案例 5 | 发现破电线",
+      qZh: "10. 员工发现电线破皮露铜，应怎么做？",
+      qEn: "Worker spots exposed copper wire:",
       options: [
-        "A. 马上停用并告诉管工或安全员，提醒大家别碰，等修好再用 / Stop using it right away, report to the supervisor or safety officer, warn others not to touch it, and wait until repaired",
-        "B. 自己用胶布随便缠一下，继续插电用 / Tape it up casually with regular tape and keep using it",
-        "C. 怕麻烦不说出来，等下班再说 / Stay quiet to avoid trouble and wait until after shift",
-        "D. 叫别人去试一试会不会电人 / Ask someone else to test if it shocks"
+        "A. 透明胶缠了继续用 / Tape and keep using",
+        "B. 停用上报并提醒 / Stop, report & warn",
+        "C. 叫别人试电 / Ask others to test",
+        "D. 下班再说 / Wait till shift ends"
       ],
-      answer: 0,
-      expZh: "选 A 对了！看到隐患马上报告、做好提醒、不凑合用，这是每个工友保护自己和大家最实在的行动。",
-      expEn: "A is right. Report hazards immediately, warn others, and never use damaged electrical cords."
+      answer: 1,
+      expZh: "选 B 对了！应立即停用、上报并提醒他人。",
+      expEn: "B is right. Stop use, report, and warn."
     }
   ];
 
-  // ==================== 第二部分题库（45 题：含原B组5题 + 报告MOM 3题 + 高空作业2题） ====================
+  // ==================== 第二部分题库（45题，含似是而非干扰与 1.5m 难度） ====================
   const questionsPart2 = [
     {
-      group: "阶段一（第 1–20 题）：先学会看清哪里有危险 / Stage 1: Spotting Hazards & Risks",
-      type: "pos",
-      tagText: "选对的 | 分清“危险源”和“风险”",
-      qZh: "1. “危险源（Hazard）”和“风险（Risk）”有什么不同？哪一句讲得最清楚？",
-      qEn: "What is the difference between a 'Hazard' and a 'Risk'?",
+      group: "阶段一（第 1–20 题）：危险与风险辨识 / Hazard & Risk",
+      type: "pos", tagText: "选对的 | 危险源与风险",
+      qZh: "1. 下面哪句最准确区分“危险源”与“风险”？",
+      qEn: "Best distinction between Hazard and Risk?",
       options: [
-        "A. 危险源（Hazard）是会害人的东西或情况；风险（Risk）是出事的机会有多大、伤得有多重 / Hazard is what can cause harm; Risk is how likely and how bad the injury is",
-        "B. 两个词意思一模一样，随便用 / Both words mean the exact same thing",
-        "C. 只有化学品才叫危险源 / Only chemicals are hazards",
-        "D. 只要还没出事，风险就永远等于零 / As long as nobody got hurt yet, risk is zero"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！危险源是害人的根源（比如转动的砂轮、地上的油），风险是出事的可能性加上后果严不严重。",
-      expEn: "A is right. Hazard is the source of harm; risk is the likelihood plus severity of harm."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 机器转得飞快例子",
-      qZh: "2. 台式砂轮机正在高速转动，下面哪一项说的是【风险（Risk）】？",
-      qEn: "A bench grinder is spinning fast. Which one describes the 'Risk'?",
-      options: [
-        "A. 转得飞快的砂轮片本身 / The fast-spinning grinding wheel itself",
-        "B. 袖子、手套或手指卷进去绞伤，或者砂轮碎裂飞出来打伤人的机会和严重后果 / Chance and severity of sleeves, gloves, or fingers getting caught, or broken pieces flying out",
-        "C. 砂轮机放在车间哪个角落 / Which corner the grinder sits in",
-        "D. 砂轮机上的品牌贴纸 / The brand sticker on the machine"
+        "A. 危险源等于风险 / Same thing",
+        "B. 源是害人根源，险看机率与后果 / Source vs likelihood+severity",
+        "C. 只有油才算危险源 / Only oil",
+        "D. 没出事就无风险 / Zero if no injury"
       ],
       answer: 1,
-      expZh: "选 B 对了！转动的砂轮片是“危险源”，手指卷进去或碎片打伤人有多容易发生、伤多重，才是“风险”。",
-      expEn: "B is right. The spinning wheel is the hazard; getting caught or hit by flying pieces is the risk."
+      expZh: "选 B 对了！危险源是根源，风险看发生机会与严重度。",
+      expEn: "B is right. Hazard is source; risk combines likelihood and severity."
     },
     {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 地上有油污例子",
-      qZh: "3. 【哪句话说错了？】车间走道地上漏了一滩润滑油。关于这件事，下面哪句话是【不对】的？",
-      qEn: "[Which is WRONG?] Oil has spilled on a workshop walkway. Which statement is FALSE?",
+      group: null, type: "pos", tagText: "选对的 | 高速砂轮",
+      qZh: "2. 高速砂轮旁，哪项更接近【风险】描述？",
+      qEn: "Closer to Risk on a spinning grinder?",
       options: [
-        "A. 地上的油污会让人滑倒，是个危险源 / Oil on the floor is a slip hazard",
-        "B. 工友走过滑倒摔伤、撞到机器就是风险 / Workers slipping, falling, and getting hurt is the risk",
-        "C. 油污在走道边上，走过去的人一点危险都没有 / Since the oil is near the side, people walking past have zero risk",
-        "D. 赶快把油擦干净、放牌子提醒大家，就能减少摔伤风险 / Wiping it clean and putting a warning sign reduces the risk"
-      ],
-      answer: 2,
-      expZh: "选 C 对了（因为 C 说错了）！只要有人走过或搬货经过，地上有油就随时可能让人滑倒摔伤。",
-      expEn: "C is right (it is false). Any oil where people walk poses a slip-and-fall risk."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 用台式磨床磨铁",
-      qZh: "4. 用台式磨床磨工件时，下面哪一种情况最容易造成“夹手或砂轮炸裂”？",
-      qEn: "When grinding on a bench grinder, which condition easily causes hand jamming or wheel shattering?",
-      options: [
-        "A. 砂轮和托架之间的缝隙太大，工件被卷进去卡死，把砂轮憋裂飞出来 / Gap between wheel and tool rest is too wide, pulling the workpiece in and shattering the wheel",
-        "B. 车间里风扇开着很凉快 / Fans are on keeping the shop cool",
-        "C. 工友老老实实戴着护目镜 / The worker wears safety goggles properly",
-        "D. 磨床周围地面干干净净 / The floor around the grinder is clean and dry"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！磨床托架缝隙太大，小工件一卷进去就会卡死砂轮，非常危险。",
-      expEn: "A is right. Too wide a gap between wheel and tool rest pulls workpieces in and can shatter the wheel."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 用电钻和角磨机",
-      qZh: "5. 拿手电钻或角磨机干活前，看到哪一种情况说明【有漏电危险】？",
-      qEn: "Before using a hand drill or grinder, which sign shows an electrical shock hazard?",
-      options: [
-        "A. 电线外皮破掉露出里面的铜线，或者插头外壳裂开 / Power cord insulation is torn showing copper wire, or plug casing is cracked",
-        "B. 机器空转声音很顺畅 / The tool runs smoothly when switched on",
-        "C. 插座装有合格的漏电保护开关（ELCB/RCD） / The socket has a working ELCB/RCD breaker",
-        "D. 开工前已经检查过外壳和开关 / Checked casing and switch before starting"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！电线破皮、插头开裂在金属厂很容易漏电电人，看到要马上停用。",
-      expEn: "A is right. Torn insulation or cracked plugs risk electric shock, especially around metal."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 车间叉车来往",
-      qZh: "6. 【哪一项不是危险？】车间里有叉车在搬货。下面哪一项是【安全正常】的，不属于危险？",
-      qEn: "[Which is SAFE?] Forklifts are moving goods in the shop. Which one is SAFE and NOT a hazard?",
-      options: [
-        "A. 叉车在看不清的转弯口开很快，还不按喇叭 / Forklift driving fast around blind corners without honking",
-        "B. 人和叉车挤在同一条窄路上走，地上也没画线分开 / People and forklifts sharing a narrow lane with no markings",
-        "C. 货堆得比人还高，把司机前面的视线全挡住了 / Load stacked too high blocking the driver's front view",
-        "D. 叉车走在规定通道里慢慢开、货叉离地约 10–15 厘米、警示灯亮着 / Forklift driving slowly in its lane, forks ~10–15 cm above ground, warning light on"
-      ],
-      answer: 3,
-      expZh: "选 D 对了！D 是标准安全开法；开太快、人车混行、货挡视线才是危险。",
-      expEn: "D is right—it is safe practice. Speeding, mixed traffic, and blocked views are the hazards."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 密闭空间无氧危害",
-      qZh: "7. 如果有人没做气体检测、也没戴供气呼吸器就进入一个“没有氧气”的密闭空间，会发生什么事？",
-      qEn: "What will happen if someone enters a confined space with no oxygen without gas testing or proper breathing gear?",
-      options: [
-        "A. 缺氧会让人很快头晕、失去意识甚至窒息致命，不是等几年才发作 / Lack of oxygen quickly causes dizziness, unconsciousness, or fatal suffocation",
-        "B. 只会导致慢性肝脏受损，过几年才慢慢显现出来 / Only causes gradual liver damage over years",
-        "C. 只是觉得有点困，睡一觉就好 / Just feels a bit sleepy",
-        "D. 没有任何影响 / No effect at all"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！密闭空间缺氧或有毒气时，人进去很快就会晕倒甚至致命，必须先测气、通风和戴合规防护。",
-      expEn: "A is right. Lack of oxygen in a confined space can cause rapid collapse or death—always test gas and ventilate first."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 爬上 2.5 米高平台",
-      qZh: "8. 工友爬上 2.5 米高的铁架平台检查管子，发现平台边上少了一截栏杆。这是什么危险？",
-      qEn: "A worker climbs onto a 2.5m high platform and sees a missing guardrail at the edge. What hazard is this?",
-      options: [
-        "A. 高处摔下来的危险（高处坠落） / Fall from height hazard",
-        "B. 手指被冻伤的危险 / Frostbite hazard",
-        "C. 阳光晒伤的危险 / Sunburn hazard",
-        "D. 被蚊子咬的危险 / Mosquito bite hazard"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！站在高处边沿没有栏杆挡着，一脚踩空就会从高处摔下来重伤。",
-      expEn: "A is right. Working near an unguarded high edge risks falling from height."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 滑倒和绊倒（STF）",
-      qZh: "9. 【哪句话说错了？】关于车间里“滑倒和绊倒（STF）”，下面哪一句话是【不对】的？",
-      qEn: "[Which is WRONG?] About Slips, Trips and Falls (STF) in the workshop, which statement is FALSE?",
-      options: [
-        "A. 电焊线或风管横拉在走道上，很容易把人绊倒 / Welding cables or air hoses across walkways easily trip people",
-        "B. 地上滴了冷却水或机油，踩上去很容易滑倒 / Coolant or oil drips on the floor easily cause slips",
-        "C. 滑倒绊倒最多擦破一点皮，绝对不会摔断骨头或撞伤头 / Slips and trips only cause tiny scrapes and never broken bones or head injuries",
-        "D. 走道保持干净、有水有油马上擦，就能防滑倒 / Keeping walkways clear and wiping spills fast prevents STF"
-      ],
-      answer: 2,
-      expZh: "选 C 对了（因为 C 说错了）！车间地面硬、铁角多，滑倒一头撞上去很可能会骨折甚至出人命。",
-      expEn: "C is right (it is false). Falling onto hard floors or sharp metal can cause fractures or severe head injuries."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 没贴标签的药水桶",
-      qZh: "10. 车间角落放着一桶透明液体，瓶身【没有标签】也找不到说明书（SDS），大家猜是洗油污的溶剂。这有什么危险？",
-      qEn: "A drum of clear liquid has NO label and NO SDS, suspected to be degreaser. What is the danger?",
-      options: [
-        "A. 不知道是什么东西，万一拿错可能会烧伤皮肤、吸中毒，甚至碰到火星着火爆炸 / Unknown chemical can be misused, causing skin burns, poisoning, or fire/explosion",
-        "B. 透明的液体肯定就是白开水，可以直接喝 / Clear liquid must be drinking water",
-        "C. 没贴标签就表示完全没有毒 / No label means it is completely harmless",
-        "D. 只是让桶变重一点，没别的问题 / Only makes the drum heavier"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！没有标签和说明书的化学品最容易被当成水或拿混，非常危险。",
-      expEn: "A is right. Unlabelled chemicals without an SDS risk dangerous misuse, burns, fumes, or fire."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 磨铁声音吵、灰尘多",
-      qZh: "11. 磨铁、割铁的地方整天灰尘飞扬，机器声音也很吵。工友长期在这种地方干活，身体哪两处最容易受伤？",
-      qEn: "Grinding and cutting areas have lots of metal dust and loud noise. Which two health problems can workers get?",
-      options: [
-        "A. 耳朵听力变差（吵聋），肺部和气管吸进灰尘生病 / Hearing loss from loud noise and lung/breathing illness from metal dust",
-        "B. 眼睛越看越清楚、皮肤变白 / Better eyesight and whiter skin",
-        "C. 只是会出点汗，对身体一点害处都没有 / Just sweating with zero harm to health",
-        "D. 牙齿会变得更结实 / Stronger teeth"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！长期太吵会慢慢把耳朵吵聋，金属粉尘吸进肺里也会引起职业病。",
-      expEn: "A is right. Loud noise damages hearing permanently and metal dust harms the lungs."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 切铁、打磨干活",
-      qZh: "12. 【哪一项不是危险？】切铁和打磨时，下面哪一种情况是【正常安全】的，不是危险？",
-      qEn: "[Which is SAFE?] During metal cutting and grinding, which one is SAFE and NOT a hazard?",
-      options: [
-        "A. 飞出来的高温火星烧着旁边的纸箱或烫伤皮肤 / Hot flying sparks igniting boxes or burning skin",
-        "B. 砂轮或锯片转起来却没装防护罩 / Spinning wheel or saw blade missing its guard",
-        "C. 戴着线手套操作高速转动的钻头，手套容易被卷进去 / Wearing cloth gloves near a spinning drill bit where gloves can get caught",
-        "D. 开工前试好工具开关正常，工作台灯光也很亮 / Testing tool switch works properly and having good lighting before work"
-      ],
-      answer: 3,
-      expZh: "选 D 对了！工具开关正常、灯光够亮是安全条件；火星、没护罩、戴手套用钻床才是大危险。",
-      expEn: "D is right—it is a safe condition. Sparks, missing guards, and gloves near drills are hazards."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 冲床和折弯机压下来",
-      qZh: "13. 冲床或折弯机往下压铁板时，如果工友的手指还伸在模具里面，会怎么样？",
-      qEn: "When a press or bending machine comes down on metal, what happens if fingers are inside the die area?",
-      options: [
-        "A. 手指会被重重压扁、夹伤甚至直接压断 / Fingers can be crushed, pinched, or amputated",
-        "B. 只是像被蚂蚁咬一下 / Feels like a tiny ant bite",
-        "C. 衣服会掉颜色 / Clothes will fade",
-        "D. 地面会结冰 / The floor will freeze"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！冲床和折弯机力量极大，手绝对不能伸进模具危险区。",
-      expEn: "A is right. Press dies have huge force and can crush or amputate fingers instantly."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 湿地面拖着破电线",
-      qZh: "14. 地上刚拖完水还没干，有人把电线破皮的电焊机或手电钻拖在湿地上，为什么特别危险？",
-      qEn: "The floor is still wet from mopping, and someone drags a welder or drill with a damaged cord across it. Why is this extra dangerous?",
-      options: [
-        "A. 水和铁都会导电，一漏电电流直接穿过身体，分分钟会电死人 / Water and metal conduct electricity—a leak can send fatal electric shock through the body",
-        "B. 地上的水会把破电线自动粘好 / Water repairs torn wires automatically",
-        "C. 湿地会让电钻没电，完全不会电人 / Wet floors turn off power so there is zero shock",
-        "D. 只是顺便把电线洗干净而已 / Only washes the cord clean"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！手湿、脚湿、地面湿的时候触电，电流最大、最容易出人命。",
-      expEn: "A is right. Wet floors lower body resistance and make electric shock far more severe or fatal."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 仓库和车间叉车口",
-      qZh: "15. 【哪句话说错了？】在叉车经常进出的仓库和车间门口，下面哪一句话是【不对】的？",
-      qEn: "[Which is WRONG?] Where forklifts enter and exit between warehouse and workshop, which statement is FALSE?",
-      options: [
-        "A. 货堆太高会挡住视线，形成看不见的盲区 / Tall stacks block sightlines and create blind spots",
-        "B. 叉车倒车如果没有人看、也没有倒车响声，很容易撞到后面的人 / Reversing without a spotter or alarm risks hitting people behind",
-        "C. 看到叉车开过来，行人要让开保持距离，不要抢路冲过去 / Pedestrians should keep a safe distance and never rush across in front of a forklift",
-        "D. 叉车司机为了载工友一程，可以让工友直接站在货叉上一起走 / Drivers can let a friend stand on the forks for a ride"
-      ],
-      answer: 3,
-      expZh: "选 D 对了（因为 D 说错了）！叉车货叉绝对不能站人，一刹车或颠簸人就会摔下来被压到。",
-      expEn: "D is right (it is false). Never carry passengers on forklift forks."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 进地沟或大罐前闻味道",
-      qZh: "16. 钻进关了很久的地下管道或大铁罐前，为什么不能只靠“鼻子闻一闻没有臭味”就认为安全？",
-      qEn: "Before entering a closed pit or tank, why can you NOT rely on 'smelling no bad odour' to decide it is safe?",
-      options: [
-        "A. 缺氧气或者一氧化碳等毒气很多都是无色无味的，鼻子根本闻不出来 / Low oxygen and deadly gases like carbon monoxide can have no smell at all",
-        "B. 只要眼睛看不到就表示没有气体 / If you cannot see it, there is no gas",
-        "C. 戴上安全帽就能把毒气挡在外面 / A safety helmet filters out toxic gas",
-        "D. 铁罐里面从来不会产生气体 / Gases never form inside metal tanks"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！很多毒气和缺氧环境根本闻不到味道，必须用专业气体检测仪测过才安全。",
-      expEn: "A is right. Oxygen deficiency and many toxic gases are odourless; always test with a gas detector."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 爬人字梯或直梯",
-      qZh: "17. 工友架起人字梯或直梯爬上去拿东西，下面哪一种情况【最容易摔下来】？",
-      qEn: "A worker climbs a stepladder or straight ladder to reach items. Which situation easily causes a fall?",
-      options: [
-        "A. 梯子架在斜坡或湿滑地砖上没固定，或者人直接踩在梯子最顶那一格干活 / Ladder set on uneven/slippery floor without securing, or standing on the very top step",
-        "B. 梯子稳稳放在平地上，上下梯子两脚一手抓稳（三点接触） / Ladder placed firmly on level ground with three points of contact",
-        "C. 人字梯中间的铁撑杆已经完全拉开锁紧 / Spreader bars on the stepladder are locked straight",
-        "D. 爬之前先看梯脚防滑胶垫没有破 / Checking rubber ladder feet are intact before climbing"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！梯子脚打滑或者站到最顶一格，重心一偏整个人就会连梯子一起翻倒。",
-      expEn: "A is right. Slippery ground or standing on the top rung causes the ladder to tip over."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 磨铁粉尘和噪音",
-      qZh: "18. 【哪句话说错了？】关于磨铁、抛光岗位的灰尘和噪音，下面哪一句话是【不对】的？",
-      qEn: "[Which is WRONG?] About dust and noise at metal grinding/polishing stations, which statement is FALSE?",
-      options: [
-        "A. 长期在 85 分贝以上的吵闹环境干活，耳朵听力会受损 / Working long hours in noise at or above 85 dB can damage hearing",
-        "B. 磨铁飞出来的细粉尘吸进肺里，会伤气管和肺 / Fine metal dust breathed in can irritate airways and harm lungs",
-        "C. 只要戴上普通的棉布口罩，就能把所有细粉尘和毒烟全挡住 / A simple cloth mask blocks all fine metal dust and toxic fumes",
-        "D. 开抽风机（LEV）再加上合格的防尘口罩，能大大减少吸进灰尘 / Running exhaust fans (LEV) plus proper respirators reduces dust exposure"
-      ],
-      answer: 2,
-      expZh: "选 C 对了（因为 C 说错了）！普通棉布口罩缝隙大，挡不住细微金属粉尘和焊烟，要戴合格的防护口罩。",
-      expEn: "C is right (it is false). Ordinary cloth masks do not filter fine dust or fumes; proper respirators are needed."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 磨床突然剧烈抖动",
-      qZh: "19. 磨床开起来以后，如果机身剧烈抖动、发出怪声，或者砂轮左右晃动，这是什么意思？",
-      qEn: "When a grinder is switched on, it vibrates violently, makes strange scraping noises, or the wheel wobbles. What does this mean?",
-      options: [
-        "A. 砂轮可能裂了、没装正，或者护罩托架有问题，随时可能炸裂飞出来伤人 / Wheel may be cracked, badly mounted, or hitting the guard/rest—it could shatter anytime",
-        "B. 机器正在自动省电 / The machine is saving electricity",
-        "C. 砂轮正在自动磨平变得更安全 / The wheel is self-smoothing to become safer",
-        "D. 说明砂轮刚刚好，可以开更快 / Means the wheel is great and can run faster"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！机器一抖动、有异响，要立刻按停检查，千万不能硬撑着继续磨。",
-      expEn: "A is right. Heavy vibration or strange noise warns of a damaged or loose wheel—shut down immediately."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 开工前巡查工位",
-      qZh: "20. 上班前你巡查车间，看到一个工位同时有：地上积了一滩冷却水、电线泡在水里、旁边还堆着几箱天拿水。这里藏着哪几种危险？",
-      qEn: "Before shift, you see coolant puddle on the floor, a power cable lying in the water, and thinner boxes nearby. Which hazards are here?",
-      options: [
-        "A. 滑倒摔伤（STF）、电线漏电触电，还有化学品着火危险 / Slip/fall (STF), electric shock from wet cable, and chemical/fire hazard",
-        "B. 一点危险都没有 / No hazards at all",
-        "C. 只有灯光太暗这一种问题 / Only dim lighting",
-        "D. 只有声音太吵这一种问题 / Only loud noise"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！水会让人滑倒、水泡电线会电人、旁边天拿水遇到火花还会着火，必须马上处理。",
-      expEn: "A is right. Water causes slips, wet cables risk electrocution, and thinners risk fire."
-    },
-
-    // ---- 阶段二：第 21–40 题 防范措施 ----
-    {
-      group: "阶段二（第 21–40 题）：遇到危险，选哪一招来防范？ / Stage 2: Choosing the Right Control",
-      type: "pos",
-      tagText: "选对的 | 进大铁罐焊铁",
-      qZh: "21. 工友要钻进大储罐（密闭空间）里面焊铁修补。进去和点火之前，【一定要先做好】哪一件事？",
-      qEn: "Workers need to enter a storage tank (confined space) to weld. What MUST be done before entering and welding?",
-      options: [
-        "A. 办好批准的 PTW 许可证（密闭空间 + 动火）、用仪器测过气体、吹风换气，并在外面安排专人看守和准备救援 / Get approved PTW (confined space & hot work), test gas, ventilate, and station a standby watcher with rescue gear",
-        "B. 只要有人在罐口聊聊天就可以直接钻进去 / Just have someone chatting outside and climb right in",
-        "C. 不用测气体，直接拿焊枪进去焊 / Skip gas testing and start welding inside",
-        "D. 等焊完出来再补填一张表格 / Fill in a form after finishing the job"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！进密闭空间加动火是最危险的作业，批单、测气、通风、外面守人一个都不能少。",
-      expEn: "A is right. Confined space entry plus hot work requires approved PTW, gas testing, ventilation, and standby rescue."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 新到一桶清洗剂",
-      qZh: "22. 厂里新买了一批金属清洗剂发给工友用。打开使用前，最正确的做法是什么？",
-      qEn: "A new batch of metal cleaner arrives for workers to use. What is the right step before using it?",
-      options: [
-        "A. 先看瓶身标签和 SDS 安全数据表，弄清有什么危害、要怎么通风、万一溅到怎么急救、要戴什么防护用品 / Check the container label and SDS for hazards, ventilation, first aid, and required PPE",
-        "B. 倒一点在手上闻闻味道再决定怎么用 / Pour some on bare hands and smell it first",
-        "C. 把原来的标签撕掉，自己随便写几个字 / Tear off the label and write whatever you want",
-        "D. 觉得所有清洗剂都一样，拿纸巾直接擦 / Assume all cleaners are the same and wipe bare-handed"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！看标签和 SDS 就能知道要不要戴防化手套、护目镜，以及有没有毒、会不会烧。",
-      expEn: "A is right. Checking the label and SDS tells you the hazards, first aid, and exact PPE needed."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 修大型冲剪机换刀片",
-      qZh: "23. 维修师傅要给一台大型冲剪机换内部刀片。执行上锁挂牌（LOTO）时，哪一步最关键？",
-      qEn: "A technician is replacing blades inside a large metal shear. Which step is essential for Lockout/Tagout (LOTO)?",
-      options: [
-        "A. 关掉总电源和总气源，自己上锁并挂上警告牌，再按启动钮试一下确认完全没电、不会动 / Cut power and air, put on your lock and warning tag, then try starting to confirm zero energy",
-        "B. 只在开关上贴张纸条“正在维修”，不关电也不上锁 / Only stick a paper note 'Under repair' without cutting power or locking",
-        "C. 叫操作工站在按钮旁边看着，维修工直接伸手进去 / Ask an operator to watch the button while reaching inside",
-        "D. 维修到一半觉得麻烦，拿钳子把别人的锁剪断 / Cut off another worker's lock midway for convenience"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！断电、上锁、挂牌、试机确认零能量，四步做全才能保命，谁也不能剪别人的锁。",
-      expEn: "A is right. Isolate, lock, tag, and verify zero energy—never remove or cut someone else's lock."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 高处干活防范",
-      qZh: "24. 【哪句话说错了？】在高架平台或屋顶上干活时，下面哪一种做法是【不对】的？",
-      qEn: "[Which is WRONG?] When working on an elevated platform or roof, which practice is FALSE?",
-      options: [
-        "A. 尽量用有牢固护栏的工作平台，先把边沿围好 / Use sturdy platforms with proper guardrails first",
-        "B. 没有固定护栏的地方，穿好全身式安全带并挂在牢固的挂点上 / Where guardrails are missing, wear a full-body harness hooked to a solid anchor",
-        "C. 外面刮大风、下大雨或打雷时，为了赶工继续在露天高处干活 / Keep working outdoors at height during strong wind, heavy rain, or lightning to meet deadlines",
-        "D. 在高处下面拉起警戒线，防止工具掉下来砸到路过的人 / Barricade the area below to stop falling tools from hitting passers-by"
-      ],
-      answer: 2,
-      expZh: "选 C 对了（因为 C 说错了）！刮大风、下大雨或打雷时在露天高处干活极易滑倒坠落或遭雷击，必须立刻停工。",
-      expEn: "C is right (it is false). Outdoor work at height must stop during strong winds, heavy rain, or lightning."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 用磨床或角磨机防范",
-      qZh: "25. 用台式磨床或角磨机打磨铁件时，下面哪一套防范做法最安全？",
-      qEn: "When grinding metal with a bench or angle grinder, which set of precautions is safest?",
-      options: [
-        "A. 查好护罩和托架没松、砂轮片没裂纹、搬走周围易燃物，再戴好护目镜 + 面罩和耳塞 / Check guard and rest are tight, wheel has no cracks, clear flammables, and wear goggles + face shield + earplugs",
-        "B. 拆掉防护罩方便看清火星，戴宽松棉手套防烫 / Remove the guard to see sparks better and wear loose cotton gloves",
-        "C. 只要戴口罩就可以了，不用戴护目镜 / Wear only a dust mask and skip goggles",
-        "D. 用有点裂纹的旧砂轮片赶快把活磨完 / Use a slightly cracked old disc to finish fast"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！磨铁既要防砂轮碎裂飞溅（护罩 + 护目镜面罩），又要防火星着火和噪音伤耳。",
-      expEn: "A is right. Grinding needs intact guards, sound wheels, fire clearance, eye/face shields, and hearing protection."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 用电动工具前检查",
-      qZh: "26. 在车间拿手持电动工具（电钻、切割机等）干活前，应该先做好哪一件事？",
-      qEn: "Before using a handheld power tool (drill, cutter, etc.) in the shop, what should you do first?",
-      options: [
-        "A. 检查电线、插头和外壳没有破损，试好开关正常，并插在有漏电保护的插座上 / Check cord, plug, and body are undamaged, test switch, and plug into an ELCB/RCD-protected socket",
-        "B. 电线破了一小块，拿普通透明胶布随便缠两圈继续用 / Wrap a damaged cord casually with tape and keep using it",
-        "C. 三脚插头插不进两孔插座，把中间那根地线脚掰断 / Break off the earth pin so a 3-pin plug fits a 2-pin socket",
-        "D. 直接拎着电线把电钻提起来走 / Carry the power tool by holding its electric cord"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！千万不能掰断地线脚，也不能用胶布随便缠破电线，更不能拎着电线甩来甩去。",
-      expEn: "A is right. Never break off the earth pin, tape over damaged cords, or carry tools by their cords."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 车间叉车安全管理",
-      qZh: "27. 【哪件事千万别做？】为了防止车间叉车出事，下面哪一种做法是【不应该做】的？",
-      qEn: "[What NOT to do?] To prevent forklift accidents in the shop, which action should NOT be done?",
-      options: [
-        "A. 地上画清楚行人走道和叉车通道，转弯口装凸面镜和警示牌 / Paint clear pedestrian and forklift lanes, and put convex mirrors/signs at corners",
-        "B. 规定叉车司机必须持证上岗，起步和转弯前要按喇叭、看周围 / Require licensed drivers to sound the horn and check around before moving or turning",
-        "C. 正式司机去吃饭了，叫没学过开叉车的临时工随便开去挪货 / Let an untrained temp worker drive the forklift to move loads while the driver is at lunch",
-        "D. 叉车通道保持畅通，不把货物乱堆在路中间 / Keep forklift lanes clear without stacking goods in the path"
-      ],
-      answer: 2,
-      expZh: "选 C 对了（因为 C 千万别做）！没经过专业培训和授权的人绝对不能碰叉车，极易撞人或翻车。",
-      expEn: "C is right (do NOT do this). Only trained and authorised operators may drive forklifts."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 地上有油水加电线",
-      qZh: "28. 走道地上漏了一滩油或水，旁边还有散落的电线，按什么顺序处理最安全？",
-      qEn: "Oil or water has spilled on a walkway with loose cables nearby. What is the safest order to handle it?",
-      options: [
-        "A. 先提醒周围的人绕开（或放警示牌），关掉旁边电线电源并把电线收好，最后把地上油水彻底擦干 / Warn people/put a sign first, turn off power and tidy cables, then wipe the floor dry",
-        "B. 先不管，等下班后再一起收拾 / Leave it alone until the end of the shift",
-        "C. 直接抓一把干沙子撒在油上面就走开 / Throw dry sand over the oil and walk away",
-        "D. 自己跨过去继续干活，别人滑倒不管 / Step over it and keep working without warning anyone"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！先拦人防滑倒、再断电收线防触电、最后擦干恢复安全地面，一步步很稳妥。",
-      expEn: "A is right. Warn/barricade first, isolate power and tidy cables, then clean and dry the floor."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 控制磨铁灰尘和噪音",
-      qZh: "29. 面对磨铁、割铁产生的吵闹声音和金属灰尘，哪一种做法最有效？",
-      qEn: "For loud noise and metal dust from grinding and cutting, which approach works best?",
-      options: [
-        "A. 先把局部抽风机（LEV）和隔音装置开起来，同时自己戴好合格耳塞/耳罩和防尘口罩 / Turn on local exhaust fans (LEV) and noise enclosures first, plus wear proper earplugs/earmuffs and respirators",
-        "B. 为了省电把抽风机全关掉，让工友憋着气磨 / Turn off exhaust fans to save power and tell workers to hold their breath",
-        "C. 既不开抽风，也不戴耳塞和口罩 / Neither run exhaust fans nor wear earplugs or masks",
-        "D. 只在车间门口贴一张“注意安全”标语就不管了 / Only put up a safety poster at the door"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！先用抽风机把灰尘吸走（源头控制），再戴好耳塞和防尘口罩（个人防护），双重保护最安全。",
-      expEn: "A is right. Use exhaust ventilation to remove dust at the source, plus proper hearing and respiratory PPE."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 把大桶化学品分装小瓶",
-      qZh: "30. 【哪件事千万别做？】车间要把大桶清洗剂分装到小瓶里方便日常使用。下面哪一种做法是【错误】的？",
-      qEn: "[What NOT to do?] Workers are pouring cleaner from a big drum into small bottles for daily use. Which action is WRONG?",
-      options: [
-        "A. 用耐腐蚀的专用塑料瓶装，绝对不用矿泉水瓶或饮料瓶装 / Use proper chemical-safe bottles—never use water or drink bottles",
-        "B. 分装好以后，在小瓶上贴清楚化学品名称和危险警示标签 / Stick a clear label with chemical name and hazard warning on every small bottle",
-        "C. 在通风好的地方分装，戴好防化手套和护目镜 / Decant in a well-ventilated spot wearing chemical gloves and goggles",
-        "D. 装进小瓶后什么标签都不贴，放在桌上让大家自己猜里面是什么 / Leave small bottles unlabelled on the bench for people to guess"
-      ],
-      answer: 3,
-      expZh: "选 D 对了（因为 D 千万别做）！没标签的小瓶子很容易被工友当成水喝下去或拿错，出过很多严重事故。",
-      expEn: "D is right (do NOT do this). Unlabelled bottles can be mistaken for water or misused."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 看到工友晕倒在储罐里",
-      qZh: "31. 如果看到密闭空间（如大铁罐或深坑）里面有工友突然晕倒，外面的人最应该怎么做？",
-      qEn: "If you see a colleague collapse inside a confined space (tank or deep pit), what should people outside do?",
-      options: [
-        "A. 立刻拉响警报、叫紧急救援队，绝不在没有呼吸器和救援绳的情况下自己盲目跳进去救 / Raise the alarm and call rescue immediately—never jump in blindly without breathing gear and rescue lines",
-        "B. 什么防护都不戴，自己屏住呼吸直接跳进去拉人 / Hold your breath and jump straight in with no gear to pull them out",
-        "C. 站在上面等半小时，看他会不会自己醒过来 / Wait 30 minutes to see if they wake up",
-        "D. 把照明灯关掉然后悄悄走开 / Turn off the lights and walk away"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！密闭空间里往往有毒气或缺氧，盲目跳进去救人往往会两个人一起晕倒，必须按救援程序施救。",
-      expEn: "A is right. Jumping in without breathing gear often causes multiple deaths; call trained rescue teams immediately."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 焊铁前清理周围",
-      qZh: "32. 准备电焊或气割前，除了办好批单（PTW），对旁边环境还要做好哪一件事？",
-      qEn: "Before welding or gas cutting, besides getting a PTW, what must you do to the area around you?",
-      options: [
-        "A. 把旁边的油漆、溶剂、纸箱搬走（搬不走就用防火毯盖严），放好灭火器并安排人看着火情 / Remove paint, solvents, and boxes (or cover tightly with fire blankets), keep extinguishers ready, and assign a Fire Watch",
-        "B. 在旁边多堆几个木箱和纸皮方便垫脚 / Stack wooden crates and cardboard nearby",
-        "C. 把旁边的排风扇全关掉 / Turn off all nearby exhaust fans",
-        "D. 只要焊工戴了手套，地上有油污也不用管 / Ignore oil on the floor as long as the welder wears gloves"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！清走易燃物、放灭火器、安排看火员，才能防止飞溅的火星惹出火灾。",
-      expEn: "A is right. Clear flammables, keep extinguishers ready, and post a Fire Watch to prevent fire."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 戴个人防护用品（PPE）",
-      qZh: "33. 【哪句话说错了？】关于安全帽、护目镜、手套等个人防护用品（PPE），下面哪一句话是【不对】的？",
-      qEn: "[Which is WRONG?] About Personal Protective Equipment (PPE) like helmets, goggles, and gloves, which statement is FALSE?",
-      options: [
-        "A. 要根据干什么活、有什么危险来选对防护用品并戴好 / Pick the right PPE for the job's hazards and wear it properly",
-        "B. 破了、坏了或过期的防护用品要马上换新的，不能凑合戴 / Replace broken, worn-out, or expired PPE right away",
-        "C. 只要戴了防护用品，机器的安全罩就可以拆掉，安全规矩也可以不守了 / Once wearing PPE, you can remove machine guards and ignore safety rules",
-        "D. 工友自己要爱惜防护用品，下班收好 / Workers should take good care of their issued PPE"
-      ],
-      answer: 2,
-      expZh: "选 C 对了（因为 C 说错了）！防护用品是最后一道保护，绝对不能代替机器防护罩和安全操作规程。",
-      expEn: "C is right (it is false). PPE is the last line of defence and never replaces machine guards or safe rules."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 搬运锋利的铁板",
-      qZh: "34. 搬运刚剪出来的铁板时，边沿很锋利还有毛刺。工友应该怎么搬最安全？",
-      qEn: "When carrying freshly cut metal sheets with sharp edges and burrs, what is the safest way?",
-      options: [
-        "A. 戴好防割手套、穿安全鞋，能先磨掉毛刺最好，或者用专用夹具抬，不光手抓锋利铁边 / Wear cut-resistant gloves and safety shoes, deburr edges or use lifting clamps, and never grip sharp edges bare-handed",
-        "B. 光着双手直接捏住薄铁皮边沿搬 / Hold thin sharp metal edges with bare hands",
-        "C. 把铁板往地上用力一甩滑过去 / Toss metal sheets across the floor",
-        "D. 穿着拖鞋在车间里抬重铁板 / Carry heavy metal sheets wearing slippers"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！薄铁皮边沿像刀片一样锋利，一定要戴防割手套、穿防砸安全鞋。",
-      expEn: "A is right. Sharp metal edges cut easily—wear cut-resistant gloves and safety shoes."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 上锁挂牌后为什么要“试按启动钮”",
-      qZh: "35. 关掉总电、上锁、挂牌之后，为什么还要去按一下机器的启动按钮做“零能量测试”？",
-      qEn: "After turning off power, locking, and tagging, why must you press the start button to test for zero energy?",
-      options: [
-        "A. 确认真的拉对了电闸、机器彻底没电也不剩残余压力，防止万一拉错开关 / To make sure you shut off the right switch and no stored power or pressure remains",
-        "B. 试试看机器能不能继续生产 / To see if the machine can keep running",
-        "C. 这是多余动作，可以直接跳过 / It is a useless step you can skip",
-        "D. 为了把警告牌震掉 / To shake off the warning tag"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！车间电箱开关多，按一下启动钮确认机器真的不动，才不会因为拉错闸而出事。",
-      expEn: "A is right. Testing confirms the right breaker was turned off and no stored energy remains."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 站在梯子上拿东西",
-      qZh: "36. 【哪件事千万别做？】站在梯子上拿高处东西时，下面哪一种做法是【危险错误】的？",
-      qEn: "[What NOT to do?] When standing on a ladder to reach high items, which action is WRONG and dangerous?",
-      options: [
-        "A. 爬梯子前先看梯子稳不稳、踏板有没有坏或沾油 / Check ladder stability and rungs are clean and intact before climbing",
-        "B. 身体使劲往旁边探出去够远处的东西，懒得下来挪梯子 / Lean your body far out to the side to reach far items instead of moving the ladder",
-        "C. 面对着梯子上下，手里不抱大件重物 / Face the ladder when climbing up or down with hands free",
-        "D. 把梯子架在平坦结实的地面上 / Place the ladder on firm, level ground"
+        "A. 砂轮本身在转 / Wheel spinning",
+        "B. 卷手或飞出伤人后果 / Entanglement or shatter harm",
+        "C. 放在车间角落 / Corner placement",
+        "D. 铭牌字迹清楚 / Clear nameplate"
       ],
       answer: 1,
-      expZh: "选 B 对了（因为 B 千万别做）！身体往旁边探太远，重心一偏梯子就会侧翻把人摔下来。",
-      expEn: "B is right (do NOT do this). Overreaching shifts your weight outside the ladder and tips it over."
+      expZh: "选 B 对了！A 是危险源，B 讲出卷入/飞出伤人后果。",
+      expEn: "B is right. A is hazard; B describes harm."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 看化学品安全数据表（SDS）",
-      qZh: "37. 翻看一桶工业化学品的 SDS（安全数据表）时，工友最应该重点看哪几样实用内容？",
-      qEn: "When checking an industrial chemical's SDS, what practical info should workers focus on?",
+      group: null, type: "neg", tagText: "找错的 | 油污走道",
+      qZh: "3. 【哪句不对？】走道角落有油渍：",
+      qEn: "[FALSE] Oil spill near walkway corner:",
       options: [
-        "A. 有什么危险、溅到眼睛皮肤怎么急救、着火用什么灭、漏出来怎么清、要戴什么防护用品 / Hazards, first aid, fire-fighting, spill cleanup, safe storage, and required PPE",
-        "B. 只看卖药水的公司是哪一年开张的 / Only the year the supplier company opened",
-        "C. 只看包装桶是什么颜色 / Only the colour of the drum",
-        "D. 只看发票上写着多少钱 / Only the invoice price"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！SDS 就是化学品的“保命说明书”，遇到溅伤、漏液或着火都能在上面找到正确处理方法。",
-      expEn: "A is right. The SDS tells you hazards, first aid, fire/spill response, and exact PPE needed."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 看到坏工具或地上常漏油",
-      qZh: "38. 看到车间有台电钻地线松了，或者某条走道天天漏油，工友除了自己先绕开，还应该怎么做？",
-      qEn: "If you spot a drill with a loose earth wire or a walkway that leaks oil daily, what should you do besides stepping around it?",
-      options: [
-        "A. 马上告诉管工或安全员，并放牌子围起来提醒大家，让维修部彻底修好 / Tell the supervisor or safety officer right away and mark/block it off so it gets properly fixed",
-        "B. 假装没看到，等别人踩到出事再说 / Pretend not to see it until someone gets hurt",
-        "C. 把坏电钻偷偷塞进别人工具箱里 / Hide the faulty drill in someone else's toolbox",
-        "D. 把旁边的警示牌撕掉 / Tear down warning signs"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！看到危险马上报告并围起来，才能保护其他工友不踩坑，并把问题彻底修好。",
-      expEn: "A is right. Report and isolate hazards promptly so others stay safe and the root cause gets fixed."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 车间干活安全底线",
-      qZh: "39. 【哪件事千万别做？】在金属加工车间干活，下面哪一种做法是【绝对违规】的？",
-      qEn: "[What NOT to do?] In a metal workshop, which action is strictly against safety rules?",
-      options: [
-        "A. 开工前先看清危险（RA），照着安全步骤（SWP）干活 / Check hazards (RA) and follow safe procedures (SWP) before starting",
-        "B. 进密闭空间、焊铁等高风险活，先拿批准的 PTW 批单 / Get an approved PTW before high-risk jobs like confined space or welding",
-        "C. 修机器前先断电、上锁挂牌（LOTO）并确认没电 / Cut power, apply LOTO, and verify zero energy before repairing machines",
-        "D. 为了赶交货期，既不拿 PTW 批单也不上锁挂牌，直接钻进机器里面修 / Skip PTW and LOTO and climb inside a machine to fix it just to rush delivery"
-      ],
-      answer: 3,
-      expZh: "选 D 对了（因为 D 绝对违规）！再赶货也不能省掉 PTW 和 LOTO，机器一旦误启动后果不堪设想。",
-      expEn: "D is right (strictly prohibited). Production deadlines never justify skipping PTW or LOTO."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 每天干活的好习惯",
-      qZh: "40. 每天在车间干活，最能保平安的好习惯是哪一句？",
-      qEn: "What is the best daily habit to stay safe in the workshop?",
-      options: [
-        "A. 养成“先看哪里有危险、做好防范措施、确认安全才动手”的习惯，不麻痹大意 / Build the habit: 'spot hazards first, put controls in place, confirm safe before starting'",
-        "B. 凭运气干活，出事再说 / Rely on luck and worry only if an accident happens",
-        "C. 只有老板或检查员来巡视时才装样子注意安全 / Only follow safety rules when bosses or inspectors visit",
-        "D. 觉得安全规矩麻烦就偷偷绕过去 / Bypass safety rules whenever they feel inconvenient"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！多看一眼、多做一步确认，就能平平安安上班、平平安安回家。",
-      expEn: "A is right. Checking hazards and confirming safety before starting keeps everyone safe every day."
-    },
-
-    // ---- 第二部分新增 5 题：报告层级与报 MOM（3题） + 高空作业重点（2题） ----
-    {
-      group: "阶段三（第 41–45 题）：逐级报告/报 MOM 与高空作业重点 / Stage 3: Reporting & Work at Height",
-      type: "pos",
-      tagText: "选对的 | 主管不重视怎么办",
-      qZh: "41. 工友把车间安全隐患报给了直接主管，但主管不重视、一直拖着不处理。这时候应该怎么办？",
-      qEn: "A worker reports a workshop hazard to their direct supervisor, but the supervisor ignores it and takes no action. What should be done?",
-      options: [
-        "A. 直接向公司管理层或安全委员会（WSH Committee）反映，推动问题处理 / Escalate directly to company management or the WSH Committee so the issue is addressed",
-        "B. 算了，反正不是自己的事，以后再也不报了 / Give up and never report anything again",
-        "C. 自己偷偷把安全警报拉响吓唬大家 / Pull the fire alarm as a prank to scare everyone",
-        "D. 骂主管一顿然后自己回家 / Scold the supervisor and go home"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！主管不重视时，可以往上向公司管理层或安全委员会反映，安全问题不能不了了之。",
-      expEn: "A is right. If a supervisor does not act on a hazard, escalate directly to management or the WSH Committee."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 严重伤亡事故报 MOM",
-      qZh: "42. 厂里如果发生了【严重工伤或死亡事故】，公司管理层依法应该向哪个政府部门报告？",
-      qEn: "If a serious work injury or fatal accident happens at the workplace, which authority must management report it to under the law?",
-      options: [
-        "A. 向新加坡人力部（MOM）报告 / Report to the Ministry of Manpower (MOM)",
-        "B. 只要在内部群里发个消息就算了 / Only post a message in an internal chat group",
-        "C. 只需要通知送货司机 / Only inform the delivery driver",
-        "D. 不用向任何部门报告 / No need to report to any authority"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！发生严重工伤或死亡事故，公司管理层必须依法向人力部（MOM）通报和提交事故报告。",
-      expEn: "A is right. Management must report work-related deaths and reportable accidents to MOM."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 隐患与事故报告",
-      qZh: "43. 【哪句话说错了？】关于报告危险和事故，下面哪一句话是【不对】的？",
-      qEn: "[Which is WRONG?] About reporting hazards and accidents, which statement is FALSE?",
-      options: [
-        "A. 平时看到危险要先报主管，主管不理可找管理层或安全委员会 / Report hazards to your supervisor first; escalate to management or WSH Committee if ignored",
-        "B. 严重伤亡事故要依法向 MOM 报告 / Serious injuries and fatal accidents must be reported to MOM",
-        "C. 哪怕差一点出事（险兆 / Near miss）也值得说出来，帮助大家提前防患 / Even near misses should be shared so everyone can prevent future accidents",
-        "D. 发生了严重工伤或死亡，公司瞒报、不报 MOM 也没有任何后果 / Hiding or failing to report a serious/fatal accident to MOM has zero consequences"
-      ],
-      answer: 3,
-      expZh: "选 D 对了（因为 D 说错了）！瞒报或不按规定向 MOM 报告工伤事故是违法行为，公司和相关责任人都可能受罚。",
-      expEn: "D is right (it is false). Failing to report required work accidents to MOM is an offence under WSH reporting rules."
-    },
-    {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 高空作业防坠重点",
-      qZh: "44. 在新加坡 WSH 规定下，进行【超过 3 米高处作业或有严重跌落危险的高空活】时，下面哪一项做法最关键？",
-      qEn: "Under Singapore WSH rules, for work at height above 3m or hazardous work at height, which practice is key?",
-      options: [
-        "A. 先看清危险并做好防坠落措施（如牢固护栏、安全带/防坠器系好挂点），工厂内危险高空作业还要先拿批准的 PTW 批单 / Identify risks and put fall protection in place (guardrails or properly anchored harness/fall arrest), plus an approved PTW for hazardous WAH in factories",
-        "B. 只要动作快，3 米以上不用任何防坠落措施也能爬 / Climb above 3m without fall protection as long as you move fast",
-        "C. 安全带穿在身上但不用扣钩子 / Wear a harness without hooking the lanyard to an anchor",
-        "D. 梯子随便架在松软泥土上就能爬 / Place a ladder on soft soil and climb"
-      ],
-      answer: 0,
-      expZh: "选 A 对了！高处坠落伤亡很重，必须落实防坠落措施（护栏、安全带/防坠器挂牢），危险高空活还要先拿批准的 PTW。",
-      expEn: "A is right. Use fall prevention (guardrails or properly anchored harness) and get an approved PTW for hazardous WAH in factories."
-    },
-    {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 高空作业常见错误",
-      qZh: "45. 【哪件事千万别做？】关于高空作业（Work at Height），下面哪一种做法是【错误】的？",
-      qEn: "[What NOT to do?] Regarding Work at Height, which practice is WRONG?",
-      options: [
-        "A. 优先用安全护栏或稳固平台挡住跌落边沿 / Prioritize guardrails or safe platforms to prevent falls",
-        "B. 需要系安全带时，把挂钩扣在结实合格的锚点上 / Hook safety harness lanyards to a strong, suitable anchor point",
-        "C. 梯子或脚手架没检查稳妥、没拿批准的批单就贸然做高风险高空活 / Start hazardous work at height without checking ladders/scaffolds or getting required PTW approval",
-        "D. 高处干活时注意脚下和周围，不乱丢工具 / Watch your footing and never drop tools from height"
+        "A. 属滑倒危险源 / Slip hazard",
+        "B. 擦干可降风险 / Wiping lowers risk",
+        "C. 靠边就完全安全 / Safe if near edge",
+        "D. 需放牌子提醒 / Put warning sign"
       ],
       answer: 2,
-      expZh: "选 C 对了（因为 C 千万别做）！高空作业一定要先查稳妥、系好防护、拿好批单再开工。",
-      expEn: "C is right (do NOT do this). Never start hazardous work at height without proper checks, fall protection, and PTW approval."
+      expZh: "选 C 对了（C 错）！靠边仍可能滑倒。",
+      expEn: "C is right (false). Edge spills still risk slips."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 磨床托架",
+      qZh: "4. 磨床最易夹件炸裂的情况是？",
+      qEn: "Grinder condition risking jam/shatter?",
+      options: [
+        "A. 托架缝隙过大 / Wide tool-rest gap",
+        "B. 戴好护目镜 / Wearing goggles",
+        "C. 地面干燥整洁 / Dry clean floor",
+        "D. 空调开 25 度 / AC at 25°C"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！缝隙过大易卷入工件并憋裂砂轮。",
+      expEn: "A is right. Wide gap pulls work in."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 电动工具",
+      qZh: "5. 电动工具哪项提示【漏电隐患】？",
+      qEn: "Sign of electrical shock hazard?",
+      options: [
+        "A. 装有漏电开关 / ELCB fitted",
+        "B. 电线破皮露铜 / Torn cord showing copper",
+        "C. 空转声音平稳 / Smooth idle",
+        "D. 开关测试正常 / Switch works"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！破皮露铜极易触电。",
+      expEn: "B is right. Exposed copper risks shock."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 叉车作业",
+      qZh: "6. 【哪项安全？】叉车作业中：",
+      qEn: "[SAFE] Forklift operation:",
+      options: [
+        "A. 盲区不鸣笛快开 / Fast blind turn",
+        "B. 货高挡住视线 / View blocked",
+        "C. 货叉载人顺路 / Riding on forks",
+        "D. 慢行货叉低且亮灯 / Slow, low, beacon on"
+      ],
+      answer: 3,
+      expZh: "选 D 对了！前三项都是危险。",
+      expEn: "D is right; A–C are hazards."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 密闭空间",
+      qZh: "7. 无测气进缺氧密闭空间，后果是？",
+      qEn: "Entering oxygen-poor confined space?",
+      options: [
+        "A. 几年后才伤肝 / Slow liver harm",
+        "B. 快窒息晕倒致命 / Fast suffocation",
+        "C. 只会觉得想睡 / Just sleepy",
+        "D. 毫无影响 / No effect"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！缺氧可迅速致死。",
+      expEn: "B is right. Rapid suffocation risk."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 1.5米高处作业",
+      qZh: "8. 站在 1.5 米高且无护栏的平台，最易发生？",
+      qEn: "On a 1.5m unguarded platform, main risk?",
+      options: [
+        "A. 低温冻伤 / Frostbite",
+        "B. 跌落摔伤骨折 / Fall & fracture",
+        "C. 晒伤脱皮 / Sunburn",
+        "D. 蚊叮发痒 / Mosquito bite"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！1.5 米虽低于 3 米常见门槛，但无护栏仍可摔骨折。",
+      expEn: "B is right. Even at 1.5m, missing guardrails risk falls."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | STF",
+      qZh: "9. 【哪句不对？】关于 STF：",
+      qEn: "[FALSE] About Slips, Trips & Falls:",
+      options: [
+        "A. 横拉线缆易绊倒 / Cables trip workers",
+        "B. 油渍易致滑倒 / Oil causes slips",
+        "C. 绝不会摔骨折 / Never fractures bones",
+        "D. 及时擦干可防滑 / Clean spills fast"
+      ],
+      answer: 2,
+      expZh: "选 C 对了（C 错）！滑倒可致骨折或脑震荡。",
+      expEn: "C is right (false). Falls can fracture bones."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 无标签化学品",
+      qZh: "10. 无标签、无 SDS 的透明桶，主要危险是？",
+      qEn: "Main risk of unlabelled clear drum?",
+      options: [
+        "A. 误用灼伤或起火 / Misuse, burn, fire",
+        "B. 肯定是饮用水 / Must be water",
+        "C. 必定没有毒性 / Zero toxicity",
+        "D. 只会比较重 / Only heavier"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！未知化学品极易误用酿祸。",
+      expEn: "A is right. Unknown liquids risk burns/fire."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 噪音与粉尘",
+      qZh: "11. 长期吵杂与粉尘环境，最伤哪两处？",
+      qEn: "Noise + dust mainly harm?",
+      options: [
+        "A. 视力与皮肤 / Eyes & skin",
+        "B. 听力与肺部 / Hearing & lungs",
+        "C. 牙齿与指甲 / Teeth & nails",
+        "D. 只有出汗 / Only sweating"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！长期高噪伤耳，粉尘伤肺。",
+      expEn: "B is right. Hearing and lungs."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 切磨安全",
+      qZh: "12. 【哪项安全？】切铁打磨前：",
+      qEn: "[SAFE] Before cutting/grinding:",
+      options: [
+        "A. 护罩被拆掉 / Guard removed",
+        "B. 旁放纸箱油漆 / Paint near sparks",
+        "C. 戴线手套钻孔 / Gloves near drill",
+        "D. 开关正常灯亮 / Switch & light OK"
+      ],
+      answer: 3,
+      expZh: "选 D 对了！前三项都是危险。",
+      expEn: "D is right; A–C are hazards."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 冲床模具",
+      qZh: "13. 手指留冲床模具内，最直接后果是？",
+      qEn: "Fingers in press die zone?",
+      options: [
+        "A. 压伤或断指 / Crush or amputation",
+        "B. 轻微静电麻 / Mild static",
+        "C. 衣服褪色 / Faded clothes",
+        "D. 地面结冰 / Ice on floor"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！模具挤压力极强。",
+      expEn: "A is right. Severe crush/amputation."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 湿地电线",
+      qZh: "14. 湿地上拖破电线，为何风险更高？",
+      qEn: "Why is damaged cord on wet floor worse?",
+      options: [
+        "A. 水会修补电线 / Water repairs cord",
+        "B. 导电强易致死 / Higher shock risk",
+        "C. 湿水会断电 / Stops power",
+        "D. 只洗净电线 / Only cleans cord"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！潮湿降低电阻，触电更致命。",
+      expEn: "B is right. Moisture raises shock severity."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 叉车路口",
+      qZh: "15. 【哪句不对？】叉车路口：",
+      qEn: "[FALSE] At forklift junctions:",
+      options: [
+        "A. 货高挡视线 / High load blocks view",
+        "B. 倒车无提示易撞 / No alarm risks hit",
+        "C. 行人应让行 / Keep safe distance",
+        "D. 货叉可载人同行 / OK to ride forks"
+      ],
+      answer: 3,
+      expZh: "选 D 对了（D 错）！货叉严禁载人。",
+      expEn: "D is right (false). Never ride forks."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 测气意识",
+      qZh: "16. 进铁罐前为何不能只靠闻味道？",
+      qEn: "Why not rely on smell before tank entry?",
+      options: [
+        "A. 毒气缺氧可无味 / Gases can be odourless",
+        "B. 看不见就安全 / Invisible means safe",
+        "C. 安全帽可滤毒 / Helmet filters gas",
+        "D. 铁罐不会生气 / No gas in tanks"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！必须用检测仪确认。",
+      expEn: "A is right. Use gas detectors."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 梯具风险",
+      qZh: "17. 梯具最易翻倒的情况是？",
+      qEn: "Ladder condition most likely to tip?",
+      options: [
+        "A. 放平地三点接触 / Level & 3-point",
+        "B. 湿滑地且站最顶 / Slippery & top rung",
+        "C. 撑杆已锁紧 / Braces locked",
+        "D. 胶垫完好 / Rubber feet intact"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！湿滑地面加站最顶极易摔。",
+      expEn: "B is right. Slippery base + top rung."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 口罩防护",
+      qZh: "18. 【哪句不对？】磨铁防尘：",
+      qEn: "[FALSE] Grinding dust protection:",
+      options: [
+        "A. 85dB以上可伤耳 / ≥85dB harms ears",
+        "B. 细粉尘伤肺 / Fine dust harms lungs",
+        "C. 棉布口罩全挡住 / Cloth blocks all",
+        "D. 抽风加合规口罩 / LEV + proper RPE"
+      ],
+      answer: 2,
+      expZh: "选 C 对了（C 错）！普通棉布口罩挡不住细粉尘。",
+      expEn: "C is right (false). Cloth masks are insufficient."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 砂轮抖动",
+      qZh: "19. 磨床剧烈抖动或晃动，应？",
+      qEn: "Grinder vibrates heavily; action?",
+      options: [
+        "A. 立即停机检查 / Stop & inspect now",
+        "B. 开更快磨平它 / Speed up to smooth",
+        "C. 省电模式正常 / Power-save mode",
+        "D. 继续赶完这批 / Finish batch first"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！抖动可能预示砂轮裂损。",
+      expEn: "A is right. Stop immediately."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 复合隐患",
+      qZh: "20. 工位有水、破线、天拿水，属于？",
+      qEn: "Water, bare wire, thinner together:",
+      options: [
+        "A. 只缺灯光 / Only dim light",
+        "B. 滑倒、电击、火险 / Slip, shock, fire",
+        "C. 完全安全 / Completely safe",
+        "D. 只有噪音 / Only noise"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！同时含 STF、触电与火险。",
+      expEn: "B is right. Slip, shock, and fire risks."
+    },
+    {
+      group: "阶段二（第 21–40 题）：防范措施选用 / Controls",
+      type: "pos", tagText: "选对的 | PTW",
+      qZh: "21. 进储罐焊铁前，须先？",
+      qEn: "Before welding inside a tank?",
+      options: [
+        "A. 批单测气通风监护 / PTW, gas, vent, watch",
+        "B. 有人陪聊就进 / Chat & enter",
+        "C. 直接点火开焊 / Weld immediately",
+        "D. 完工再补单 / Form after work"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！高风险作业先批单与测气。",
+      expEn: "A is right."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | SDS",
+      qZh: "22. 新清洗剂启用前应？",
+      qEn: "Before using new cleaner?",
+      options: [
+        "A. 徒手闻味试毒 / Smell bare-handed",
+        "B. 查标签与 SDS / Check label & SDS",
+        "C. 撕掉原标签 / Remove label",
+        "D. 拿纸巾擦即可 / Wipe with tissue"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！按标签与 SDS 做好防护。",
+      expEn: "B is right."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | LOTO",
+      qZh: "23. 换剪机刀片，LOTO 关键是？",
+      qEn: "Key step in LOTO on shear?",
+      options: [
+        "A. 断能锁牌再试机 / Isolate, lock, tag, test",
+        "B. 只贴纸条不断电 / Paper note only",
+        "C. 叫人按着急停 / Hold E-stop",
+        "D. 剪掉他人锁具 / Cut others' locks"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！须确认零能量状态。",
+      expEn: "A is right."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 高空天气",
+      qZh: "24. 【哪项错？】高空作业时：",
+      qEn: "[WRONG] During work at height:",
+      options: [
+        "A. 优先设护栏 / Use guardrails",
+        "B. 系安全带扣锚点 / Anchor harness",
+        "C. 雷雨大风仍强行干 / Work in storm",
+        "D. 下方设警戒区 / Barricade below"
+      ],
+      answer: 2,
+      expZh: "选 C 对了（C 错）！恶劣天气须停工。",
+      expEn: "C is right (false)."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 磨削防护",
+      qZh: "25. 磨铁最全防护组合是？",
+      qEn: "Best protection for grinding?",
+      options: [
+        "A. 只戴口罩 / Mask only",
+        "B. 护罩完好+眼面耳防护 / Guard + PPE",
+        "C. 拆护罩戴棉手套 / No guard, gloves",
+        "D. 旧裂片赶工 / Cracked disc"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！兼顾机械、防火与眼耳防护。",
+      expEn: "B is right."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 电工安全",
+      qZh: "26. 用手电钻前应？",
+      qEn: "Before using hand drill?",
+      options: [
+        "A. 查线开关并漏保 / Check cord & RCD",
+        "B. 胶布缠破线 / Tape torn cord",
+        "C. 掰断地线脚 / Break earth pin",
+        "D. 拎电线提机 / Carry by cord"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！严禁破坏接地或凑合用。",
+      expEn: "A is right."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 叉车管理",
+      qZh: "27. 【哪项错？】叉车管理中：",
+      qEn: "[WRONG] Forklift management:",
+      options: [
+        "A. 人车分道设镜 / Lanes & mirrors",
+        "B. 持证鸣笛转弯 / Licensed & horn",
+        "C. 临时工无证试开 / Untrained temp drives",
+        "D. 通道不堆杂物 / Clear lanes"
+      ],
+      answer: 2,
+      expZh: "选 C 对了（C 错）！须持证获权操作。",
+      expEn: "C is right (false)."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 漏油电线",
+      qZh: "28. 走道漏油兼有电线，顺序是？",
+      qEn: "Order for oil spill + cable?",
+      options: [
+        "A. 警示→断电收线→擦干 / Warn, isolate, dry",
+        "B. 下班再处理 / Wait till end",
+        "C. 撒沙不管 / Toss sand & leave",
+        "D. 跨过不管 / Step over"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！先防滑电，再彻底清洁。",
+      expEn: "A is right."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 降噪除尘",
+      qZh: "29. 降噪除尘优先原则是？",
+      qEn: "Noise & dust control principle?",
+      options: [
+        "A. 关抽风憋气 / Turn off exhaust",
+        "B. 排风隔离+合格 PPE / LEV + PPE",
+        "C. 什么都不戴 / No PPE",
+        "D. 只贴标语 / Sign only"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！先工程控制再配 PPE。",
+      expEn: "B is right."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 分装化学",
+      qZh: "30. 【哪项错？】分装化学品时：",
+      qEn: "[WRONG] Decanting chemicals:",
+      options: [
+        "A. 用兼容容器 / Compatible bottle",
+        "B. 贴清名称警语 / Clear label",
+        "C. 通风处戴手套 / Ventilated + PPE",
+        "D. 装饮料瓶不贴标 / Drink bottle, no label"
+      ],
+      answer: 3,
+      expZh: "选 D 对了（D 错）！严禁饮料瓶与无标。",
+      expEn: "D is right (false)."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 罐内晕倒",
+      qZh: "31. 同伴晕倒在储罐内，应？",
+      qEn: "Colleague collapses in tank:",
+      options: [
+        "A. 报警救援按预案 / Alarm & rescue plan",
+        "B. 盲目跳入拉人 / Jump in blindly",
+        "C. 等半小时再看 / Wait 30 mins",
+        "D. 关灯走开 / Turn off light"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！盲目入罐易二次伤亡。",
+      expEn: "A is right."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 动火隔离",
+      qZh: "32. 焊前除 PTW 外还须？",
+      qEn: "Before welding besides PTW?",
+      options: [
+        "A. 堆木箱垫脚 / Stack wood",
+        "B. 清易燃物+灭火看火 / Clear, extinguish, watch",
+        "C. 关排风扇 / Off exhaust",
+        "D. 忽视地油 / Ignore oil"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！清易燃、备灭火、设看火。",
+      expEn: "B is right."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | PPE 误区",
+      qZh: "33. 【哪句不对？】关于 PPE：",
+      qEn: "[FALSE] About PPE:",
+      options: [
+        "A. 按风险选配 / Match risk",
+        "B. 破损及时换 / Replace if damaged",
+        "C. 戴 PPE 可拆护罩 / Skip guards if PPE",
+        "D. 妥善保管 / Store properly"
+      ],
+      answer: 2,
+      expZh: "选 C 对了（C 错）！PPE 不替代护罩。",
+      expEn: "C is right (false)."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 搬铁板",
+      qZh: "34. 搬锋利铁板应？",
+      qEn: "Handling sharp metal sheets?",
+      options: [
+        "A. 防割手套+夹具 / Cut gloves & clamps",
+        "B. 光手捏边 / Bare hands",
+        "C. 地上甩滑 / Slide on floor",
+        "D. 穿拖鞋搬 / Wear slippers"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！防割伤与砸伤。",
+      expEn: "A is right."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 零能测试",
+      qZh: "35. 挂牌后试按启动钮是为？",
+      qEn: "Why test start after LOTO?",
+      options: [
+        "A. 测能否继续生产 / Test production",
+        "B. 确认零能量状态 / Verify zero energy",
+        "C. 多余步骤 / Unnecessary",
+        "D. 震掉牌子 / Drop tag"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！防拉错闸或余能伤人。",
+      expEn: "B is right."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 梯上伸手",
+      qZh: "36. 【哪项错？】梯上作业时：",
+      qEn: "[WRONG] On a ladder:",
+      options: [
+        "A. 先查稳固防滑 / Check stability",
+        "B. 侧身探远够物 / Overreach sideways",
+        "C. 面向梯子上下 / Face ladder",
+        "D. 放平整地面 / Level ground"
+      ],
+      answer: 1,
+      expZh: "选 B 对了（B 错）！探远易翻倒。",
+      expEn: "B is right (false)."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | SDS 内容",
+      qZh: "37. SDS 重点看哪类信息？",
+      qEn: "Key info in an SDS?",
+      options: [
+        "A. 危害急救与 PPE / Hazards, aid, PPE",
+        "B. 供应商年份 / Founding year",
+        "C. 包装喜好 / Colour preference",
+        "D. 发票金额 / Invoice price"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！核心在危害、急救与防护。",
+      expEn: "A is right."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 隐患闭环",
+      qZh: "38. 发现隐患除避开还应？",
+      qEn: "After spotting a hazard?",
+      options: [
+        "A. 装作没看见 / Ignore it",
+        "B. 上报隔离促整改 / Report & isolate",
+        "C. 藏进别人箱 / Hide in box",
+        "D. 撕掉告示牌 / Tear notice"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！推动彻底整改。",
+      expEn: "B is right."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 赶工底线",
+      qZh: "39. 【哪项错？】赶工期时：",
+      qEn: "[WRONG] Under deadline pressure:",
+      options: [
+        "A. 做 RA 与 SWP / Do RA & SWP",
+        "B. 高风险办 PTW / Get PTW",
+        "C. 检修做 LOTO / Do LOTO",
+        "D. 跳批单锁牌入内 / Skip PTW & LOTO"
+      ],
+      answer: 3,
+      expZh: "选 D 对了（D 错）！赶工不能跳安全。",
+      expEn: "D is right (false)."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 日常习惯",
+      qZh: "40. 车间保平安的核心习惯是？",
+      qEn: "Core daily safety habit?",
+      options: [
+        "A. 先看险再控确认 / Spot, control, verify",
+        "B. 靠运气硬扛 / Rely on luck",
+        "C. 巡检才装模作样 / Only when inspected",
+        "D. 麻烦就绕开 / Bypass rules"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！先辨识、再控制、确认后开工。",
+      expEn: "A is right."
+    },
+    {
+      group: "阶段三（第 41–45 题）：逐级上报/报 MOM 与高空作业",
+      type: "pos", tagText: "选对的 | 主管不理",
+      qZh: "41. 报管工后不理，应？",
+      qEn: "Supervisor ignores hazard report?",
+      options: [
+        "A. 报管理层或安委会 / Escalate to management",
+        "B. 以后不再报 / Never report",
+        "C. 乱拉火警吓人 / False alarm",
+        "D. 吵架后回家 / Argue & leave"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！可逐级向管理层或安委会反映。",
+      expEn: "A is right."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 报 MOM",
+      qZh: "42. 严重伤亡事故，管理层应报？",
+      qEn: "Serious/fatal accident reported to?",
+      options: [
+        "A. 只发内部群 / Internal chat only",
+        "B. 新加坡人力部 MOM / MOM",
+        "C. 送货司机 / Delivery driver",
+        "D. 无需上报 / No report"
+      ],
+      answer: 1,
+      expZh: "选 B 对了！依法向 MOM 报告。",
+      expEn: "B is right."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 瞒报后果",
+      qZh: "43. 【哪句不对？】事故报告：",
+      qEn: "[FALSE] Accident reporting:",
+      options: [
+        "A. 逐级反映隐患 / Escalate if ignored",
+        "B. 伤亡须报 MOM / Report to MOM",
+        "C. 险兆也应分享 / Share near misses",
+        "D. 瞒报零后果 / Hiding has no cost"
+      ],
+      answer: 3,
+      expZh: "选 D 对了（D 错）！瞒报违法。",
+      expEn: "D is right (false)."
+    },
+    {
+      group: null, type: "pos", tagText: "选对的 | 高空防坠",
+      qZh: "44. 超 3 米或危险高空活，关键是？",
+      qEn: "Key for >3m or hazardous WAH?",
+      options: [
+        "A. 防坠措施及按规 PTW / Fall gear & PTW",
+        "B. 爬快点可免防护 / Fast needs no gear",
+        "C. 穿带不扣钩 / Unhooked harness",
+        "D. 梯放软泥地 / Ladder on soft soil"
+      ],
+      answer: 0,
+      expZh: "选 A 对了！护栏/挂牢防坠与批单缺一不可。",
+      expEn: "A is right."
+    },
+    {
+      group: null, type: "neg", tagText: "找错的 | 高空禁区",
+      qZh: "45. 【哪项错？】高空作业中：",
+      qEn: "[WRONG] Work at height:",
+      options: [
+        "A. 设护栏或平台 / Guardrails/platform",
+        "B. 挂钩扣牢锚点 / Anchor lanyard",
+        "C. 没检稳没批单就做 / Skip check & PTW",
+        "D. 不乱丢工具 / No dropped tools"
+      ],
+      answer: 2,
+      expZh: "选 C 对了（C 错）！须先查稳并获批。",
+      expEn: "C is right (false)."
     }
   ];
 
-  // ==================== 第三部分题库（10 题） ====================
+  // ==================== 第三部分题库（10 题，保持原样） ====================
   const questionsPart3 = [
     {
       group: "火灾与逃生实战场景（第 1–10 题）/ Fire Safety & Evacuation Scenarios",
@@ -1556,9 +1475,7 @@
       expEn: "A is right. Upon fire alarm, evacuate straight to the Assembly Point—never linger, hide in small rooms, or use lifts."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 工友衣服着火了",
+      group: null, type: "pos", tagText: "选对的 | 工友衣服着火了",
       qZh: "2. 【该怎么做？】旁边工友的工作服溅到火星着火了，吓得一边喊一边乱跑。怎么帮他最正确？",
       qEn: "[What to do?] A colleague's clothes catch fire from sparks and they start running in panic. How do you help?",
       options: [
@@ -1572,9 +1489,7 @@
       expEn: "A is right. Never run with burning clothes—Stop, Drop & Roll or smother flames with a fire blanket."
     },
     {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 焊接和化学品距离",
+      group: null, type: "neg", tagText: "找错的 | 焊接和化学品距离",
       qZh: "3. 【哪件事千万别做？】要焊铁或割铁前，关于“焊接和易燃化学品的距离控制”，下面哪一种做法是【错误】的？",
       qEn: "[What NOT to do?] Before welding or cutting metal, regarding distance from flammable chemicals, which action is WRONG?",
       options: [
@@ -1588,9 +1503,7 @@
       expEn: "C is right (do NOT do this). Solvent vapours ignite instantly from welding sparks—keep far away and shielded."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 电箱或机器冒烟着火",
+      group: null, type: "pos", tagText: "选对的 | 电箱或机器冒烟着火",
       qZh: "4. 【该怎么做？】车间一台通电的配电箱或机器冒烟着火，火还很小、身后逃生路也畅通。如果你受过培训又安全，怎么处理？",
       qEn: "[What to do?] A live electrical panel or machine smokes and catches a small fire with a clear exit behind you. If trained and safe, what do you do?",
       options: [
@@ -1604,9 +1517,7 @@
       expEn: "A is right. Never throw water on electrical fires—sound alarm, cut power if safe, use CO₂ or dry powder, and evacuate if it spreads."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 化学品或油类起火",
+      group: null, type: "pos", tagText: "选对的 | 化学品或油类起火",
       qZh: "5. 【该怎么做？】地上漏出的油漆或清洗溶剂着火了（火还不大），下面哪一种做法最安全？",
       qEn: "[What to do?] Spilled paint or cleaning solvent catches a small fire on the floor. Which action is safest?",
       options: [
@@ -1620,9 +1531,7 @@
       expEn: "A is right. Water spreads burning liquids—use dry powder or foam if safe and trained, otherwise evacuate immediately."
     },
     {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 使用灭火器的前提",
+      group: null, type: "neg", tagText: "找错的 | 使用灭火器的前提",
       qZh: "6. 【哪句话说错了？】关于“工友拿灭火器救火”，下面哪一句话是【不对】的？",
       qEn: "[Which is WRONG?] About 'workers using a fire extinguisher', which statement is FALSE?",
       options: [
@@ -1636,9 +1545,7 @@
       expEn: "C is right (it is false). Life safety comes first—if fire grows or smoke threatens escape, evacuate immediately."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 灭火器四步口诀 PASS",
+      group: null, type: "pos", tagText: "选对的 | 灭火器四步口诀 PASS",
       qZh: "7. 【该怎么做？】在安全情况下用灭火器救小火时，按 PASS 口诀，喷嘴要对准哪里喷？",
       qEn: "[What to do?] When safely using a fire extinguisher under PASS, where should you aim the nozzle?",
       options: [
@@ -1652,9 +1559,7 @@
       expEn: "B is right. PASS means Pull pin, Aim at the base, Squeeze handle, and Sweep side to side."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 跑到集合点之后",
+      group: null, type: "pos", tagText: "选对的 | 跑到集合点之后",
       qZh: "8. 【该怎么做？】听到火警跑到外面的集合点（Assembly Point）以后，工友最应该怎么做？",
       qEn: "[What to do?] After reaching the outside Assembly Point during a fire alarm, what should workers do?",
       options: [
@@ -1668,9 +1573,7 @@
       expEn: "A is right. Headcount confirms nobody is trapped inside; never leave or re-enter without permission."
     },
     {
-      group: null,
-      type: "neg",
-      tagText: "找错的 | 逃生路上有烟雾",
+      group: null, type: "neg", tagText: "找错的 | 逃生路上有烟雾",
       qZh: "9. 【哪件事千万别做？】逃生往外跑时，如果走廊上有烟雾，下面哪一种做法是【危险错误】的？",
       qEn: "[What NOT to do?] While evacuating through a smoky corridor, which action is WRONG and dangerous?",
       options: [
@@ -1684,9 +1587,7 @@
       expEn: "D is right (do NOT do this). Standing tall in thick smoke causes toxic inhalation, and pushing causes trampling."
     },
     {
-      group: null,
-      type: "pos",
-      tagText: "选对的 | 应急口诀 RACE 里的 C",
+      group: null, type: "pos", tagText: "选对的 | 应急口诀 RACE 里的 C",
       qZh: "10. 应急口诀 RACE 里的【C（Contain 围堵阻隔）】，在现场着火时具体是指哪一件事？",
       qEn: "In the emergency mnemonic RACE, what does 'C – Contain' mean during a workplace fire?",
       options: [
@@ -1701,7 +1602,6 @@
     }
   ];
 
-  // ==================== 状态与渲染逻辑 ====================
   const state = {
     1: { score: 0, answered: 0, answers: new Array(questionsPart1.length).fill(null) },
     2: { score: 0, answered: 0, answers: new Array(questionsPart2.length).fill(null) },
@@ -1717,9 +1617,7 @@
   }
 
   function getQuestionsByPart(partNum) {
-    if (partNum === 1) return questionsPart1;
-    if (partNum === 2) return questionsPart2;
-    return questionsPart3;
+    return partNum === 1 ? questionsPart1 : partNum === 2 ? questionsPart2 : questionsPart3;
   }
 
   function renderQuiz(partNum) {
@@ -1750,7 +1648,6 @@
 
       const optsDiv = document.createElement("div");
       optsDiv.className = "options";
-
       item.options.forEach((optText, optIdx) => {
         const btn = document.createElement("button");
         btn.className = "opt-btn";
@@ -1778,57 +1675,39 @@
 
     st.answers[qIdx] = selectedIdx;
     st.answered++;
-
     const correctIdx = questions[qIdx].answer;
-    const totalOpts = questions[qIdx].options.length;
 
-    for (let i = 0; i < totalOpts; i++) {
+    for (let i = 0; i < questions[qIdx].options.length; i++) {
       const btn = document.getElementById(`p${partNum}_q${qIdx}_opt${i}`);
       btn.disabled = true;
-      if (i === correctIdx) {
-        btn.classList.add("correct");
-      } else if (i === selectedIdx) {
-        btn.classList.add("wrong");
-      }
+      if (i === correctIdx) btn.classList.add("correct");
+      else if (i === selectedIdx) btn.classList.add("wrong");
     }
 
-    if (selectedIdx === correctIdx) {
-      st.score++;
-    }
-
+    if (selectedIdx === correctIdx) st.score++;
     document.getElementById(`p${partNum}_exp_${qIdx}`).classList.add("show");
     updateScoreBoard(partNum);
   }
 
   function updateScoreBoard(partNum) {
     const st = state[partNum];
-    const questions = getQuestionsByPart(partNum);
-    const total = questions.length;
+    const total = getQuestionsByPart(partNum).length;
     const passLine = Math.ceil(total * 0.7);
-
     document.getElementById(`score-display-${partNum}`).textContent = `${st.score} / ${total}`;
     const msgEl = document.getElementById(`score-msg-${partNum}`);
-
     if (st.answered === total) {
-      if (st.score === total) {
-        msgEl.textContent = "全答对了，安全意识非常棒！ / Full marks! Great safety awareness!";
-      } else if (st.score >= passLine) {
-        msgEl.textContent = "做得不错，看看做错的题巩固一下！ / Good job! Check any missed questions.";
-      } else {
-        msgEl.textContent = "建议先看看上面的要点卡片，再测一次！ / Read the key points above and try again!";
-      }
+      msgEl.textContent = st.score === total
+        ? "全答对了，安全意识非常棒！ / Full marks!"
+        : st.score >= passLine
+          ? "做得不错，看看错题巩固一下！ / Good job!"
+          : "建议先看要点卡片再测一次！ / Review and try again!";
     } else {
       msgEl.textContent = `已经做了 ${st.answered} / ${total} 题 | Answered ${st.answered} of ${total}`;
     }
   }
 
   function resetQuiz(partNum) {
-    const questions = getQuestionsByPart(partNum);
-    state[partNum] = {
-      score: 0,
-      answered: 0,
-      answers: new Array(questions.length).fill(null)
-    };
+    state[partNum] = { score: 0, answered: 0, answers: new Array(getQuestionsByPart(partNum).length).fill(null) };
     renderQuiz(partNum);
     updateScoreBoard(partNum);
   }
