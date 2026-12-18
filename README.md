@@ -29,3 +29,19 @@
 1. **先读要点卡片**：每个模块顶部均配有双语核心要点卡片与实际案例，建议先花 2–3 分钟浏览。
 2. **随堂四选一自测**：每题均为四选一单选题，点击选项后即刻显示正误、正确答案及双语解析，底部实时统计得分。
 3. **反复巩固错题**：完成自测后可随时点击页面底部的 **“重新作答 / Reset”** 按钮重置练习，强化薄弱知识点。
+## 👥 适用对象 | Target Learners
+
+本互动学习平台主要面向以下人群，用于辅助日常安全认知复习与课堂互动：
+
+- **金属加工行业一线员工 / 体力操作工**：在基本金属、金属制品、机械设备或电气机械制造等工厂工作的员工（包括按规定调派至金属加工厂作业的相关持证劳工）。
+- **AWMW 课程参训学员**：准备参加或正在复习 **WSQ Apply Workplace Safety and Health in Metal Work (AWMW)**（前身为 MSOC）课程的成人学员。
+- **车间带班 / 主管参考**：可用于工前早会（Toolbox Meeting）的简短案例互动与安全意识提醒。
+
+---
+
+## 📌 合规背景提示 | Regulatory Context
+
+本互动练习仅用于辅助安全知识复习，**不能替代**新加坡人力部（MOM）认可的强制持证培训与考核。实际要求、复训周期与补贴政策请以官方最新公布为准：
+
+- MOM 通告（金属加工雇主职责提醒）：https://www.mom.gov.sg/-/media/mom/documents/safety-health/circulars/2019/circular-20190411-reminder-on-duties-of-employers-in-metalworking-sector.pdf
+- 培训机构课程参考（AWMW / MSOC）：https://www.ntuclearninghub.com/-/course/english-apply-workplace-safety-and-health-in-metal-work
