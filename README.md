@@ -8,7 +8,7 @@
 ## 📱 在线学习入口 | Mobile Learning Link
 
 👉 **点击直接打开学习网页 / Open Web App：**  
-**[https://lin2025174.github.io/WSH-Safety-Learning/](https://lin2025174.github.io/WSH-Safety-Learning/)**
+**[https://Lin2025174.github.io/WSH-Safety-Learning/](https://lin2025174.github.io/WSH-Safety-Learning/)**
 
 > 💡 **课堂使用提示**：学员可通过微信 / WhatsApp 点击上方链接，或扫描课堂二维码，在手机端自由切换三大模块进行阅读与四选一随堂自测。
 
